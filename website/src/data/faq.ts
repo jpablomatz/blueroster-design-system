@@ -49,7 +49,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How do I get started?',
-    a: "The best first step is a demo. You'll see how Blue Roster works for your operation.. Book a demo on this site or call (415) 453-8500.",
+    a: "The best first step is a demo. You'll see how Blue Roster works for your operation. Book a demo on this site or call (415) 453-8500.",
   },
 ];
 

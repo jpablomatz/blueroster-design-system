@@ -43,7 +43,7 @@ export const industries: Industry[] = [
     eyebrow: 'Blue Roster for Manufacturing',
     h1: 'Your line stopped. Your scheduler is still texting.',
     sub: 'Blue Roster fills open shifts automatically — with the right certified person, before your line feels the gap.',
-    image: '/assets/img/92f0db_bed68e3ea6274f65a7dee8c5ed17aba6~mv2.png',
+    image: '/assets/img/hero-manufacturing.webp',
     imageAlt: 'Manufacturing plant floor with workers and robotic arms.',
     ticker: [
       'CNC Operators',
@@ -124,7 +124,7 @@ export const industries: Industry[] = [
     ],
     closingH2: 'Ready to stop managing shifts by text message?',
     closingBody:
-      'See how Blue Roster keeps your lines covered..',
+      'See how Blue Roster keeps your lines covered.',
     pose: 'bust-hard-hat',
   },
   {
@@ -134,7 +134,7 @@ export const industries: Industry[] = [
     eyebrow: 'Blue Roster for Logistics',
     h1: "Peak season hits hard when your schedule isn't ready.",
     sub: 'Blue Roster keeps the DC staffed for peak season and daily surges — with people certified for the equipment.',
-    image: '/assets/img/92f0db_38643e7d84b94dbcbab5198c509d722d~mv2.png',
+    image: '/assets/img/hero-logistics.webp',
     imageAlt: 'Warehouse floor used on the logistics page in the live site asset library.',
     ticker: [
       'Forklift Operators',
@@ -215,7 +215,7 @@ export const industries: Industry[] = [
     ],
     closingH2: 'Ready to staff any surge in minutes, not hours?',
     closingBody:
-      'See how Blue Roster keeps your DC staffed through peak season and daily surges..',
+      'See how Blue Roster keeps your DC staffed through peak season and daily surges.',
     pose: 'bust-plain',
   },
   {
@@ -225,7 +225,7 @@ export const industries: Industry[] = [
     eyebrow: 'Blue Roster for Healthcare',
     h1: "A coverage gap isn't just costly. It's dangerous.",
     sub: 'Blue Roster assigns credentialed staff to every shift — so the unit is covered and the license is current.',
-    image: '/assets/img/92f0db_f45a2fe43e194df28865339609f69eb5~mv2.png',
+    image: '/assets/img/hero-healthcare.webp',
     imageAlt: 'Hospital floor, from the live site asset library.',
     ticker: [
       'RN Licenses',
@@ -304,7 +304,7 @@ export const industries: Industry[] = [
     ],
     closingH2: 'Ready to make every shift covered?',
     closingBody:
-      'See how Blue Roster keeps every shift covered and every required credential checked..',
+      'See how Blue Roster keeps every shift covered and every required credential checked.',
     pose: 'face-calm',
   },
 ];

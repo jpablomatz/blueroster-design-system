@@ -51,7 +51,7 @@ export const HOME_HERO = {
   h1: HOME_HEADLINES[HOME_H1].h1,
   sub: 'Blue Roster finds who can cover it: certified, available, not already over OT. In\u00A0under\u00A05\u00A0minutes.',
   photo: {
-    imageSrc: '/assets/img/92f0db_38643e7d84b94dbcbab5198c509d722d~mv2.webp',
+    imageSrc: '/assets/img/hero-logistics.webp',
     imageAlt: 'Warehouse floor from above, placeholder until the mezzanine photo is delivered.',
     imageCrop: { scale: 1, origin: '0% 0%' },
   },

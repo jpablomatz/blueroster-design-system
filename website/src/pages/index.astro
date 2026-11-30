@@ -39,7 +39,7 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
     </div>
   </section>
 
-  <section class="band" aria-label="Rooster animation">
+  <section class="band debug-only" aria-label="Rooster animation">
     <div class="wrap">
       <p class="placeholder-tag">PLACEHOLDER · Rooster animation. Position TBD by marketing and art direction.</p>
       <div class="rooster-slot__frame" data-rooster-slot="home"></div>
@@ -57,15 +57,15 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
   </section>
 
   <section>
-    <div class="wrap split">
+    <div class="wrap">
       <div class="stack">
         <h2>Schedules that think before you do.</h2>
         <p>Traditional scheduling tells you who's on the calendar. Active Scheduling tells you who can work it: certified, available, and within overtime rules.</p>
-        <div class="cards">
-          <article class="card mkt-rise"><h3>Who's certified</h3><p>Licenses and skills checked before the shift is offered.</p></article>
-          <article class="card mkt-rise"><h3>Who's available</h3><p>The open shift goes to people who can actually take it.</p></article>
-          <article class="card mkt-rise"><h3>Who's already over OT</h3><p>Overtime follows your rules, not whoever answers first.</p></article>
-        </div>
+      </div>
+      <div class="cards three" style="margin-top: calc(var(--spacing) * 6)">
+        <article class="card mkt-rise"><h3>Who's certified</h3><p>Licenses and skills checked before the shift is offered.</p></article>
+        <article class="card mkt-rise"><h3>Who's available</h3><p>The open shift goes to people who can actually take it.</p></article>
+        <article class="card mkt-rise"><h3>Who's already over OT</h3><p>Overtime follows your rules, not whoever answers first.</p></article>
       </div>
       <BlueMan pose="standing-thinking" />
     </div>
@@ -133,16 +133,13 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
   </section>
 
   <section class="band">
-    <div class="wrap split">
-      <div>
-        <h2>Different floors. Same question.</h2>
-        <p class="lede">Who can take this shift?</p>
-        <div class="cards" style="margin-top: calc(var(--spacing) * 4)">
-          <a class="card" href="/healthcare"><h3>Healthcare</h3><p>Credentialed coverage, every shift.</p></a>
-          <a class="card" href="/logistics"><h3>Logistics</h3><p>Peak season, certified on the equipment.</p></a>
-          <a class="card" href="/manufacturing"><h3>Manufacturing</h3><p>The line needs someone certified on it.</p></a>
-        </div>
-        <p class="todo"></p>
+    <div class="wrap">
+      <h2>Different floors. Same question.</h2>
+      <p class="lede">Who can take this shift?</p>
+      <div class="cards three" style="margin-top: calc(var(--spacing) * 4)">
+        <a class="card" href="/healthcare"><h3>Healthcare</h3><p>Credentialed coverage, every shift.</p></a>
+        <a class="card" href="/logistics"><h3>Logistics</h3><p>Peak season, certified on the equipment.</p></a>
+        <a class="card" href="/manufacturing"><h3>Manufacturing</h3><p>The line needs someone certified on it.</p></a>
       </div>
       <BlueMan pose="coveralls" />
     </div>
@@ -164,5 +161,5 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
     </div>
   </section>
 
-  <Closing heading="See Active Scheduling on your own floor." body="Bring your messiest week. We'll show you how it handles it.." />
+  <Closing heading="See Active Scheduling on your own floor." body="Bring your messiest week. We'll show you how it handles it." />
 </Base>

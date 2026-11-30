@@ -31,13 +31,10 @@ const jsonLd = [breadcrumbSchema(crumbs)];
   <ProofStrip />
 
   <section class="band">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">{page.problemEyebrow}</p>
-        <h2>{page.problemH2}</h2>
-        <p>{page.problemBody}</p>
-      </div>
-      <BlueMan pose="desk-stressed" />
+    <div class="wrap stack">
+      <p class="eyebrow">{page.problemEyebrow}</p>
+      <h2>{page.problemH2}</h2>
+      <p>{page.problemBody}</p>
     </div>
   </section>
 
@@ -54,6 +51,9 @@ const jsonLd = [breadcrumbSchema(crumbs)];
             <p>{pain.body}</p>
           </article>
         ))}
+      </div>
+      <div class="cost-figure">
+        <BlueMan pose="desk-stressed" />
       </div>
     </div>
   </section>
@@ -99,7 +99,6 @@ const jsonLd = [breadcrumbSchema(crumbs)];
     <div class="wrap core">
       <BlueMan pose="calm-supervisor" />
       <blockquote>
-        <p class="eyebrow">PROPOSAL · core message. Invented testimonials removed.</p>
         <p>Who's certified. Who's available. Who's already over OT. Blue Roster checks all three before the shift is offered.</p>
       </blockquote>
     </div>
