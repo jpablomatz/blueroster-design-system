@@ -22,28 +22,28 @@ const crumbs = [
         <p class="eyebrow">Contact</p>
         <h1>Let's talk shifts.</h1>
         <p class="lede">Tell us how your operation runs. We'll get back to you within one business day.</p>
-        <p class="todo">[Pendiente: confirm response time]</p>
+        <p class="todo"></p>
         <p><a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a><br />{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</p>
       </div>
       <form class="card stack" data-form="contact" action="#" method="post" novalidate>
         <div class="form-grid two">
-          <label class="br-field">Full name *
-            <input class="br-input" name="name" autocomplete="name" placeholder="Jane Smith" required />
-            <span class="br-error" data-error-for="name" hidden>Please enter your name.</span>
+          <label class="mkt-field">Full name *
+            <input class="mkt-text-field" name="name" autocomplete="name" placeholder="Jane Smith" required />
+            <span class="mkt-error" data-error-for="name" hidden>Please enter your name.</span>
           </label>
-          <label class="br-field">Work email *
-            <input class="br-input" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required />
-            <span class="br-error" data-error-for="email" hidden>Please enter a valid work email.</span>
+          <label class="mkt-field">Work email *
+            <input class="mkt-text-field" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required />
+            <span class="mkt-error" data-error-for="email" hidden>Please enter a valid work email.</span>
           </label>
-          <label class="br-field">Company
-            <input class="br-input" name="company" autocomplete="organization" placeholder="Acme Manufacturing" />
+          <label class="mkt-field">Company
+            <input class="mkt-text-field" name="company" autocomplete="organization" placeholder="Acme Manufacturing" />
           </label>
-          <label class="br-field">Job title
-            <input class="br-input" name="role" autocomplete="organization-title" placeholder="Operations Manager" />
+          <label class="mkt-field">Job title
+            <input class="mkt-text-field" name="role" autocomplete="organization-title" placeholder="Operations Manager" />
           </label>
         </div>
-        <label class="br-field">Industry
-          <select class="br-select" name="industry">
+        <label class="mkt-field">Industry
+          <select class="mkt-select" name="industry">
             <option value="">Select one (Manufacturing, Healthcare, Logistics, Other)</option>
             <option>Manufacturing</option>
             <option>Healthcare</option>
@@ -51,13 +51,13 @@ const crumbs = [
             <option>Other</option>
           </select>
         </label>
-        <label class="br-field">How can we help?
-          <textarea class="br-textarea" name="message" placeholder="Tell us about your team, your shifts, or your biggest scheduling headache."></textarea>
+        <label class="mkt-field">How can we help?
+          <textarea class="mkt-text-field" name="message" placeholder="Tell us about your team, your shifts, or your biggest scheduling headache."></textarea>
         </label>
         <AttributionFields />
-        <button class="br-button" type="submit" data-cta="talk_to_us" data-location="contact">Send message</button>
+        <button class="mkt-button" type="submit" data-cta="talk_to_us" data-location="contact">Send message</button>
         <p>We'll only use your details to reply to you. <a href="/privacy">Privacy</a> is still a placeholder.</p>
-        <p class="todo">PROPOSAL · fields composed as br-input, br-select, br-textarea, br-button. The contact frame noted an mkt-field rebuild; this handoff maps them to Legacy br-* components. br-textarea exists in the design-system inventory.</p>
+        <p class="todo">PROPOSAL · fields composed as mkt-text-field, mkt-select, mkt-text-field, mkt-button. The contact frame noted an mkt-field rebuild; this handoff maps them to Legacy br-* components. mkt-text-field exists in the design-system inventory.</p>
         <p class="todo">Form endpoint is empty. A valid submit does not leave this browser. contact_submit fires with placeholder=true.</p>
       </form>
     </div>
@@ -70,30 +70,30 @@ const crumbs = [
       <div class="state-grid" style="margin-top: calc(var(--spacing) * 4)">
         <article class="card">
           <p class="eyebrow">Field errors</p>
-          <label class="br-field">Full name *
-            <input class="br-input" aria-invalid="true" value="" readonly />
-            <span class="br-error">Please enter your name.</span>
+          <label class="mkt-field">Full name *
+            <input class="mkt-text-field" aria-invalid="true" value="" readonly />
+            <span class="mkt-error">Please enter your name.</span>
           </label>
-          <label class="br-field">Work email *
-            <input class="br-input" aria-invalid="true" value="jane@" readonly />
-            <span class="br-error">Please enter a valid work email.</span>
+          <label class="mkt-field">Work email *
+            <input class="mkt-text-field" aria-invalid="true" value="jane@" readonly />
+            <span class="mkt-error">Please enter a valid work email.</span>
           </label>
         </article>
-        <article class="br-result-state" data-form-success hidden>
+        <article class="mkt-result-card" data-form-success hidden>
           <p class="eyebrow">Success</p>
           <h3>Got it. We'll be in touch soon.</h3>
           <p>Want to see it in action?</p>
-          <a class="br-button" href="/book-online" data-cta="book_demo" data-location="contact">Book a demo</a>
+          <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="contact">Book a demo</a>
         </article>
-        <article class="br-result-state" style="display:block">
+        <article class="mkt-result-card" style="display:block">
           <p class="eyebrow">Success (specimen)</p>
           <h3>Got it. We'll be in touch soon.</h3>
           <p>Want to see it in action?</p>
-          <a class="br-button" href="/book-online">Book a demo</a>
+          <a class="mkt-button" href="/book-online">Book a demo</a>
         </article>
-        <article class="br-result-state is-fail" data-form-fail hidden>
+        <article class="mkt-result-card is-fail" data-form-fail hidden>
           <p class="eyebrow">Fail</p>
-          <h3>Something went wrong. Try again, or email us at [Pendiente: leads mailbox].</h3>
+          <h3>Something went wrong. Try again, or email us at.</h3>
           <p>Nothing was sent. The contact endpoint is empty.</p>
         </article>
       </div>

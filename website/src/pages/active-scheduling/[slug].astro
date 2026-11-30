@@ -10,7 +10,40 @@ export function getStaticPaths() {
   return pillars.map((pillar) => ({ params: { slug: pillar.slug }, props: { pillar } }));
 }
 
+const cards: Record<string, { src: string; alt: string; frame: string }> = {
+  'overtime-costs': {
+    src: '/assets/cards/pillar-overtime-costs-overtime-card.webp',
+    alt: 'Blue Roster employee app: an overtime opportunity card.',
+    frame: 'phone',
+  },
+  'time-off-requests': {
+    src: '/assets/cards/pillar-time-off-requests-time-off-request.webp',
+    alt: 'Blue Roster employee app: time off request screen.',
+    frame: 'phone',
+  },
+  'mobile-app': {
+    src: '/assets/cards/pillar-mobile-app-my-schedule-week.webp',
+    alt: 'Blue Roster employee app: My Schedule week screen.',
+    frame: 'phone',
+  },
+  'schedule-builder': {
+    src: '/assets/cards/pillar-schedule-builder-rosters.webp',
+    alt: 'Blue Roster administrator app: rosters screen.',
+    frame: 'desktop',
+  },
+  'demand-matching': {
+    src: '/assets/cards/pillar-demand-matching-workload-engine.webp',
+    alt: 'Blue Roster administrator app: workload engine screen. Overtime is shown in green.',
+    frame: 'desktop',
+  },
+  'coverage-gaps': {
+    src: '/assets/cards/pillar-coverage-gaps-action-center.webp',
+    alt: 'Blue Roster administrator app: Action Center live view.',
+    frame: 'desktop',
+  },
+};
 const { pillar } = Astro.props;
+const card = cards[pillar.slug];
 const path = `/active-scheduling/${pillar.slug}`;
 const crumbs = [
   { name: 'Home', path: '/' },
@@ -31,11 +64,16 @@ if (pillar.faqs.length) jsonLd.push(faqSchema(pillar.faqs));
         <p class="lede">{pillar.lede}</p>
         <p class="todo">{pillar.titleNote}</p>
         <div class="row">
-          <a class="br-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
-          <a class="br-button br-button--text" href="/start" data-cta="find_fit" data-location="hero">Find your fit in 3 questions →</a>
+          <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
+          <a class="mkt-button mkt-button--text" href="/start" data-cta="find_fit" data-location="hero">Find your fit in 3 questions →</a>
         </div>
       </div>
-      <img class="shot br-parallax-slow" src={`/assets/img/${pillar.image}`} alt={pillar.imageAlt} />
+      {card && (
+        <figure class:list={['product-frame', card.frame, pillar.slug === 'coverage-gaps' && 'is-action-center']}>
+          <img src={card.src} alt={card.alt} />
+          {pillar.slug === 'coverage-gaps' && <p class="debug-only">PROPOSAL · The Cert expiring and Approaching OT rows are not Legacy card types.</p>}
+        </figure>
+      )}
     </div>
   </section>
 
@@ -44,16 +82,7 @@ if (pillar.faqs.length) jsonLd.push(faqSchema(pillar.faqs));
       <div class="wrap prose stack">
         {section.h2 && <h2>{section.h2}</h2>}
         {section.blocks?.map((block) => {
-          if (block.type === 'stat') {
-            return (
-              <article class="card">
-                <p class="stat-value">Example: {block.value}</p>
-                <p class="stat-label">{block.label}</p>
-                <StatNote />
-              </article>
-            );
-          }
-          if (block.type === 'todo') return <p class="todo">{block.text}</p>;
+          if (block.type === 'stat' || block.type === 'todo') return null;
           return <p>{block.text}</p>;
         })}
         {section.steps?.length > 0 && (
@@ -94,5 +123,5 @@ if (pillar.faqs.length) jsonLd.push(faqSchema(pillar.faqs));
     </div>
   </section>
 
-  <Closing heading="See it on your own schedule." body="[Pendiente: duración de la demo]." />
+  <Closing heading="See it on your own schedule." body="Bring one messy week. We'll show you how Blue Roster handles it." />
 </Base>

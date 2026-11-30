@@ -13,11 +13,11 @@ const { heading, body, pose = 'waving' } = Astro.props;
       <h2>{heading}</h2>
       <p style="margin: calc(var(--spacing) * 3) 0">{body}</p>
       <div class="row">
-        <a class="br-button" href="/book-online" data-cta="book_demo" data-location="closing">Book a demo</a>
-        <a class="br-button br-button--text" href="/contact" data-cta="talk_to_us" data-location="closing" style="color: var(--br-neutral-white)">Talk to us</a>
+        <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="closing">Book a demo</a>
+        <a class="mkt-button mkt-button--text" href="/contact" data-cta="talk_to_us" data-location="closing" style="color: var(--br-neutral-white)">Talk to us</a>
       </div>
     </div>
-    <figure class="figure br-float" style="background: transparent">
+    <figure class="figure mkt-float" style="background: transparent">
       <img class="mark" src="/brand/logo-mark.svg" alt="" />
       <figcaption>PLACEHOLDER · Blue Man · {pose}. Pose kit is not in this handoff.</figcaption>
     </figure>

@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
 import ProofStrip from './ProofStrip.astro';
 import Closing from './Closing.astro';
 import BlueMan from './BlueMan.astro';
-import StatNote from './StatNote.astro';
-import { hasStat } from '../lib/stats';
 import type { Industry } from '../data/industries';
 import { breadcrumbSchema } from '../lib/seo';
 
@@ -18,28 +17,16 @@ const jsonLd = [breadcrumbSchema(crumbs)];
 ---
 
 <Base title={page.title} description={page.meta} pageType="industry" crumbs={crumbs} jsonLd={jsonLd}>
-  <section class="page-hero">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="crumbs"><a href="/">Home</a> / {page.eyebrow}</p>
-        <p class="eyebrow">{page.eyebrow}</p>
-        <h1>{page.h1}</h1>
-        <p class="lede">{page.sub}</p>
-        <div class="row">
-          <a class="br-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
-          <a class="br-button br-button--text" href="/start" data-cta="find_fit" data-location="hero" data-quiz-start="industry_hero">Find your fit in 3 questions →</a>
-        </div>
-      </div>
-      <img class="shot br-parallax-slow" src={page.image} alt={page.imageAlt} />
-    </div>
-  </section>
-
-  <div class="ticker" aria-hidden="true">
-    <ul>
-      {page.ticker.map((item) => <li>{item}</li>)}
-      {page.ticker.map((item) => <li>{item}</li>)}
-    </ul>
-  </div>
+  <Hero
+    h1={page.h1}
+    sub={page.sub}
+    eyebrow={page.eyebrow}
+    photo={{ imageSrc: page.image, imageAlt: page.imageAlt }}
+    showTicker
+    ticker={page.ticker}
+    crumbs={[{ href: '/', label: 'Home' }]}
+    quizSource="industry_hero"
+  />
 
   <ProofStrip />
 
@@ -59,13 +46,12 @@ const jsonLd = [breadcrumbSchema(crumbs)];
       <h2>{page.painH2}</h2>
       <div class="cards three" style="margin-top: calc(var(--spacing) * 4)">
         {page.pains.map((pain) => (
-          <article class="card br-card-in" id={pain.id}>
+          <article class="card mkt-rise" id={pain.id}>
             {pain.stat && (
               <p><span class="stat-value">Example: {pain.stat.value}</span><br /><span class="stat-label">{pain.stat.label}</span></p>
             )}
             <h3>{pain.title}</h3>
             <p>{pain.body}</p>
-            {(pain.stat || hasStat(pain.body)) && <StatNote />}
           </article>
         ))}
       </div>
@@ -77,7 +63,6 @@ const jsonLd = [breadcrumbSchema(crumbs)];
       <BlueMan pose="standing-tablet" side="start" />
       <div>
         <h2>{page.howH2}</h2>
-        {hasStat(page.howH2) && <StatNote />}
         <p class="lede" style="margin: calc(var(--spacing) * 3) 0">{page.howSub}</p>
         <div class="steps">
           {page.steps.map((step, i) => (
@@ -99,11 +84,10 @@ const jsonLd = [breadcrumbSchema(crumbs)];
       <p class="lede" style="margin: calc(var(--spacing) * 3) 0">{page.featuresSub}</p>
       <div class="cards">
         {page.features.map((feature) => (
-          <article class="card br-card-in" id={feature.id}>
+          <article class="card mkt-rise" id={feature.id}>
             <h3>{feature.title}</h3>
             <p>{feature.body}</p>
-            {feature.oshaLine && <p class="osha-line">Example: {feature.oshaLine}</p>}
-            {(feature.oshaLine || hasStat(feature.body)) && <StatNote />}
+            {feature.oshaLine && <p class="osha-line">{feature.oshaLine}</p>}
           </article>
         ))}
       </div>

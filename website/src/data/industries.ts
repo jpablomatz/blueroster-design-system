@@ -63,20 +63,19 @@ export const industries: Industry[] = [
       {
         id: 'overtime-costs',
         title: 'Supervisor time back on the floor',
-        stat: { value: '4.5 hours', label: 'saved every week' },
-        body: 'Manually filling gaps, chasing certifications, and coordinating overtime calls takes time that belongs on the production floor.',
+                body: 'Manually filling gaps, chasing certifications, and coordinating overtime calls takes time that belongs on the production floor.',
       },
       {
         title: 'Overtime costs out of control',
-        body: 'Without demand-driven scheduling, overtime is reactive and unevenly distributed. Rules-based assignment is how Blue Roster approaches it. [Pendiente: stat sin fuente]',
+        body: 'Without demand-driven scheduling, overtime is reactive and unevenly distributed. Rules-based assignment is how Blue Roster approaches it.',
       },
       {
         id: 'coverage-gaps',
         title: 'Last-minute shifts',
-        body: 'When a certified operator calls in sick, Blue Roster looks for someone certified, available, and under overtime — before the line feels it. [Pendiente: stat sin fuente]',
+        body: 'When a certified operator calls in sick, Blue Roster looks for someone certified, available, and under overtime — before the line feels it.',
       },
     ],
-    howH2: 'From gap to covered in under 5 minutes.',
+    howH2: 'From gap to covered.',
     howSub: "Blue Roster's Active Scheduling engine handles the process — certifications, availability, and overtime — every time.",
     steps: [
       {
@@ -125,7 +124,7 @@ export const industries: Industry[] = [
     ],
     closingH2: 'Ready to stop managing shifts by text message?',
     closingBody:
-      'See how Blue Roster keeps your lines covered. [Pendiente: duración de la demo].',
+      'See how Blue Roster keeps your lines covered..',
     pose: 'bust-hard-hat',
   },
   {
@@ -155,20 +154,19 @@ export const industries: Industry[] = [
       {
         id: 'coverage-gaps',
         title: 'Volume shows up before the roster does',
-        body: 'Peak spikes can arrive with little notice. [Pendiente: stat sin fuente] Blue Roster offers the shift to people who are certified, available, and under overtime. Under 5 minutes to fill a shift.',
+        body: 'Peak spikes can arrive with little notice. Blue Roster offers the shift to people who are certified, available, and under overtime.',
       },
       {
         title: 'Equipment and the people certified to run it',
-        body: 'Staffing under pressure is how uncertified operators end up on equipment. Blue Roster enforces forklift and reach-truck certifications on the assignment. [Pendiente: stat sin fuente]',
+        body: 'Staffing under pressure is how uncertified operators end up on equipment. Blue Roster enforces forklift and reach-truck certifications on the assignment.',
       },
       {
         id: 'overtime-costs',
         title: 'Overtime that follows the rules',
-        stat: { value: '4.5 hours', label: 'saved every week' },
-        body: 'Unpredictable scheduling and uneven overtime are hard on a warehouse crew. Blue Roster offers overtime by your rules.',
+                body: 'Unpredictable scheduling and uneven overtime are hard on a warehouse crew. Blue Roster offers overtime by your rules.',
       },
     ],
-    howH2: 'From gap to covered in under 5 minutes.',
+    howH2: 'From gap to covered.',
     howSub: 'The same three checks — certified, available, under overtime — applied to the dock, the aisle, and the surge.',
     steps: [
       {
@@ -208,7 +206,7 @@ export const industries: Industry[] = [
       },
       {
         title: 'A roster that can absorb turnover',
-        body: 'New hires pick up roles, certifications, and shifts without a side spreadsheet. [Pendiente: stat sin fuente]',
+        body: 'New hires pick up roles, certifications, and shifts without a side spreadsheet.',
       },
       {
         title: 'Works in the browser',
@@ -217,7 +215,7 @@ export const industries: Industry[] = [
     ],
     closingH2: 'Ready to staff any surge in minutes, not hours?',
     closingBody:
-      'See how Blue Roster keeps your DC staffed through peak season and daily surges. [Pendiente: duración de la demo].',
+      'See how Blue Roster keeps your DC staffed through peak season and daily surges..',
     pose: 'bust-plain',
   },
   {
@@ -250,16 +248,15 @@ export const industries: Industry[] = [
       },
       {
         title: 'A license lapses quietly',
-        body: 'RN licenses, BLS, ACLS, and unit credentials expire on their own calendar. If the schedule cannot see that, it keeps offering the shift. [Pendiente: stat sin fuente]',
+        body: 'RN licenses, BLS, ACLS, and unit credentials expire on their own calendar. If the schedule cannot see that, it keeps offering the shift.',
       },
       {
         id: 'overtime-costs',
         title: 'Overtime lands on whoever picks up',
-        stat: { value: '4.5 hours', label: 'saved every week' },
-        body: 'The person who answers is not always the person who should take the hours. Blue Roster flags who is already over overtime before you make the call.',
+                body: 'The person who answers is not always the person who should take the hours. Blue Roster flags who is already over overtime before you make the call.',
       },
     ],
-    howH2: 'From gap to covered in under 5 minutes.',
+    howH2: 'From gap to covered.',
     howSub: 'Credential, availability, overtime. Then the offer.',
     steps: [
       {
@@ -307,7 +304,7 @@ export const industries: Industry[] = [
     ],
     closingH2: 'Ready to make every shift covered?',
     closingBody:
-      'See how Blue Roster keeps every shift covered and every required credential checked. [Pendiente: duración de la demo].',
+      'See how Blue Roster keeps every shift covered and every required credential checked..',
     pose: 'face-calm',
   },
 ];

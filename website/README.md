@@ -41,7 +41,7 @@ Output is `website/dist/`. Host-agnostic HTML, CSS, and JS. Run the link check o
 |---|---|
 | `src/pages/` | Routes. One H1 each. |
 | `src/layouts/Base.astro` | Header, footer, loader, consent, JSON-LD slot. |
-| `src/styles/global.css` | Layout and `br-*` compositions. Imports `tokens/tokens.css` from the design system. Do not edit that file. |
+| `src/styles/global.css` | Layout. Side inset is `--gutter`, which is `--mkt-grid-margin` (20px below 768). Hero overlay uses `--mkt-hero-overlay`. |
 | `src/config.ts` | Empty analytics IDs, empty form endpoints, `quiz_light_option`. |
 | `src/islands/quiz.ts` | Questionnaire. The only interactive flow. |
 | `src/islands/site.ts` | Attribution, consent, dataLayer, forms. |
@@ -52,7 +52,7 @@ Output is `website/dist/`. Host-agnostic HTML, CSS, and JS. Run the link check o
 | `docs/site-flow-handoff.png` | Alex's flow diagram. |
 | `docs/demo-emails.md` | Email copy draft. Same text as `/book-online/emails`. |
 
-Design system folders (`tokens/`, `components/`, `screens/`, `marketing/`) are not modified.
+Design system folders are not modified except one approved token in `tokens/marketing.css`: `--mkt-hero-overlay: #04142E`.
 
 ## Where copy and tokens come from
 
@@ -62,7 +62,7 @@ Design system folders (`tokens/`, `components/`, `screens/`, `marketing/`) are n
 - Contact, 404, closing: `content/sources/copy-new/redo-copy-v1-hemmingway.md`.
 - Questionnaire and WIP: `content/sources/copy-new/quiz-and-wip-v1-hemmingway.md` v1.1, routing from SPECS.
 - Titles and meta: Neil B2. Pillar `<title>` strings are a PROPOSAL (keyword research is open).
-- Colors, type, spacing, radius: `tokens/tokens.css` (`--br-*`, `--spacing`, `--text-*`, `--radius-*`, `--font-weight-*`). Type is Roboto. Icons are Material Icons Outlined, self-hosted.
+- Color, type, spacing: `tokens/marketing.css` (`--mkt-*`). Type is Inter, self-hosted. Icons are Material Icons Outlined. Product mockups keep their own look. Mobile side margin is one token, `--mkt-grid-margin` (20px below 768), aliased as `--gutter` in `global.css`. The Home quiz band, the hero, the header, and every `.wrap` use it. There is no 16px page inset.
 
 ### Color
 
@@ -94,11 +94,11 @@ Indexable (in `sitemap.xml`): `/`, `/manufacturing`, `/logistics`, `/healthcare`
 
 One H1 per page. JSON-LD is Organization, WebSite, and SoftwareApplication on Home (no `offers`, no `aggregateRating`), FAQPage on Home, FAQ, and pillars, and BreadcrumbList on inner pages.
 
-Figures are example scenarios, each followed by "Illustrative figures". Sourced lines only: 78% of swaps without a supervisor, under 5 minutes to fill a shift, 4.5 hours saved per week, 100% OSHA cert enforced, zero license gaps, 18 minutes not 22 hours, and 544 lost hours = 68 full shifts. A "200-person plant" frame is not in the sources, so it is not used. They are not in JSON-LD. In `llms.txt` they sit only under "Illustrative figures (not yet sourced)". `llms.txt` is still pending approval. There are no testimonials.
+The proof strip shows exactly three figures (78% of swaps without a supervisor, under 5 minutes to fill a shift, 4.5 h saved every week) and one "Illustrative figures" note under the strip. "Example: 544 lost hours = 68 shifts" sits outside that strip, with its own note. Labels and the note use `--mkt-neutral-gray-600`, which is `#535353` (Neutral/Default). The same hex is `--br-neutral` and `--mkt-text-muted`. They are not in JSON-LD. In `llms.txt` they sit only under "Illustrative figures (not yet sourced)". `llms.txt` is still pending approval. There are no testimonials. The credibility line above the strip is confirmed: "Built by shift scheduling consultants with 40+ years in the field." The consulting firm is not named.
 
 ## Home H1
 
-`HOME_H1` in `src/config.ts` is `'A' | 'B' | 'C'` from Hemmingway storytelling v2. **Temporary default is `C`** ("Look around. Someone just called out."). Change that one constant. Home still has exactly one `h1`.
+`HOME_H1` in `src/config.ts` is `'A' | 'B' | 'C'` from Hemmingway storytelling v2. **Default is `C`** ("Look around. Someone just called out."). The hero sub ends `In&nbsp;under&nbsp;5&nbsp;minutes.` so the whole phrase stays on one line. There is no illustrative note under the sub: that phrase is engine time. Home still has exactly one `h1`.
 
 ## Home hero
 

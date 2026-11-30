@@ -42,12 +42,26 @@ export const HOME_HEADLINES = {
   },
 } as const;
 
-/** Interim Home hero. Swap the component on the Home page; these props are the only copy and image it needs. */
+/**
+ * Interim Home hero. Photo A stays until the mezzanine file arrives.
+ * Swap `photo` (and later the whole `<Hero />`) in one place.
+ * The image is AI-generated · REFERENCE_PROPOSAL, file-cropped so the sparkle is gone.
+ */
 export const HOME_HERO = {
-  ...HOME_HEADLINES[HOME_H1],
-  imageSrc: '/assets/img/92f0db_bd02bbd89dec44ddbb75760c0ef82743~mv2.png',
-  imageAlt: 'Operations control room, from the live site asset library.',
+  h1: HOME_HEADLINES[HOME_H1].h1,
+  sub: 'Blue Roster finds who can cover it: certified, available, not already over OT. In\u00A0under\u00A05\u00A0minutes.',
+  photo: {
+    imageSrc: '/assets/img/92f0db_38643e7d84b94dbcbab5198c509d722d~mv2.webp',
+    imageAlt: 'Warehouse floor from above, placeholder until the mezzanine photo is delivered.',
+    imageCrop: { scale: 1, origin: '0% 0%' },
+  },
+  cardSrc: '/assets/cards/hero-overtime-opportunities.webp',
+  cardAlt: 'Blue Roster employee app: Overtime opportunities screen.',
 };
+
+/** Confirmed (István, D-cred). Do not name the consulting firm. */
+export const CREDIBILITY_LINE =
+  'Built by shift scheduling consultants with 40+ years in the field.';
 
 export const ANALYTICS = {
   /** GTM container ID, e.g. GTM-XXXX. Empty = do not load GTM (and therefore not GA4). */
@@ -88,18 +102,12 @@ export const SITE = {
   },
 } as const;
 
-/**
- * Sourced figures only, shown as examples. Not in JSON-LD.
- * "544 lost hours = 68 full shifts" is SPECS stat 7.
- * "18 minutes, not 22 hours" is Hemmingway storytelling v2.
- * A "200-person plant" frame is not in the sources, so it is not used.
- */
-export const EXAMPLE_STATS = [
-  'Example: 78% of swaps without a supervisor',
-  'Example: under 5 minutes to fill a shift',
-  'Example: 4.5 hours saved per week',
-  'Example: 100% OSHA cert enforced',
-  'Example: zero license gaps',
-  'Example: 18 minutes, not 22 hours',
-  'Example: 544 lost hours = 68 full shifts',
+/** The proof strip is these three only. One "Illustrative figures" note sits under the strip. */
+export const STRIP_STATS = [
+  { value: '78%', label: 'of swaps without a supervisor' },
+  { value: 'Under 5 minutes', label: 'to fill a shift' },
+  { value: '4.5 h', label: 'saved every week' },
 ] as const;
+
+/** Outside the 3-stat strip. Exact string. Not in JSON-LD. */
+export const EXAMPLE_544 = 'Example: 544 lost hours = 68 shifts';

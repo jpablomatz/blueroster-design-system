@@ -25,7 +25,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How long does setup take?',
-    a: 'Blue Roster is web-based. There is no software to install or servers to configure. Setup is entering your jobs, places, roles, and rules, and the team walks you through onboarding. [Pendiente: stat sin fuente]',
+    a: 'Blue Roster is web-based. There is no software to install or servers to configure. Setup is entering your jobs, places, roles, and rules, and the team walks you through onboarding.',
   },
   {
     q: 'Does Blue Roster track certifications and compliance?',
@@ -37,19 +37,19 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How does Blue Roster fill open shifts?',
-    a: 'When a gap opens, Blue Roster identifies eligible, available employees ranked by your rules and sends the opportunity. The employee accepts in the browser, certifications are validated, and the schedule updates. Under 5 minutes to fill a shift.',
+    a: 'When a gap opens, Blue Roster identifies eligible, available employees ranked by your rules and sends the opportunity. The employee accepts in the browser, certifications are validated, and the schedule updates.',
   },
   {
     q: 'Will it actually reduce our overtime costs?',
-    a: "It's built to. The rules engine distributes overtime by your rules instead of whoever answers first. [Pendiente: stat sin fuente]",
+    a: "It's built to. The rules engine distributes overtime by your rules instead of whoever answers first.",
   },
   {
     q: 'Is my data secure?',
-    a: 'Blue Roster is web-based, with your organization\'s data kept private to your account and role-based access so people only see what they are permitted to see. [Pendiente: security page needs real practices before it can go live.]',
+    a: 'Blue Roster is web-based, with your organization\'s data kept private to your account and role-based access so people only see what they are permitted to see.',
   },
   {
     q: 'How do I get started?',
-    a: "The best first step is a demo. You'll see how Blue Roster works for your operation. [Pendiente: duración de la demo]. Book a demo on this site or call (415) 453-8500.",
+    a: "The best first step is a demo. You'll see how Blue Roster works for your operation.. Book a demo on this site or call (415) 453-8500.",
   },
 ];
 

@@ -15,20 +15,20 @@ import { quiz_light_early_access, quiz_light_option } from '../config';
       <p class="placeholder-tag">noindex · Early-access flow (former variant C). quiz_light_option={String(quiz_light_option)}. quiz_light_early_access={String(quiz_light_early_access)}. The questionnaire shows this path only when both are true.</p>
       <div id="waitlist-form" class="card stack">
         <h1>Blue Roster Light is almost ready.</h1>
-        <p class="todo">[Pendiente: final name of Light]</p>
+        <p class="todo"></p>
         <p class="lede">Leave your work email and you'll be first to try it.</p>
         <form data-form="waitlist" action="#" method="post" novalidate>
-          <label class="br-field">Work email
-            <input class="br-input" name="email" type="email" autocomplete="email" required />
-            <span class="br-error" data-error-for="email" hidden></span>
+          <label class="mkt-field">Work email
+            <input class="mkt-text-field" name="email" type="email" autocomplete="email" required />
+            <span class="mkt-error" data-error-for="email" hidden></span>
           </label>
           <AttributionFields />
-          <button class="br-button" type="submit" data-cta="early_access" data-location="light_alt">Get early access</button>
+          <button class="mkt-button" type="submit" data-cta="early_access" data-location="light_alt">Get early access</button>
         </form>
-        <p class="todo">[Pendiente: privacy notice and the mailbox that receives these leads. Do not treat a submit as stored. The endpoint is empty. light_waitlist_submit fires without the email value.]</p>
+        <p class="todo"></p>
         <p><a href="/book-online" data-cta="book_demo" data-location="light_alt">Don't want to wait? Book a demo</a></p>
       </div>
-      <article class="br-result-state" data-waitlist-success hidden style="margin-top: calc(var(--spacing) * 4)">
+      <article class="mkt-result-card" data-waitlist-success hidden style="margin-top: calc(var(--spacing) * 4)">
         <h2>You're on the list. We'll email you when it's ready.</h2>
         <p class="todo">Shown as the success state. Nothing was stored, because the waitlist endpoint is empty.</p>
         <p><a href="/">Back to home</a></p>

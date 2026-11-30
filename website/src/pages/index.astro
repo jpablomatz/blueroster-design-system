@@ -34,7 +34,7 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
           <h2>Find your fastest path to a full schedule.</h2>
           <p>Three quick questions. Takes under a minute.</p>
         </div>
-        <a class="br-button" href="/start" data-cta="find_fit" data-location="home_band" data-quiz-start="home_band">Start</a>
+        <a class="mkt-button" href="/start" data-cta="find_fit" data-location="home_band" data-quiz-start="home_band">Start</a>
       </div>
     </div>
   </section>
@@ -62,9 +62,9 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
         <h2>Schedules that think before you do.</h2>
         <p>Traditional scheduling tells you who's on the calendar. Active Scheduling tells you who can work it: certified, available, and within overtime rules.</p>
         <div class="cards">
-          <article class="card br-card-in"><h3>Who's certified</h3><p>Licenses and skills checked before the shift is offered.</p></article>
-          <article class="card br-card-in"><h3>Who's available</h3><p>The open shift goes to people who can actually take it.</p></article>
-          <article class="card br-card-in"><h3>Who's already over OT</h3><p>Overtime follows your rules, not whoever answers first.</p></article>
+          <article class="card mkt-rise"><h3>Who's certified</h3><p>Licenses and skills checked before the shift is offered.</p></article>
+          <article class="card mkt-rise"><h3>Who's available</h3><p>The open shift goes to people who can actually take it.</p></article>
+          <article class="card mkt-rise"><h3>Who's already over OT</h3><p>Overtime follows your rules, not whoever answers first.</p></article>
         </div>
       </div>
       <BlueMan pose="standing-thinking" />
@@ -81,29 +81,29 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
         </div>
       </div>
       <div class="cards three" style="margin-top: calc(var(--spacing) * 6)">
-        <article class="card br-card-in">
+        <article class="card mkt-rise">
           <p class="step-no">01</p>
           <h3>A gap opens.</h3>
           <p>A call-out, a demand spike, a swap request.</p>
-          <img class="shot br-parallax-slow" src={shots[0].src} alt={shots[0].alt} />
+          <img class="shot mkt-parallax-slow" src={shots[0].src} alt={shots[0].alt} />
         </article>
-        <article class="card br-card-in">
+        <article class="card mkt-rise">
           <p class="step-no">02</p>
           <h3>Blue Roster finds the fit.</h3>
           <p>Only people with valid certifications, who are available and within your OT rules.</p>
-          <img class="shot br-parallax-slow" src={shots[1].src} alt={shots[1].alt} />
+          <img class="shot mkt-parallax-slow" src={shots[1].src} alt={shots[1].alt} />
         </article>
-        <article class="card br-card-in">
+        <article class="card mkt-rise">
           <p class="step-no">03</p>
           <h3>The shift gets filled.</h3>
           <p>They accept in the browser, and the schedule updates for everyone.</p>
-          <img class={`shot br-parallax-fast`} src={shots[2].src} alt={shots[2].alt} />
+          <img class={`shot mkt-parallax-fast`} src={shots[2].src} alt={shots[2].alt} />
         </article>
       </div>
     </div>
   </section>
 
-  <ProofStrip />
+  <ProofStrip showExample />
 
   <section>
     <div class="wrap">
@@ -119,7 +119,7 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
           <>
             <h3 class="group-label">{group}</h3>
             {pillars.filter((p) => p.group === group).map((p) => (
-              <a class="br-card-in" href={`/active-scheduling/${p.slug}`}>
+              <a class="mkt-rise" href={`/active-scheduling/${p.slug}`}>
                 <h3>{p.h1}</h3>
                 <p>{p.blurb}</p>
               </a>
@@ -128,7 +128,7 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
         ))}
       </div>
       <p style="margin-top: calc(var(--spacing) * 4)"><a href="/active-scheduling">Explore Active Scheduling →</a></p>
-      <p class="todo">[Pendiente: Schedule Builder blurb — confirm against the pillar page.] Open question from the site-flow diagram: 8 vs 13 pillars. This build ships 13.</p>
+      <p class="todo"> Open question from the site-flow diagram: 8 vs 13 pillars. This build ships 13.</p>
     </div>
   </section>
 
@@ -142,7 +142,7 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
           <a class="card" href="/logistics"><h3>Logistics</h3><p>Peak season, certified on the equipment.</p></a>
           <a class="card" href="/manufacturing"><h3>Manufacturing</h3><p>The line needs someone certified on it.</p></a>
         </div>
-        <p class="todo">[Pendiente: Fire &amp; Police industry page]</p>
+        <p class="todo"></p>
       </div>
       <BlueMan pose="coveralls" />
     </div>
@@ -164,5 +164,5 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
     </div>
   </section>
 
-  <Closing heading="See Active Scheduling on your own floor." body="Bring your messiest week. We'll show you how it handles it. [Pendiente: duración de la demo]." />
+  <Closing heading="See Active Scheduling on your own floor." body="Bring your messiest week. We'll show you how it handles it.." />
 </Base>

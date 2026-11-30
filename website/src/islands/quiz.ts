@@ -19,9 +19,9 @@ const PAIN_PHRASE: Record<Pain, string> = {
 
 const WHY: Record<Pain, string> = {
   callouts:
-    'Example: open shifts go only to people who are certified, available and under OT. Under 5 minutes to fill a shift.',
-  certifications: 'Example: expired licenses never make the schedule. Zero license gaps.',
-  overtime: "Example: Blue Roster flags who's already over OT before you make the call.",
+    'Open shifts go only to people who are certified, available and under OT.',
+  certifications: 'Expired licenses never make the schedule. Zero license gaps.',
+  overtime: "Blue Roster flags who's already over OT before you make the call.",
 };
 
 const ANCHOR: Record<Pain, string> = {

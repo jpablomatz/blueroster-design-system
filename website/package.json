@@ -11,8 +11,8 @@
     "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.3.0",
     "@fontsource/material-icons-outlined": "^5.2.5",
-    "@fontsource/roboto": "^5.2.6",
     "astro": "^5.16.0"
   }
 }

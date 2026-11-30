@@ -1,19 +1,24 @@
 ---
-import { EXAMPLE_STATS } from '../config';
+import { CREDIBILITY_LINE, EXAMPLE_544, STRIP_STATS } from '../config';
 import StatNote from './StatNote.astro';
+interface Props { showExample?: boolean }
+const { showExample = false } = Astro.props;
 ---
 
-<section aria-label="Example figures">
-  <div class="wrap">
+<section class="band" aria-label="Figures">
+  <div class="wrap stack">
+    {CREDIBILITY_LINE && <p class="credibility">{CREDIBILITY_LINE}</p>}
     <h2>Less chasing. More covered shifts.</h2>
-    <p class="lede">Example scenario. These are not sourced results.</p>
-    <div class="proof" style="margin-top: calc(var(--spacing) * 4)">
-      {EXAMPLE_STATS.map((line) => (
-        <article class="br-card-in">
-          <p>{line}</p>
-          <StatNote />
+    <div class="proof">
+      {STRIP_STATS.map((stat) => (
+        <article class="card">
+          <p class="stat-value">{stat.value}</p>
+          <p class="stat-label">{stat.label}</p>
         </article>
       ))}
     </div>
+    <StatNote />
+    {showExample && <p class="example-544">{EXAMPLE_544}</p>}
+    {showExample && <StatNote />}
   </div>
 </section>

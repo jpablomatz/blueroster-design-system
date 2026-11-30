@@ -27,8 +27,8 @@ const groups = ["Who's certified?", "Who's available?", "Who's already over OT?"
       <p class="lede">{definition}</p>
       <p>Scheduling that checks before you call. Certified, available, and under OT — every shift.</p>
       <div class="row">
-        <a class="br-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
-        <a class="br-button br-button--text" href="/start" data-cta="find_fit" data-location="hero" data-quiz-start="industry_hero">Find your fit in 3 questions →</a>
+        <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
+        <a class="mkt-button mkt-button--text" href="/start" data-cta="find_fit" data-location="hero" data-quiz-start="industry_hero">Find your fit in 3 questions →</a>
       </div>
       <p class="todo">PROPOSAL · hub subcopy from Neil A6. The older "8 pillars" heading is not used. 13 pillars are linked below. 8 vs 13 is still an open question on the site-flow diagram; this build ships 13.</p>
     </div>
@@ -44,7 +44,7 @@ const groups = ["Who's certified?", "Who's available?", "Who's already over OT?"
       </div>
       <div class="cards" id="pillars">
         {pillars.map((pillar) => (
-          <a class="card br-card-in" id={pillar.slug} href={`/active-scheduling/${pillar.slug}`}>
+          <a class="card mkt-rise" id={pillar.slug} href={`/active-scheduling/${pillar.slug}`}>
             <p class="eyebrow">{pillar.group}</p>
             <h3>{pillar.h1}</h3>
             <p>{pillar.blurb}</p>
@@ -63,9 +63,9 @@ const groups = ["Who's certified?", "Who's available?", "Who's already over OT?"
         <a class="card" href="/logistics"><h3>Logistics</h3></a>
         <a class="card" href="/healthcare"><h3>Healthcare</h3></a>
       </div>
-      <p class="todo">[Pendiente: Security, Facilities, Retail &amp; Food Service had no page. They are not listed until a page exists.]</p>
+      <p class="todo"></p>
     </div>
   </section>
 
-  <Closing heading="See Active Scheduling on your own floor." body="Bring one messy week. [Pendiente: duración de la demo]." />
+  <Closing heading="See Active Scheduling on your own floor." body="Bring one messy week.." />
 </Base>

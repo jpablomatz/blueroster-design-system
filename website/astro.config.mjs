@@ -1,4 +1,18 @@
 import { defineConfig } from 'astro/config';
+
+function stripGoogleFonts() {
+  return {
+    name: 'strip-google-fonts',
+    transform(code, id) {
+      if (id.replace(/\\/g, '/').endsWith('tokens/marketing.css')) {
+        return code.replace(
+          /@import url\("https:\/\/fonts\.googleapis\.com[^"]+"\);\n/,
+          '/* Inter is self-hosted with @fontsource/inter. Google Fonts import omitted. */\n',
+        );
+      }
+    },
+  };
+}
 import redirects from './data/redirects/redirects.json' with { type: 'json' };
 
 /**
@@ -24,6 +38,7 @@ export default defineConfig({
   trailingSlash: 'never',
   redirects: redirectMap,
   vite: {
+    plugins: [stripGoogleFonts()],
     server: {
       fs: {
         allow: ['..'],

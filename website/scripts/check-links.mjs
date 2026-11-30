@@ -80,7 +80,7 @@ for (const file of pages) {
     failures.push(`${from} includes offers or aggregateRating`);
   }
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
-  if (/78%|4\.5 hours|under 5 minutes|100% OSHA|zero license gaps|544|18 minutes|22 hours/i.test(ld)) {
+  if (/78%|4\.5 h|under 5 minutes|100% OSHA|zero license gaps|544|68 shifts|18 minutes|22 hours/i.test(ld)) {
     failures.push(`${from} JSON-LD still contains a figure`);
   }
 }
