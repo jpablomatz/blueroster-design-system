@@ -61,7 +61,7 @@ const jsonLd = [breadcrumbSchema(crumbs)];
         {page.pains.map((pain) => (
           <article class="card br-card-in" id={pain.id}>
             {pain.stat && (
-              <p><span class="stat-value">{pain.stat.value}</span><br /><span class="stat-label">{pain.stat.label}</span></p>
+              <p><span class="stat-value">Example: {pain.stat.value}</span><br /><span class="stat-label">{pain.stat.label}</span></p>
             )}
             <h3>{pain.title}</h3>
             <p>{pain.body}</p>
@@ -102,7 +102,7 @@ const jsonLd = [breadcrumbSchema(crumbs)];
           <article class="card br-card-in" id={feature.id}>
             <h3>{feature.title}</h3>
             <p>{feature.body}</p>
-            {feature.oshaLine && <p class="osha-line">{feature.oshaLine}</p>}
+            {feature.oshaLine && <p class="osha-line">Example: {feature.oshaLine}</p>}
             {(feature.oshaLine || hasStat(feature.body)) && <StatNote />}
           </article>
         ))}

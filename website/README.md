@@ -94,7 +94,15 @@ Indexable (in `sitemap.xml`): `/`, `/manufacturing`, `/logistics`, `/healthcare`
 
 One H1 per page. JSON-LD is Organization, WebSite, and SoftwareApplication on Home (no `offers`, no `aggregateRating`), FAQPage on Home, FAQ, and pillars, and BreadcrumbList on inner pages.
 
-The only figures on the page are "78% of swaps without a supervisor", "Under 5 minutes to fill a shift", "4.5 hours saved per week", plus "100% OSHA cert enforced" and "Zero license gaps" in the certifications result and on the Manufacturing and Logistics certification cards. Every stats block has the note "Illustrative figures". They are not in JSON-LD. In `llms.txt` they sit only under "Illustrative figures (not yet sourced)". `llms.txt` is still pending approval. There are no testimonials.
+Figures are example scenarios, each followed by "Illustrative figures". Sourced lines only: 78% of swaps without a supervisor, under 5 minutes to fill a shift, 4.5 hours saved per week, 100% OSHA cert enforced, zero license gaps, 18 minutes not 22 hours, and 544 lost hours = 68 full shifts. A "200-person plant" frame is not in the sources, so it is not used. They are not in JSON-LD. In `llms.txt` they sit only under "Illustrative figures (not yet sourced)". `llms.txt` is still pending approval. There are no testimonials.
+
+## Home H1
+
+`HOME_H1` in `src/config.ts` is `'A' | 'B' | 'C'` from Hemmingway storytelling v2. **Temporary default is `C`** ("Look around. Someone just called out."). Change that one constant. Home still has exactly one `h1`.
+
+## Home hero
+
+`src/components/Hero.astro` is the interim hero, in the shape of the live blueroster.com hero: headline, support line, Book a demo, the operations-control-room photo from the asset library, and the live industry line as text (not links). Props are `h1`, `sub`, `imageSrc`, and `imageAlt`. Home renders `<Hero {...HOME_HERO} />`, so a later Blue Men hero replaces that one line. Restyle `Hero.astro`. Button fill is `--br-primary-dark` (`#064DB7`). Final art direction is still István and Alex. The illustration may sit near the header logo when that art arrives.
 
 ## Motion
 
@@ -168,7 +176,9 @@ The site is for review before publishing. Each row is something this handoff doe
 | Placeholder | Where it is linked | What is still missing |
 |---|---|---|
 | Home map hero | `/` hero | Blue Men map art (office, logistics, manufacturing, healthcare, and the other sectors). The art may sit near the header logo. The frame does not lock a clearance. |
-| Rooster animation | Home, empty slot under the hero | Position TBD by marketing and art direction. The slot is empty. |
+| Rooster animation · home | Home, `data-rooster-slot="home"` | Position TBD by marketing and art direction. The slot is empty. |
+| Rooster animation · quiz calculating | `/start`, `data-rooster-slot="quiz-calculating"` | Empty slot during the ~1.5 s calculating step. Skipped under reduced motion. Fallback is the static logo. |
+| Rooster animation · first visit | `data-rooster-slot="first-visit-loader"` | Empty slot on the first page view of a session (`sessionStorage` key `br-loader-seen`). Skipped under reduced motion. Fallback is the static logo. |
 | Blue Man poses | Home, industries, quiz result, WIP, 404, closing | Pose files. Figures are labeled placeholders. |
 | Product video | `/video` | Final cut. "Twenty seconds." stays hidden. `video_complete` is not fired. |
 | Why Blue Roster | Header, footer, `/blank` redirect | A full page. Current page is the central message only. |
@@ -203,7 +213,7 @@ The site is for review before publishing. Each row is something this handoff doe
 - Demo length, and which of (a) (b) (c) sends the mail.
 - Email legal footer (physical address in the message, privacy link).
 - Which logo file is final. Header uses the design-system full logo. Footer uses the knockout file.
-- Home hero art. The Blue Men map may sit near the logo.
+- Home hero art. The interim hero is `Hero.astro`. The Blue Men map may sit near the logo. `HOME_H1` is temporarily `C`.
 - A source for the figures. Until then they stay labelled "Illustrative figures".
 - Keyword titles for the 13 pillars.
 - Whether `/news` and `/projects` should keep redirecting to `/`.

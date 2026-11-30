@@ -1,16 +1,16 @@
 ---
-import { PROOF_STATS } from '../config';
+import { EXAMPLE_STATS } from '../config';
 import StatNote from './StatNote.astro';
 ---
 
-<section aria-label="Proof">
+<section aria-label="Example figures">
   <div class="wrap">
     <h2>Less chasing. More covered shifts.</h2>
+    <p class="lede">Example scenario. These are not sourced results.</p>
     <div class="proof" style="margin-top: calc(var(--spacing) * 4)">
-      {PROOF_STATS.map((stat) => (
+      {EXAMPLE_STATS.map((line) => (
         <article class="br-card-in">
-          <p class="stat-value">{stat.value}</p>
-          <p class="stat-label">{stat.label}</p>
+          <p>{line}</p>
           <StatNote />
         </article>
       ))}

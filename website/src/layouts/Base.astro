@@ -47,39 +47,35 @@ const clientConfig = {
     <link rel="icon" href="/favicon.png" />
     <script id="br-config" type="application/json" set:html={JSON.stringify(clientConfig)} />
     {jsonLd.map((node) => <script type="application/ld+json" set:html={JSON.stringify(node)} />)}
-    <script is:inline>
-      (function () {
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (document.readyState === 'complete') return;
-        document.documentElement.classList.add('is-loading');
-        var done = function () {
-          var root = document.documentElement;
-          if (!root.classList.contains('is-loading')) return;
-          if (reduce) {
-            root.classList.remove('is-loading');
-            return;
-          }
-          root.classList.add('is-loading-out');
-          setTimeout(function () {
-            root.classList.remove('is-loading', 'is-loading-out');
-          }, 200);
-        };
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', done);
-        } else {
-          done();
-        }
-        setTimeout(done, 1200);
-      })();
-    </script>
   </head>
   <body data-page-type={pageType}>
-    <div class="br-loader" role="status">
+    <div class="br-loader" id="br-first-visit-loader" role="status" hidden>
       <div>
         <img src="/brand/logo-full.svg" alt="" width="168" height="34" />
-        <p class="placeholder-tag">PROPOSAL · Logo animation by Matz (pending). Static loader.</p>
+        <div class="rooster-slot__frame" data-rooster-slot="first-visit-loader"></div>
+        <p class="placeholder-tag">PLACEHOLDER · Rooster animation · first-visit loader. Once per session. Static logo is the fallback.</p>
       </div>
     </div>
+    <script is:inline>
+      (function () {
+        var loader = document.getElementById('br-first-visit-loader');
+        if (!loader) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+          if (sessionStorage.getItem('br-loader-seen') === '1') return;
+          sessionStorage.setItem('br-loader-seen', '1');
+        } catch (e) {
+          return;
+        }
+        loader.hidden = false;
+        setTimeout(function () {
+          loader.classList.add('is-leaving');
+          setTimeout(function () {
+            loader.hidden = true;
+          }, 200);
+        }, 1200);
+      })();
+    </script>
     <a class="skip" href="#main">Skip to main content</a>
     <Header />
     <main id="main">

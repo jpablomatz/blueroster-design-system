@@ -19,9 +19,9 @@ const PAIN_PHRASE: Record<Pain, string> = {
 
 const WHY: Record<Pain, string> = {
   callouts:
-    'Open shifts go only to people who are certified, available and under OT. Under 5 minutes to fill a shift.',
-  certifications: 'Expired licenses never make the schedule. Zero license gaps.',
-  overtime: "Blue Roster flags who's already over OT before you make the call.",
+    'Example: open shifts go only to people who are certified, available and under OT. Under 5 minutes to fill a shift.',
+  certifications: 'Example: expired licenses never make the schedule. Zero license gaps.',
+  overtime: "Example: Blue Roster flags who's already over OT before you make the call.",
 };
 
 const ANCHOR: Record<Pain, string> = {
@@ -119,15 +119,25 @@ export function bootQuiz(root: HTMLElement): void {
     show('q3');
   });
 
+  let revealed = false;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   bindStep('q3', 'path', (value) => {
     const lightOn = flags().quiz_light_option;
     pathChoice = lightOn ? (value as PathChoice) : 'demo';
     track('quiz_q3', { path: pathChoice === 'light' ? 'light' : 'demo' });
     track('quiz_path_select', { path: pathChoice === 'light' ? 'light' : 'demo' });
-    finish();
+    if (reduceMotion) {
+      finish();
+      return;
+    }
+    show('calculating');
+    window.setTimeout(finish, 1500);
   });
 
   function finish(): void {
+    if (revealed) return;
+    revealed = true;
     const ind = industry || 'other';
     const href = resultHref(ind, pain);
     const phrase = pain ? PAIN_PHRASE[pain] : '';

@@ -1,0 +1,85 @@
+---
+/**
+ * PROPOSAL · Interim Home hero until the Blue Men map exists.
+ * Styled after the live blueroster.com hero (headline, support, two actions, operations photo, industry line).
+ * Final art direction is still István / Alex. Restyle this file, or replace `<Hero />` on Home.
+ * Tokens only. Button fill is --br-primary-dark. The photo is an existing live-site asset.
+ */
+interface Props {
+  h1: string;
+  sub: string;
+  imageSrc: string;
+  imageAlt: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const {
+  h1,
+  sub,
+  imageSrc,
+  imageAlt,
+  primaryHref = '/book-online',
+  primaryLabel = 'Book a demo',
+  secondaryHref = '/start',
+  secondaryLabel = 'Find your fit in 3 questions →',
+} = Astro.props;
+
+const ticker = [
+  'Manufacturing',
+  'Healthcare',
+  'Logistics',
+  'Security',
+  'Facilities',
+  'Distribution',
+  'Home Care',
+  'Construction',
+];
+---
+
+<section class="site-hero">
+  <div class="wrap site-hero__grid">
+    <div class="site-hero__copy">
+      <p class="eyebrow">Active Scheduling Platform</p>
+      <h1>{h1}</h1>
+      <p class="lede">{sub}</p>
+      <div class="row">
+        <a class="br-button" href={primaryHref} data-cta="book_demo" data-location="hero">{primaryLabel}</a>
+        <a class="br-button br-button--text" href={secondaryHref} data-cta="find_fit" data-location="hero" data-quiz-start="hero">{secondaryLabel}</a>
+      </div>
+    </div>
+    <img class="site-hero__photo br-parallax-slow" src={imageSrc} alt={imageAlt} />
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <ul>
+      {ticker.map((item) => <li>{item}</li>)}
+      {ticker.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .site-hero {
+    padding-top: calc(var(--spacing) * 8);
+    background: var(--br-contrast);
+  }
+  .site-hero__grid {
+    display: grid;
+    gap: calc(var(--spacing) * 6);
+    align-items: center;
+    padding-bottom: calc(var(--spacing) * 8);
+  }
+  .site-hero__copy { display: flex; flex-direction: column; gap: calc(var(--spacing) * 4); }
+  .site-hero__photo {
+    width: 100%;
+    max-height: calc(var(--spacing) * 90);
+    object-fit: cover;
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--br-component-border);
+  }
+  @media (min-width: 768px) {
+    .site-hero__grid { grid-template-columns: 1.05fr 0.95fr; }
+  }
+</style>

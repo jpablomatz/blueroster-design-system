@@ -20,6 +20,35 @@ export const quiz_light_option = false;
  */
 export const quiz_light_early_access = false;
 
+/**
+ * Home H1. Hemmingway storytelling v2, options A, B, and C.
+ * Temporary default is C (Matz). Change this one constant to switch.
+ * The page still has exactly one h1.
+ */
+export const HOME_H1 = 'C' as const;
+
+export const HOME_HEADLINES = {
+  A: {
+    h1: "Who's certified. Who's available. Who's already over OT.",
+    sub: 'Active Scheduling answers all three, for every team that works in shifts.',
+  },
+  B: {
+    h1: 'Every floor runs on shifts.',
+    sub: "Active Scheduling shows you who's certified, who's available, and who's already over OT — before you make the call.",
+  },
+  C: {
+    h1: 'Look around. Someone just called out.',
+    sub: 'Active Scheduling finds who can cover it: certified, available, and not already over OT.',
+  },
+} as const;
+
+/** Interim Home hero. Swap the component on the Home page; these props are the only copy and image it needs. */
+export const HOME_HERO = {
+  ...HOME_HEADLINES[HOME_H1],
+  imageSrc: '/assets/img/92f0db_bd02bbd89dec44ddbb75760c0ef82743~mv2.png',
+  imageAlt: 'Operations control room, from the live site asset library.',
+};
+
 export const ANALYTICS = {
   /** GTM container ID, e.g. GTM-XXXX. Empty = do not load GTM (and therefore not GA4). */
   gtmId: '',
@@ -59,14 +88,18 @@ export const SITE = {
   },
 } as const;
 
-export const PROOF_STATS = [
-  { value: '78%', label: 'of swaps without a supervisor' },
-  { value: 'Under 5 minutes', label: 'to fill a shift' },
-  { value: '4.5 hours', label: 'saved per week' },
-] as const;
-
-/** Allowed in llms.txt and schema only. Not in the on-page proof strip. */
-export const MACHINE_STATS = [
-  '100% OSHA cert enforced',
-  'Zero license gaps',
+/**
+ * Sourced figures only, shown as examples. Not in JSON-LD.
+ * "544 lost hours = 68 full shifts" is SPECS stat 7.
+ * "18 minutes, not 22 hours" is Hemmingway storytelling v2.
+ * A "200-person plant" frame is not in the sources, so it is not used.
+ */
+export const EXAMPLE_STATS = [
+  'Example: 78% of swaps without a supervisor',
+  'Example: under 5 minutes to fill a shift',
+  'Example: 4.5 hours saved per week',
+  'Example: 100% OSHA cert enforced',
+  'Example: zero license gaps',
+  'Example: 18 minutes, not 22 hours',
+  'Example: 544 lost hours = 68 full shifts',
 ] as const;

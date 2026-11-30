@@ -79,7 +79,7 @@ export function softwareSchema() {
 function withoutStats(text: string): string {
   return text
     .split(/(?<=\.)\s+/)
-    .filter((sentence) => !/under five minutes|under 5 minutes|4\.5|78%|100% osha|zero license gaps/i.test(sentence))
+    .filter((sentence) => !/under five minutes|under 5 minutes|4\.5|78%|100% osha|zero license gaps|544|68 full shifts|18 minutes|22 hours/i.test(sentence))
     .join(' ')
     .replace(/\s+/g, ' ')
     .trim();

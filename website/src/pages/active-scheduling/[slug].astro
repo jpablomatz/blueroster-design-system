@@ -47,7 +47,7 @@ if (pillar.faqs.length) jsonLd.push(faqSchema(pillar.faqs));
           if (block.type === 'stat') {
             return (
               <article class="card">
-                <p class="stat-value">{block.value}</p>
+                <p class="stat-value">Example: {block.value}</p>
                 <p class="stat-label">{block.label}</p>
                 <StatNote />
               </article>

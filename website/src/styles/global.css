@@ -549,8 +549,8 @@ details.faq p { margin-top: calc(var(--spacing) * 2); color: var(--br-neutral-da
   text-align: center;
   padding: var(--gutter);
 }
-html.is-loading .br-loader { display: grid; }
-html.is-loading-out .br-loader { opacity: 0; transition: opacity 200ms linear; }
+.br-loader:not([hidden]) { display: grid; }
+.br-loader.is-leaving { opacity: 0; transition: opacity 200ms linear; }
 
 .consent {
   position: fixed;
@@ -659,5 +659,5 @@ html.is-loading-out .br-loader { opacity: 0; transition: opacity 200ms linear; }
     transform: none !important;
     opacity: 1 !important;
   }
-  html.is-loading-out .br-loader { transition: none; }
+  .br-loader.is-leaving { transition: none; }
 }

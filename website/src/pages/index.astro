@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
 import ProofStrip from '../components/ProofStrip.astro';
 import Closing from '../components/Closing.astro';
 import BlueMan from '../components/BlueMan.astro';
@@ -8,6 +9,7 @@ import { homeFaqs } from '../data/faq';
 import StatNote from '../components/StatNote.astro';
 import { hasStat } from '../lib/stats';
 import { faqSchema, organizationSchema, softwareSchema, websiteSchema } from '../lib/seo';
+import { HOME_HERO } from '../config';
 
 const groups = ["Who's certified?", "Who's available?", "Who's already over OT?", 'Runs the whole operation'];
 const shots = [
@@ -24,18 +26,8 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
   pageType="home"
   jsonLd={jsonLd}
 >
-  <section class="hero-ph">
-    <div class="wrap hero-ph__frame">
-      <p class="placeholder-tag">PLACEHOLDER · Future Blue Men map hero (office, logistics, manufacturing, healthcare, and the other sectors). The illustration may sit near the header logo. Art direction is still in review.</p>
-      <div class="hero-card">
-        <h1>Who's certified. Who's available. Who's already over OT.</h1>
-        <p class="lede" style="margin: calc(var(--spacing) * 3) 0">Active Scheduling answers all three, for every team that works in shifts.</p>
-        <div class="row">
-          <a class="br-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
-          <a class="br-button br-button--text" href="/start" data-cta="find_fit" data-location="hero" data-quiz-start="hero">Find your fit in 3 questions →</a>
-        </div>
-      </div>
-    </div>
+  <Hero {...HOME_HERO} />
+  <section>
     <div class="wrap">
       <div class="quiz-band">
         <div>
@@ -50,7 +42,7 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
   <section class="band" aria-label="Rooster animation">
     <div class="wrap">
       <p class="placeholder-tag">PLACEHOLDER · Rooster animation. Position TBD by marketing and art direction.</p>
-      <div class="rooster-slot__frame" data-rooster-slot></div>
+      <div class="rooster-slot__frame" data-rooster-slot="home"></div>
     </div>
   </section>
 
