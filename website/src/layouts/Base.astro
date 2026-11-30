@@ -1,0 +1,103 @@
+---
+import '../../../tokens/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ANALYTICS, FORM_ENDPOINTS, quiz_light_early_access, quiz_light_option, SITE } from '../config';
+import type { Crumb } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  pageType: string;
+  noindex?: boolean;
+  crumbs?: Crumb[];
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, pageType, noindex = false, crumbs = [], jsonLd = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = new URL('/assets/img/92f0db_7bb0eaf8a1794762bc9289442eb10922~mv2.png', Astro.site).toString();
+const clientConfig = {
+  gtmId: ANALYTICS.gtmId,
+  linkedInPartnerId: ANALYTICS.linkedInPartnerId,
+  quiz_light_option,
+  quiz_light_early_access,
+  endpoints: FORM_ENDPOINTS,
+  pageType,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.legalName} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" />
+    <script id="br-config" type="application/json" set:html={JSON.stringify(clientConfig)} />
+    {jsonLd.map((node) => <script type="application/ld+json" set:html={JSON.stringify(node)} />)}
+    <script is:inline>
+      (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (document.readyState === 'complete') return;
+        document.documentElement.classList.add('is-loading');
+        var done = function () {
+          var root = document.documentElement;
+          if (!root.classList.contains('is-loading')) return;
+          if (reduce) {
+            root.classList.remove('is-loading');
+            return;
+          }
+          root.classList.add('is-loading-out');
+          setTimeout(function () {
+            root.classList.remove('is-loading', 'is-loading-out');
+          }, 200);
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', done);
+        } else {
+          done();
+        }
+        setTimeout(done, 1200);
+      })();
+    </script>
+  </head>
+  <body data-page-type={pageType}>
+    <div class="br-loader" role="status">
+      <div>
+        <img src="/brand/logo-full.svg" alt="" width="168" height="34" />
+        <p class="placeholder-tag">PROPOSAL · Logo animation by Matz (pending). Static loader.</p>
+      </div>
+    </div>
+    <a class="skip" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <div class="consent" data-consent hidden>
+      <p><strong>Analytics</strong></p>
+      <p>We would like to measure which pages help, using Google Tag Manager (GA4) and the LinkedIn Insight Tag. Nothing loads until you allow it.</p>
+      <p data-consent-empty class="todo">Tag IDs are empty in config, so allowing analytics still loads nothing.</p>
+      <div class="row">
+        <button class="br-button" type="button" data-consent-accept>Allow</button>
+        <button class="br-button br-button--ghost" type="button" data-consent-reject>Decline</button>
+      </div>
+    </div>
+    <script>
+      import { bootSite } from '../islands/site';
+      bootSite();
+    </script>
+  </body>
+</html>

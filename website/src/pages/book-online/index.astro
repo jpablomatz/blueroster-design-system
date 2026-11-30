@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import AttributionFields from '../../components/AttributionFields.astro';
+import { SITE } from '../../config';
+
+const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const times = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM'];
+---
+
+<Base
+  title="Book a Blue Roster Demo"
+  description="Decision page for the demo form. Nothing is booked from this preview."
+  pageType="demo"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="wrap stack">
+      <p class="placeholder-tag">DECISION PAGE · for the in-house developers. noindex. Submit is disabled. demo_booked does not fire here.</p>
+      <h1>See Active Scheduling on your own schedule.</h1>
+      <p class="lede">Who's certified. Who's available. Who's already over OT. We'll show you how Blue Roster answers all three, for your operation.</p>
+      <ul>
+        <li>Fill an open shift in under 5 minutes.</li>
+        <li>Save managers 4.5 hours a week.</li>
+        <li>78% of shift swaps handled without a supervisor.</li>
+      </ul>
+      <p class="stat-note">Illustrative figures</p>
+      <p class="todo">[Pendiente: duración de la demo]</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack">
+      <h2>What should happen on a real submit</h2>
+      <ol>
+        <li>An email to {SITE.demoInbox} with the appointment and the contact details. Copy: <a href="/book-online/emails">demo email draft</a>.</li>
+        <li>A confirmation email to the prospect with an .ics invite. Same draft, first message.</li>
+        <li><code>demo_booked</code> fires only after that success, with source_page and quiz_completed. This preview never fires it.</li>
+      </ol>
+      <p>Industry and pain from the questionnaire are stored in sessionStorage (<code>br-quiz</code>) so a future form can preload them. The fields below stay disabled.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap contact-layout">
+      <form class="card stack" data-form="demo" action="#" method="post">
+        <p class="eyebrow">Placeholder preview</p>
+        <h2>Pick a time that works.</h2>
+        <p>Times shown in your time zone. [Pendiente: timezone]</p>
+        <p class="todo">PROPOSAL · date and time are a static composition of br-single-datepicker and br-time-selector. Mobiscroll is not bundled and no paid script is loaded.</p>
+        <div class="calendar" aria-disabled="true">
+          {days.map((d) => <button type="button" disabled>{d}</button>)}
+          {Array.from({ length: 14 }, (_, i) => <button type="button" disabled>{i + 1}</button>)}
+        </div>
+        <div class="times br-radio-list" aria-disabled="true">
+          {times.map((t) => <button type="button" disabled>{t}</button>)}
+        </div>
+        <h2>Tell us about you.</h2>
+        <div class="form-grid two">
+          <label class="br-field">Full name *<input class="br-input" name="name" disabled placeholder="Jane Smith" /></label>
+          <label class="br-field">Work email *<input class="br-input" name="email" type="email" disabled placeholder="jane@company.com" /></label>
+          <label class="br-field">Phone<input class="br-input" name="phone" disabled /></label>
+          <label class="br-field">Company<input class="br-input" name="company" disabled /></label>
+          <label class="br-field">Job title<input class="br-input" name="role" disabled /></label>
+          <label class="br-field">Industry<input class="br-input" name="industry" disabled placeholder="Prefilled from the questionnaire when one was completed" /></label>
+        </div>
+        <label class="br-field">Anything we should know before the call?
+          <textarea class="br-textarea" name="message" disabled></textarea>
+        </label>
+        <p>By booking, you agree to receive reminders about this demo by email. [Pendiente: SMS only if phone reminders stay.]</p>
+        <AttributionFields />
+        <button class="br-button" type="submit" disabled>Book my demo</button>
+        <p class="todo">Disabled on purpose. FORM_ENDPOINTS.demo is empty. No request is sent.</p>
+      </form>
+      <div class="stack">
+        <article class="br-result-state">
+          <p class="eyebrow">Confirmation specimen · not live</p>
+          <h2>You're booked.</h2>
+          <p>{'{date}'} at {'{time}'} {'{tz}'}. We've sent the details and a calendar invite to {'{email}'}.</p>
+          <p>Need to change it? Use the link in your email.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Three ways to build it</h2>
+      <div class="options" style="margin-top: calc(var(--spacing) * 4)">
+        <article>
+          <h3>(a) Own form + own email sending</h3>
+          <p><strong>Pros.</strong> No scheduler vendor. The two emails and the .ics stay in the team's stack. <code>demo_booked</code> can fire from our own success response.</p>
+          <p><strong>Cons.</strong> The team owns deliverability, SPF/DKIM, time zones, and the calendar invite. More code to keep.</p>
+        </article>
+        <article>
+          <h3>(b) Cal.com</h3>
+          <p><strong>Pros.</strong> Scheduling, time zones, and calendar invites already exist. A redirect or embed is enough for the visitor.</p>
+          <p><strong>Cons.</strong> External account. <code>demo_booked</code> still has to be wired from their webhook. The privacy notice has to name the processor. Not connected in this handoff.</p>
+        </article>
+        <article>
+          <h3>(c) Firebase</h3>
+          <p><strong>Pros.</strong> Likely host. Cloud Functions plus the Trigger Email extension can send both messages from a document write, and a function can attach the .ics.</p>
+          <p><strong>Cons.</strong> The extension still needs a mail transport. Function secrets must stay out of this repo. Hosting remains the developers' choice.</p>
+        </article>
+      </div>
+      <p style="margin-top: calc(var(--spacing) * 4)">Email copy: <a href="/book-online/emails">demo email draft</a>. Reply-to mailbox and the legal footer are Pendiente.</p>
+    </div>
+  </section>
+</Base>

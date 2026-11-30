@@ -1,0 +1,6 @@
+---
+import IndustryView from '../components/IndustryView.astro';
+import { getIndustry } from '../data/industries';
+const industry = getIndustry('manufacturing')!;
+---
+<IndustryView industry={industry} />

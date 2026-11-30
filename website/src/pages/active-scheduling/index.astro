@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+import pillars from '../../data/pillars.json';
+import { breadcrumbSchema } from '../../lib/seo';
+
+const definition =
+  'Active Scheduling is a scheduling approach that checks three things before a shift is offered: who\'s certified, who\'s available, and who\'s already over overtime. Blue Roster combines demand-driven scheduling, a rules engine, certification tracking and real-time coverage in one platform.';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Active Scheduling', path: '/active-scheduling' },
+];
+const groups = ["Who's certified?", "Who's available?", "Who's already over OT?", 'Runs the whole operation'];
+---
+
+<Base
+  title="What Is Active Scheduling? | Blue Roster"
+  description="Active Scheduling checks who's certified, who's available, and who's already over overtime before a shift is offered."
+  pageType="hub"
+  crumbs={crumbs}
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <section class="page-hero">
+    <div class="wrap stack">
+      <p class="crumbs"><a href="/">Home</a> / Active Scheduling</p>
+      <h1>Active Scheduling</h1>
+      <p class="lede">{definition}</p>
+      <p>Scheduling that checks before you call. Certified, available, and under OT — every shift.</p>
+      <div class="row">
+        <a class="br-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
+        <a class="br-button br-button--text" href="/start" data-cta="find_fit" data-location="hero" data-quiz-start="industry_hero">Find your fit in 3 questions →</a>
+      </div>
+      <p class="todo">PROPOSAL · hub subcopy from Neil A6. The older "8 pillars" heading is not used. 13 pillars are linked below. 8 vs 13 is still an open question on the site-flow diagram; this build ships 13.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Thirteen questions. One platform.</h2>
+      <div class="pillar-grid" style="margin-top: calc(var(--spacing) * 4)">
+        {groups.map((group) => (
+          <h3 class="group-label">{group}</h3>
+        ))}
+      </div>
+      <div class="cards" id="pillars">
+        {pillars.map((pillar) => (
+          <a class="card br-card-in" id={pillar.slug} href={`/active-scheduling/${pillar.slug}`}>
+            <p class="eyebrow">{pillar.group}</p>
+            <h3>{pillar.h1}</h3>
+            <p>{pillar.blurb}</p>
+          </a>
+        ))}
+      </div>
+      <p class="todo">Quiz anchors #coverage-gaps, #skills-certifications, and #overtime-costs are the ids on those three cards.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Industries with a page</h2>
+      <div class="cards three" style="margin-top: calc(var(--spacing) * 4)">
+        <a class="card" href="/manufacturing"><h3>Manufacturing</h3></a>
+        <a class="card" href="/logistics"><h3>Logistics</h3></a>
+        <a class="card" href="/healthcare"><h3>Healthcare</h3></a>
+      </div>
+      <p class="todo">[Pendiente: Security, Facilities, Retail &amp; Food Service had no page. They are not listed until a page exists.]</p>
+    </div>
+  </section>
+
+  <Closing heading="See Active Scheduling on your own floor." body="Bring one messy week. [Pendiente: duración de la demo]." />
+</Base>

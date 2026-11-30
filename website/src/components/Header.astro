@@ -1,0 +1,78 @@
+---
+import pillars from '../data/pillars.json';
+
+const groups = ['Who\'s certified?', 'Who\'s available?', 'Who\'s already over OT?', 'Runs the whole operation'];
+---
+
+<header class="site-header" data-header>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Blue Roster, home">
+      <img src="/brand/logo-full.svg" alt="" width="168" height="34" />
+    </a>
+    <nav class="nav-main" aria-label="Primary">
+      <details class="nav-drop">
+        <summary>Active Scheduling</summary>
+        <div class="nav-panel">
+          <a href="/active-scheduling">Overview</a>
+          {groups.map((group) => (
+            <span>
+              <span class="group">{group}</span>
+              {pillars.filter((p) => p.group === group).map((p) => (
+                <a href={`/active-scheduling/${p.slug}`}>{p.h1}</a>
+              ))}
+            </span>
+          ))}
+        </div>
+      </details>
+      <details class="nav-drop">
+        <summary>Industries</summary>
+        <div class="nav-panel">
+          <a href="/manufacturing">Manufacturing</a>
+          <a href="/logistics">Logistics</a>
+          <a href="/healthcare">Healthcare</a>
+        </div>
+      </details>
+      <a href="/why-blue-roster">Why Blue Roster</a>
+      <a href="/faq">FAQ</a>
+      <a href="/help">Help</a>
+    </nav>
+    <a class="br-button header-cta" href="/book-online" data-cta="book_demo" data-location="header">Book a demo</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-mobile" data-nav-toggle>
+      <span class="material-icons-outlined" aria-hidden="true">menu</span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+  </div>
+</header>
+<nav id="nav-mobile" class="nav-mobile" data-nav-panel hidden aria-label="Mobile">
+  <details>
+    <summary>Active Scheduling</summary>
+    <div class="nav-panel">
+      <a href="/active-scheduling">Overview</a>
+      {pillars.map((p) => <a href={`/active-scheduling/${p.slug}`}>{p.h1}</a>)}
+    </div>
+  </details>
+  <details>
+    <summary>Industries</summary>
+    <div class="nav-panel">
+      <a href="/manufacturing">Manufacturing</a>
+      <a href="/logistics">Logistics</a>
+      <a href="/healthcare">Healthcare</a>
+    </div>
+  </details>
+  <a href="/why-blue-roster">Why Blue Roster</a>
+  <a href="/faq">FAQ</a>
+  <a href="/help">Help</a>
+</nav>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+</style>

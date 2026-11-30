@@ -1,0 +1,58 @@
+---
+import { SITE } from '../config';
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <img class="footer-logo" src="/brand/logo-full-knockout.svg" alt="" width="168" height="34" />
+      <p>Active Scheduling Platform for shift-based operations.</p>
+      <p>{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}<br /><a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a></p>
+    </div>
+    <div>
+      <h2>Product</h2>
+      <ul>
+        <li><a href="/active-scheduling">Active Scheduling</a></li>
+        <li><a href="/active-scheduling/schedule-builder">Schedule builder</a></li>
+        <li><a href="/active-scheduling/overtime-costs">Overtime costs</a></li>
+        <li><a href="/active-scheduling/coverage-gaps">Coverage gaps</a></li>
+        <li><a href="/active-scheduling">All topics</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Industries</h2>
+      <ul>
+        <li><a href="/manufacturing">Manufacturing</a></li>
+        <li><a href="/healthcare">Healthcare</a></li>
+        <li><a href="/logistics">Logistics</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/why-blue-roster">Why Blue Roster</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/help">Help center</a></li>
+        <li><a href="/contact">Contact us</a></li>
+        <li><a href="/book-online" data-cta="book_demo" data-location="footer">Book a demo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Follow</h2>
+      <ul>
+        <li><a href={SITE.social.linkedin}>LinkedIn</a></li>
+        <li><a href={SITE.social.facebook}>Facebook</a></li>
+        <li><a href={SITE.social.instagram}>Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© {year} Blue Roster. All rights reserved.</p>
+    <p>
+      <a href="/privacy">Privacy</a>
+      · <a href="/terms">Terms</a>
+      · <a href="/sitemap.xml">Sitemap</a>
+    </p>
+  </div>
+</footer>

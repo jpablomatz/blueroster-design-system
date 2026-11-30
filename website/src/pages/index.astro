@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import ProofStrip from '../components/ProofStrip.astro';
+import Closing from '../components/Closing.astro';
+import BlueMan from '../components/BlueMan.astro';
+import pillars from '../data/pillars.json';
+import { homeFaqs } from '../data/faq';
+import StatNote from '../components/StatNote.astro';
+import { hasStat } from '../lib/stats';
+import { faqSchema, organizationSchema, softwareSchema, websiteSchema } from '../lib/seo';
+
+const groups = ["Who's certified?", "Who's available?", "Who's already over OT?", 'Runs the whole operation'];
+const shots = [
+  { src: '/assets/img/92f0db_78296e1294644b6daab88d04008d898d~mv2.png', alt: 'Schedules screen from the live site asset library.' },
+  { src: '/assets/img/92f0db_934f6286c18145a1b9d3039a4369116a~mv2.png', alt: 'Action Center screen from the live site asset library.' },
+  { src: '/assets/img/92f0db_b2f19796a73b451f8caefc7188a2efb5~mv2.webp', alt: 'Phone screenshot from the live site asset library.', fast: true },
+];
+const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSchema(homeFaqs)];
+---
+
+<Base
+  title="Active Scheduling Software for Shift Work | Blue Roster"
+  description="Blue Roster checks who's certified, who's available and who's already over OT — and fills open shifts in under 5 minutes. For manufacturing, logistics and healthcare."
+  pageType="home"
+  jsonLd={jsonLd}
+>
+  <section class="hero-ph">
+    <div class="wrap hero-ph__frame">
+      <p class="placeholder-tag">PLACEHOLDER · Future Blue Men map hero (office, logistics, manufacturing, healthcare, and the other sectors). The illustration may sit near the header logo. Art direction is still in review.</p>
+      <div class="hero-card">
+        <h1>Who's certified. Who's available. Who's already over OT.</h1>
+        <p class="lede" style="margin: calc(var(--spacing) * 3) 0">Active Scheduling answers all three, for every team that works in shifts.</p>
+        <div class="row">
+          <a class="br-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
+          <a class="br-button br-button--text" href="/start" data-cta="find_fit" data-location="hero" data-quiz-start="hero">Find your fit in 3 questions →</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="quiz-band">
+        <div>
+          <h2>Find your fastest path to a full schedule.</h2>
+          <p>Three quick questions. Takes under a minute.</p>
+        </div>
+        <a class="br-button" href="/start" data-cta="find_fit" data-location="home_band" data-quiz-start="home_band">Start</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Rooster animation">
+    <div class="wrap">
+      <p class="placeholder-tag">PLACEHOLDER · Rooster animation. Position TBD by marketing and art direction.</p>
+      <div class="rooster-slot__frame" data-rooster-slot></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <BlueMan pose="desk-stressed" />
+      <div class="stack">
+        <h2>Scheduling used to be a guessing game.</h2>
+        <p>A call-out. A spreadsheet that's already out of date. A group text nobody answers. The hard part was never building the schedule. It's knowing, right now, who can actually take the shift.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="stack">
+        <h2>Schedules that think before you do.</h2>
+        <p>Traditional scheduling tells you who's on the calendar. Active Scheduling tells you who can work it: certified, available, and within overtime rules.</p>
+        <div class="cards">
+          <article class="card br-card-in"><h3>Who's certified</h3><p>Licenses and skills checked before the shift is offered.</p></article>
+          <article class="card br-card-in"><h3>Who's available</h3><p>The open shift goes to people who can actually take it.</p></article>
+          <article class="card br-card-in"><h3>Who's already over OT</h3><p>Overtime follows your rules, not whoever answers first.</p></article>
+        </div>
+      </div>
+      <BlueMan pose="standing-thinking" />
+    </div>
+  </section>
+
+  <section class="band" id="how-it-works">
+    <div class="wrap">
+      <div class="split">
+        <BlueMan pose="standing-tablet" />
+        <div>
+          <h2>From call-out to covered, in three steps.</h2>
+          <p class="todo">PROPOSAL · "Checking phone" is Standing tablet. The pose library in this handoff has no phone pose.</p>
+        </div>
+      </div>
+      <div class="cards three" style="margin-top: calc(var(--spacing) * 6)">
+        <article class="card br-card-in">
+          <p class="step-no">01</p>
+          <h3>A gap opens.</h3>
+          <p>A call-out, a demand spike, a swap request.</p>
+          <img class="shot br-parallax-slow" src={shots[0].src} alt={shots[0].alt} />
+        </article>
+        <article class="card br-card-in">
+          <p class="step-no">02</p>
+          <h3>Blue Roster finds the fit.</h3>
+          <p>Only people with valid certifications, who are available and within your OT rules.</p>
+          <img class="shot br-parallax-slow" src={shots[1].src} alt={shots[1].alt} />
+        </article>
+        <article class="card br-card-in">
+          <p class="step-no">03</p>
+          <h3>The shift gets filled.</h3>
+          <p>They accept in the browser, and the schedule updates for everyone.</p>
+          <img class={`shot br-parallax-fast`} src={shots[2].src} alt={shots[2].alt} />
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <ProofStrip />
+
+  <section>
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Every question your schedule has to answer.</h2>
+          <p class="lede">Pick a question. See how Blue Roster answers it.</p>
+        </div>
+        <BlueMan pose="holding-laptop" />
+      </div>
+      <div class="pillar-grid" style="margin-top: calc(var(--spacing) * 6)">
+        {groups.map((group) => (
+          <>
+            <h3 class="group-label">{group}</h3>
+            {pillars.filter((p) => p.group === group).map((p) => (
+              <a class="br-card-in" href={`/active-scheduling/${p.slug}`}>
+                <h3>{p.h1}</h3>
+                <p>{p.blurb}</p>
+              </a>
+            ))}
+          </>
+        ))}
+      </div>
+      <p style="margin-top: calc(var(--spacing) * 4)"><a href="/active-scheduling">Explore Active Scheduling →</a></p>
+      <p class="todo">[Pendiente: Schedule Builder blurb — confirm against the pillar page.] Open question from the site-flow diagram: 8 vs 13 pillars. This build ships 13.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Different floors. Same question.</h2>
+        <p class="lede">Who can take this shift?</p>
+        <div class="cards" style="margin-top: calc(var(--spacing) * 4)">
+          <a class="card" href="/healthcare"><h3>Healthcare</h3><p>Credentialed coverage, every shift.</p></a>
+          <a class="card" href="/logistics"><h3>Logistics</h3><p>Peak season, certified on the equipment.</p></a>
+          <a class="card" href="/manufacturing"><h3>Manufacturing</h3><p>The line needs someone certified on it.</p></a>
+        </div>
+        <p class="todo">[Pendiente: Fire &amp; Police industry page]</p>
+      </div>
+      <BlueMan pose="coveralls" />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="max-width: 48rem">
+      <h2>Still have questions? Good.</h2>
+      <div style="margin-top: calc(var(--spacing) * 4)">
+        {homeFaqs.map((item) => (
+          <details class="faq" data-faq={item.q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+            {hasStat(item.a) && <StatNote />}
+          </details>
+        ))}
+      </div>
+      <p style="margin-top: calc(var(--spacing) * 4)"><a href="/faq">All questions →</a></p>
+    </div>
+  </section>
+
+  <Closing heading="See Active Scheduling on your own floor." body="Bring your messiest week. We'll show you how it handles it. [Pendiente: duración de la demo]." />
+</Base>

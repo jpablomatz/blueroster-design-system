@@ -1,0 +1,18 @@
+{
+  "name": "blueroster-website",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Blue Roster marketing website, Phase 1 local handoff. Static Astro build. No hosting config.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-links.mjs",
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "@fontsource/material-icons-outlined": "^5.2.5",
+    "@fontsource/roboto": "^5.2.6",
+    "astro": "^5.16.0"
+  }
+}

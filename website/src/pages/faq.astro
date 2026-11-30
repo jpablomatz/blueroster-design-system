@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import { faqs } from '../data/faq';
+import StatNote from '../components/StatNote.astro';
+import { hasStat } from '../lib/stats';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'FAQ', path: '/faq' },
+];
+---
+
+<Base
+  title="Blue Roster FAQ: Active Scheduling Questions"
+  description="Answers about Active Scheduling, certifications, overtime, and how a rules engine differs from a shift calendar."
+  pageType="faq"
+  crumbs={crumbs}
+  jsonLd={[breadcrumbSchema(crumbs), faqSchema(faqs)]}
+>
+  <section class="page-hero">
+    <div class="wrap" style="max-width: 48rem">
+      <p class="crumbs"><a href="/">Home</a> / FAQ</p>
+      <h1>Questions about Active Scheduling</h1>
+      <div style="margin-top: calc(var(--spacing) * 5)">
+        {faqs.map((item, i) => (
+          <details class="faq" data-faq={`faq-${i + 1}`}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+            {hasStat(item.a) && <StatNote />}
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Closing heading="Ready to stop chasing shifts?" body="Book a walkthrough and see Active Scheduling with your own rules. [Pendiente: duración de la demo]." />
+</Base>

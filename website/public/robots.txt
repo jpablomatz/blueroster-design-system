@@ -1,0 +1,17 @@
+# Regenerated for the Phase 1 static handoff.
+# AI-crawler rules are Pendiente. GPTBot, ClaudeBot, and PerplexityBot are not blocked.
+# noindex pages are left out of the sitemap. robots noindex is set on those pages.
+
+User-agent: *
+Allow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: dotbot
+Crawl-delay: 10
+
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+Sitemap: https://blueroster.com/sitemap.xml
