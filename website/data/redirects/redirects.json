@@ -1,0 +1,332 @@
+[
+  {
+    "from": "/blank",
+    "to": "/why-blue-roster",
+    "code": 301,
+    "notes": "Duplicate of Why Blue Roster"
+  },
+  {
+    "from": "/news",
+    "to": "/",
+    "code": 301,
+    "notes": "Pendiente: target proposed as / (live URL 404s)"
+  },
+  {
+    "from": "/projects",
+    "to": "/",
+    "code": 301,
+    "notes": "Pendiente: target proposed as / (live URL 404s)"
+  },
+  {
+    "from": "/index.html",
+    "to": "/",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling.html",
+    "to": "/active-scheduling",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/coverage-gaps.html",
+    "to": "/active-scheduling/coverage-gaps",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/demand-matching.html",
+    "to": "/active-scheduling/demand-matching",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/integrations.html",
+    "to": "/active-scheduling/integrations",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/labor-compliance.html",
+    "to": "/active-scheduling/labor-compliance",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/mobile-app.html",
+    "to": "/active-scheduling/mobile-app",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/multi-site.html",
+    "to": "/active-scheduling/multi-site",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/overtime-costs.html",
+    "to": "/active-scheduling/overtime-costs",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/retention.html",
+    "to": "/active-scheduling/retention",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/schedule-builder.html",
+    "to": "/active-scheduling/schedule-builder",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/shift-swaps.html",
+    "to": "/active-scheduling/shift-swaps",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/skills-certifications.html",
+    "to": "/active-scheduling/skills-certifications",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/team-communication.html",
+    "to": "/active-scheduling/team-communication",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/time-off-requests.html",
+    "to": "/active-scheduling/time-off-requests",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/blank.html",
+    "to": "/why-blue-roster",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/book-online.html",
+    "to": "/book-online",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/faq.html",
+    "to": "/faq",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/healthcare.html",
+    "to": "/healthcare",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help.html",
+    "to": "/help",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/categories/administrator-features.html",
+    "to": "/help/categories/administrator-features",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/categories/employee-tool.html",
+    "to": "/help/categories/employee-tool",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/categories/getting-started.html",
+    "to": "/help/categories/getting-started",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/logistics.html",
+    "to": "/logistics",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/manufacturing.html",
+    "to": "/manufacturing",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/complete-administrator-manual.html",
+    "to": "/post/complete-administrator-manual",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/frequently-asked-questions-faq.html",
+    "to": "/post/frequently-asked-questions-faq",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/gantt-views.html",
+    "to": "/post/gantt-views",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/give-feedback.html",
+    "to": "/post/give-feedback",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/introduction-to-the-administrator-application.html",
+    "to": "/post/introduction-to-the-administrator-application",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/mastering-catalogs.html",
+    "to": "/post/mastering-catalogs",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/quick-start-on-mobile.html",
+    "to": "/post/quick-start-on-mobile",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/roles-permissions.html",
+    "to": "/post/roles-permissions",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/schedule-catalogs.html",
+    "to": "/post/schedule-catalogs",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/schedules.html",
+    "to": "/post/schedules",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/training-module-the-action-center.html",
+    "to": "/post/training-module-the-action-center",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/user-guide-blue-roster-digital-agenda-management-tool.html",
+    "to": "/post/user-guide-blue-roster-digital-agenda-management-tool",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/post/workload.html",
+    "to": "/post/workload",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/service-page/intro-to-blue-roster-software.html",
+    "to": "/service-page/intro-to-blue-roster-software",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/video.html",
+    "to": "/video",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/why-blue-roster.html",
+    "to": "/why-blue-roster",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/tags/access.html",
+    "to": "/help/tags/access",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/tags/assignments.html",
+    "to": "/help/tags/assignments",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/tags/faq.html",
+    "to": "/help/tags/faq",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/tags/fixes.html",
+    "to": "/help/tags/fixes",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/tags/help.html",
+    "to": "/help/tags/help",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/tags/permissons.html",
+    "to": "/help/tags/permissons",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/tags/security.html",
+    "to": "/help/tags/security",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/tags/staffing.html",
+    "to": "/help/tags/staffing",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/help/tags/support.html",
+    "to": "/help/tags/support",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/news.html",
+    "to": "/news",
+    "code": 301,
+    "notes": "Wix .html alias"
+  },
+  {
+    "from": "/projects.html",
+    "to": "/projects",
+    "code": 301,
+    "notes": "Wix .html alias"
+  }
+]

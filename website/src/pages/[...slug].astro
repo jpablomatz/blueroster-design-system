@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { wipPages } from '../data/wip';
+
+export function getStaticPaths() {
+  return Object.entries(wipPages).map(([slug, name]) => ({
+    params: { slug },
+    props: { name },
+  }));
+}
+
+const { name } = Astro.props;
+---
+
+<Base
+  title={`${name} · Coming soon | Blue Roster`}
+  description="This Blue Roster page is in progress. Explore Active Scheduling while we finish it."
+  pageType="wip"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="wrap split wip">
+      <div class="stack">
+        <p class="eyebrow">Work in progress</p>
+        <h1>This page is still on shift.</h1>
+        <p class="lede">We're finishing it right now. Check back soon.</p>
+        <p>In the meantime, the rest of the site is open for business.</p>
+        <p class="todo">Placeholder for {name}. This is not legal text. Privacy, terms, cookies, accessibility, and security need a real review before they can be indexed. The leads address for “Talk to us” is.</p>
+        <div class="row">
+          <a class="mkt-button" href="/" data-cta="back_home" data-location="wip">Back to home</a>
+          <a class="mkt-button mkt-button--ghost" href="/contact" data-cta="talk_to_us" data-location="wip">Talk to us</a>
+        </div>
+      </div>
+      <figure class="figure blue-man mkt-float">
+        <img class="mark" src="/brand/logo-mark.svg" alt="" />
+        <figcaption>A Blue Man waving from the job site.</figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>

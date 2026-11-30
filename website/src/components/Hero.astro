@@ -1,0 +1,208 @@
+---
+/**
+ * Swappable marketing hero. Home renders <Hero {...HOME_HERO} />.
+ * Change HOME_HERO.photo to swap the picture. Swap this component to replace the hero.
+ */
+interface Photo {
+  imageSrc: string;
+  imageAlt: string;
+  /** Used below 768px. Desktop keeps imageSrc. */
+  imageSrcMobile?: string;
+  /** `parapet` pins the picture to the left so the headline sits on the dark rail. */
+  place?: 'parapet';
+  imageCrop?: { scale: number; origin: string };
+}
+interface Crumb {
+  href?: string;
+  label: string;
+  current?: boolean;
+}
+interface Props {
+  h1: string;
+  sub: string;
+  photo: Photo;
+  eyebrow?: string;
+  cardSrc?: string;
+  cardAlt?: string;
+  showTicker?: boolean;
+  ticker?: string[];
+  crumbs?: Crumb[];
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  quizSource?: string;
+}
+const {
+  h1,
+  sub,
+  photo,
+  eyebrow = 'Active Scheduling Platform',
+  cardSrc,
+  cardAlt = '',
+  showTicker = false,
+  ticker = [],
+  crumbs = [],
+  primaryHref = '/book-online',
+  primaryLabel = 'Book a demo',
+  secondaryHref = '/start',
+  secondaryLabel = 'Find your fit in 3 questions →',
+  quizSource = 'hero',
+} = Astro.props;
+const scale = photo.imageCrop?.scale ?? 1;
+const origin = photo.imageCrop?.origin ?? '0% 0%';
+---
+
+<section class:list={['hero-alt', { 'is-parapet': photo.place === 'parapet' }]}>
+  <div class="hero-alt__visual">
+    <picture>
+      {photo.imageSrcMobile && (
+        <source media="(max-width: 767px)" srcset={photo.imageSrcMobile} type="image/webp" />
+      )}
+      <img
+        src={photo.imageSrc}
+        alt={photo.imageAlt}
+        fetchpriority="high"
+        style={`--hero-scale: ${scale}; --hero-origin: ${origin};`}
+      />
+    </picture>
+  </div>
+  <div class="hero-alt__overlay" aria-hidden="true"></div>
+  <div class:list={['wrap', 'hero-alt__grid', { 'has-card': Boolean(cardSrc) }]}>
+    <div class="hero-alt__copy">
+      {crumbs.length > 0 && (
+        <p class="hero-alt__crumbs">
+          {crumbs.map((c, i) => (
+            <>
+              {i > 0 && ' / '}
+              {c.current || !c.href ? (
+                <span aria-current="page">{c.label}</span>
+              ) : (
+                <a href={c.href}>{c.label}</a>
+              )}
+            </>
+          ))}
+        </p>
+      )}
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{h1}</h1>
+      <p class="hero-alt__sub">{sub}</p>
+      <div class="hero-alt__actions">
+        <a class="mkt-button mkt-button--l" href={primaryHref} data-cta="book_demo" data-location="hero">{primaryLabel}</a>
+        <a class="hero-alt__link" href={secondaryHref} data-cta="find_fit" data-location="hero" data-quiz-start={quizSource}>{secondaryLabel}</a>
+      </div>
+    </div>
+    {cardSrc && (
+      <figure class="hero-alt__card">
+        <img src={cardSrc} alt={cardAlt} />
+      </figure>
+    )}
+  </div>
+  {showTicker && ticker.length > 0 && (
+    <div class="ticker" aria-hidden="true">
+      <ul>
+        {ticker.map((item) => <li>{item}</li>)}
+        {ticker.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  )}
+</section>
+
+<style>
+  .hero-alt {
+    position: relative;
+    isolation: isolate;
+    min-height: 640px;
+    height: min(88vh, 900px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    color: var(--mkt-neutral-pure-white);
+    background: var(--mkt-navy-900);
+    padding-top: calc(var(--header-h) + var(--spacing) * 4);
+  }
+  .hero-alt__visual,
+  .hero-alt__overlay { position: absolute; inset: 0; }
+  .hero-alt__visual { z-index: 0; overflow: hidden; }
+  .hero-alt__visual picture { display: block; width: 100%; height: 100%; }
+  .hero-alt__visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transform: scale(var(--hero-scale, 1));
+    transform-origin: var(--hero-origin, 0% 0%);
+  }
+  .hero-alt__overlay { z-index: 1; }
+  .hero-alt__grid {
+    position: relative;
+    z-index: 2;
+    padding-bottom: calc(var(--spacing) * 8);
+  }
+  .hero-alt__copy { max-width: 40rem; display: flex; flex-direction: column; gap: calc(var(--spacing) * 4); }
+  .hero-alt .eyebrow,
+  .hero-alt__crumbs,
+  .hero-alt__crumbs a,
+  .hero-alt__crumbs [aria-current="page"] { color: color-mix(in srgb, var(--mkt-neutral-pure-white) 85%, transparent); }
+  .hero-alt h1 {
+    margin: 0;
+    max-width: 640px;
+    font-weight: var(--mkt-font-h1-weight);
+    font-size: 40px;
+    line-height: 1.05;
+    letter-spacing: var(--mkt-font-h1-letter-spacing);
+    color: var(--mkt-neutral-pure-white);
+  }
+  .hero-alt__sub {
+    margin: 0;
+    max-width: 36rem;
+    font-size: 17px;
+    line-height: 1.4;
+    color: color-mix(in srgb, var(--mkt-neutral-pure-white) 92%, transparent);
+  }
+  .hero-alt__actions { display: flex; flex-direction: column; align-items: stretch; gap: calc(var(--spacing) * 3); }
+  .hero-alt__link { color: var(--mkt-neutral-pure-white); font-weight: var(--font-weight-bold); text-underline-offset: 3px; }
+  .hero-alt__card { display: none; margin: 0; }
+  .hero-alt__card img { width: 100%; border-radius: 28px; box-shadow: 0 16px 40px rgb(0 20 60 / 0.16); }
+  .hero-alt .ticker {
+    position: absolute;
+    z-index: 2;
+    inset-inline: 0;
+    bottom: 0;
+  }
+  .hero-alt:has(.ticker) .hero-alt__grid {
+    padding-bottom: calc(var(--spacing) * 16);
+  }
+  @media (max-width: 767px) {
+    .hero-alt__grid { padding-bottom: 120px; }
+  }
+  @media (min-width: 1024px) {
+    .hero-alt { justify-content: center; }
+    .hero-alt__visual img { object-position: center center; }
+    .hero-alt h1 { font-size: 68px; }
+    .hero-alt__sub { font-size: 20px; }
+    .hero-alt__grid.has-card {
+      display: grid;
+      grid-template-columns: minmax(0, 640px) minmax(0, 300px);
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0;
+    }
+    .hero-alt__actions { flex-direction: row; align-items: center; }
+    .hero-alt__card { display: block; width: 300px; max-height: 588px; overflow: hidden; border-radius: 28px; }
+    .hero-alt.is-parapet .hero-alt__visual img { object-position: left center; }
+    .hero-alt.is-parapet .hero-alt__copy,
+    .hero-alt.is-parapet h1 { max-width: 30rem; }
+    .hero-alt.is-parapet .hero-alt__grid.has-card {
+      grid-template-columns: minmax(0, 30rem) minmax(0, 300px);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-alt__visual img { animation: hero-zoom 12s ease-out 1 both; }
+  }
+  @keyframes hero-zoom {
+    from { transform: scale(var(--hero-scale, 1)); }
+    to { transform: scale(calc(var(--hero-scale, 1) * 1.04)); }
+  }
+</style>

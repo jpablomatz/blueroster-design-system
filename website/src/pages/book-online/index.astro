@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import AttributionFields from '../../components/AttributionFields.astro';
+
+const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const times = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM'];
+---
+
+<Base
+  title="Book a Blue Roster Demo"
+  description="Decision page for the demo form. Nothing is booked from this preview."
+  pageType="demo"
+  noindex={true}
+>
+  <section class="page-hero demo-stage">
+    <div class="wrap stack">
+      <h1>See Active Scheduling on your own schedule.</h1>
+      <p class="lede">Who's certified. Who's available. Who's already over OT. We'll show you how Blue Roster answers all three, for your operation.</p>
+    </div>
+  </section>
+
+  <section class="demo-stage">
+    <div class="wrap demo-form">
+      <form class="card demo-card stack" data-form="demo" action="#" method="post">
+        <h2>Pick a time that works.</h2>
+        <p>Times shown in your time zone.</p>
+        <div class="calendar" aria-disabled="true">
+          {days.map((d) => <button type="button" disabled>{d}</button>)}
+          {Array.from({ length: 14 }, (_, i) => (
+            <button type="button" disabled class={i === 9 ? 'is-selected' : undefined} aria-pressed={i === 9 ? 'true' : 'false'}>{i + 1}</button>
+          ))}
+        </div>
+        <div class="times mkt-option-list" aria-disabled="true">
+          {times.map((t) => (
+            <button type="button" disabled class={t === '10:00 AM' ? 'is-selected' : undefined} aria-pressed={t === '10:00 AM' ? 'true' : 'false'}>{t}</button>
+          ))}
+        </div>
+        <h2>Tell us about you.</h2>
+        <div class="form-grid two">
+          <label class="mkt-field">Full name *<input class="mkt-text-field" name="name" disabled placeholder="Jane Smith" /></label>
+          <label class="mkt-field">Work email *<input class="mkt-text-field" name="email" type="email" disabled placeholder="jane@company.com" /></label>
+          <label class="mkt-field">Phone<input class="mkt-text-field" name="phone" disabled /></label>
+          <label class="mkt-field">Company<input class="mkt-text-field" name="company" disabled /></label>
+          <label class="mkt-field">Job title<input class="mkt-text-field" name="role" disabled /></label>
+          <label class="mkt-field">Industry<input class="mkt-text-field" name="industry" disabled placeholder="Prefilled from the questionnaire when one was completed" /></label>
+        </div>
+        <label class="mkt-field">Anything we should know before the call?
+          <textarea class="mkt-text-field" name="message" disabled></textarea>
+        </label>
+        <p>By booking, you agree to receive reminders about this demo by email.</p>
+        <AttributionFields />
+        <button class="mkt-button" type="submit" disabled>Book my demo</button>
+      </form>
+    </div>
+  </section>
+</Base>

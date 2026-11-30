@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbSchema } from '../lib/seo';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Video', path: '/video' },
+];
+---
+
+<Base
+  title="Watch Active Scheduling | Blue Roster"
+  description="Watch what happens next. The final cut is not in this handoff."
+  pageType="video"
+  crumbs={crumbs}
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <section class="page-hero">
+    <div class="wrap stack">
+      <h1>Watch what happens next.</h1>
+      <p class="lede">Someone calls in sick at 6 AM.</p>
+      <p class="todo">"Twenty seconds." is hidden. It returns only if the duration is confirmed.</p>
+      <button class="video-ph" type="button" data-video="phase-1-placeholder">
+        <span class="material-icons-outlined" aria-hidden="true">play_circle</span>
+        <span>PLACEHOLDER · final cut not included</span>
+      </button>
+      <img class="shot" src="/assets/img/92f0db_5bca77899c834b81aa23233e08dbe310~mv2.png" alt="Poster frame from the live site video assets." />
+    </div>
+  </section>
+</Base>

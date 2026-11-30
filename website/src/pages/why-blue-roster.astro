@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import { breadcrumbSchema } from '../lib/seo';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Why Blue Roster', path: '/why-blue-roster' },
+];
+---
+
+<Base
+  title="Why Blue Roster | Blue Roster"
+  description="Blue Roster is the Active Scheduling platform for shift-based operations in the United States."
+  pageType="why"
+  crumbs={crumbs}
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <section class="page-hero">
+    <div class="wrap stack">
+      <p class="crumbs"><a href="/">Home</a> / Why Blue Roster</p>
+      <h1>Who's certified. Who's available. Who's already over OT.</h1>
+      <p class="lede">Blue Roster is an Active Scheduling platform for shift-based industries in the United States: manufacturing, logistics, and healthcare.</p>
+      <p>A shift calendar shows who is on the schedule. Active Scheduling checks who can take the shift before it is offered.</p>
+      <p class="todo">PROPOSAL · this URL exists so /blank can land somewhere real. A longer Why page was not in the Phase 1 frame list. /blank redirects here.</p>
+      <div class="row">
+        <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
+        <a class="mkt-button mkt-button--text" href="/active-scheduling">Explore Active Scheduling →</a>
+      </div>
+    </div>
+  </section>
+  <Closing heading="See it on your floor." body="." />
+</Base>

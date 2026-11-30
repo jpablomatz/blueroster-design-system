@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import { quiz_light_early_access, quiz_light_option } from '../config';
+
+const showLight = quiz_light_option;
+const earlyAccess = quiz_light_option && quiz_light_early_access;
+---
+
+<Base
+  title="Find your fit | Blue Roster"
+  description="Three questions. Manufacturing, logistics, healthcare, or another shift operation."
+  pageType="quiz"
+  noindex={true}
+>
+  <div class="quiz-shell">
+    <div class="wrap" id="quiz">
+      <section class="quiz-card" data-panel="entry">
+        <p class="eyebrow">Questionnaire</p>
+        <h1>Find your fastest path to a full schedule.</h1>
+        <p class="lede">Three quick questions. Takes under a minute.</p>
+        <button class="mkt-button" type="button" data-quiz-begin>Start</button>
+        <p class="todo">PROPOSAL · mkt-progress, mkt-option-card, mkt-option-list, mkt-button, and mkt-result-card composed in static HTML. Storybook Angular source is not in this repo. quiz_light_option={String(quiz_light_option)}. quiz_light_early_access={String(quiz_light_early_access)}.</p>
+      </section>
+
+      <section class="quiz-card" data-panel="q1" hidden>
+        <div class="mkt-progress">
+          <p>Step 1 of 3 · <button class="mkt-button mkt-button--text" type="button" data-back="entry">← Back</button></p>
+          <ol><li class="is-on"></li><li></li><li></li></ol>
+        </div>
+        <form>
+          <fieldset class="mkt-option-list">
+            <legend><h2>Where do your teams work?</h2></legend>
+            <label class="mkt-option-card"><input type="radio" name="industry" value="manufacturing" /> Manufacturing</label>
+            <label class="mkt-option-card"><input type="radio" name="industry" value="logistics" /> Logistics</label>
+            <label class="mkt-option-card"><input type="radio" name="industry" value="healthcare" /> Healthcare</label>
+            <label class="mkt-option-card"><input type="radio" name="industry" value="other" /> Something else that runs on shifts</label>
+          </fieldset>
+          <p class="mkt-error" data-step-error hidden>Pick one to keep going.</p>
+          <div class="quiz-actions">
+            <a href="/active-scheduling" data-quiz-skip="1">Skip the quiz, show me everything →</a>
+            <button class="mkt-button" type="submit">Continue</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="quiz-card" data-panel="q2" hidden>
+        <div class="mkt-progress">
+          <p>Step 2 of 3 · <button class="mkt-button mkt-button--text" type="button" data-back="q1">← Back</button></p>
+          <ol><li class="is-on"></li><li class="is-on"></li><li></li></ol>
+        </div>
+        <form>
+          <fieldset class="mkt-option-list">
+            <legend><h2>What breaks your schedule most often?</h2></legend>
+            <label class="mkt-option-card"><input type="radio" name="pain" value="callouts" /> Last-minute call-outs</label>
+            <label class="mkt-option-card"><input type="radio" name="pain" value="certifications" /> Certifications that lapse or go unchecked</label>
+            <label class="mkt-option-card"><input type="radio" name="pain" value="overtime" /> Overtime that runs over budget</label>
+          </fieldset>
+          <p class="mkt-error" data-step-error hidden>Pick one to keep going.</p>
+          <div class="quiz-actions">
+            <a href="/active-scheduling" data-quiz-skip="2">Skip the quiz, show me everything →</a>
+            <button class="mkt-button" type="submit">Continue</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="quiz-card" data-panel="q3" hidden>
+        <div class="mkt-progress">
+          <p>Step 3 of 3 · <button class="mkt-button mkt-button--text" type="button" data-back="q2">← Back</button></p>
+          <ol><li class="is-on"></li><li class="is-on"></li><li class="is-on"></li></ol>
+        </div>
+        <form>
+          <fieldset class="mkt-option-list">
+            <legend><h2>How do you want to start?</h2></legend>
+            <label class="mkt-option-card">
+              <input type="radio" name="path" value="demo" checked={!showLight || undefined} />
+              {showLight ? 'See it with our team (demo)' : 'Book a demo'}
+            </label>
+            {showLight && (
+              <label class="mkt-option-card">
+                <input type="radio" name="path" value="light" />
+                Try it yourself (light version)
+                <span class="todo">Pendiente · final name of Light</span>
+              </label>
+            )}
+          </fieldset>
+          {!showLight && <p class="todo">quiz_light_option is false (owner decision). Light is hidden. This step stays 3 of 3, with Book a demo preselected. quiz_q3 sends path demo.</p>}
+          {showLight && !earlyAccess && <p class="todo">quiz_light_option is true. Light stays visible and routes to the demo page with a placeholder.</p>}
+          {earlyAccess && <p class="todo">quiz_light_early_access is true. Light routes to early access. Privacy notice and leads mailbox are still Pendiente.</p>}
+          <p class="mkt-error" data-step-error hidden>Pick one to keep going.</p>
+          <div class="quiz-actions">
+            <a href="/active-scheduling" data-quiz-skip="3">Skip the quiz, show me everything →</a>
+            <button class="mkt-button" type="submit">Continue</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="quiz-card" data-panel="calculating" hidden>
+        <p class="eyebrow">Calculating</p>
+        <h2>Finding your fit.</h2>
+        <img src="/brand/logo-full.svg" alt="" width="168" height="34" />
+        <div class="rooster-slot__frame" data-rooster-slot="quiz-calculating"></div>
+        <p class="placeholder-tag">PLACEHOLDER · Rooster animation · quiz calculating, about 1.5 seconds. Skipped when motion is reduced. Static logo is the fallback.</p>
+      </section>
+
+      <section class="quiz-card mkt-result-card" data-panel="result" hidden>
+        <div class="mkt-progress">
+          <p>Step 3 of 3 · done</p>
+          <ol><li class="is-on"></li><li class="is-on"></li><li class="is-on"></li></ol>
+        </div>
+        <p class="eyebrow">Your fit</p>
+        <h2 data-result-title></h2>
+        <p data-result-why></p>
+        <p class="osha-line" data-result-osha hidden>OSHA certifications checked before every assignment.</p>
+        <p class="todo" data-result-placeholder hidden>Placeholder · Light → Book a demo (demo video later)</p>
+        <div class="stack">
+          <a class="mkt-button" href="/book-online" data-result-primary data-cta="book_demo" data-location="quiz_result">Book a demo</a>
+          <a href="/active-scheduling" data-result-read data-cta="read_landing" data-location="quiz_result">Or read the page first →</a>
+        </div>
+        <figure class="figure blue-man mkt-float" aria-hidden="true">
+          <img class="mark" src="/brand/logo-mark.svg" alt="" />
+          <figcaption>PLACEHOLDER · Blue Man · arms-up</figcaption>
+        </figure>
+      </section>
+
+      <noscript>
+        <p class="todo">The questionnaire needs JavaScript. You can still <a href="/book-online">book a demo</a> or read <a href="/active-scheduling">Active Scheduling</a>.</p>
+      </noscript>
+    </div>
+  </div>
+  <script>
+    import { bootQuiz } from '../islands/quiz';
+    const root = document.getElementById('quiz');
+    if (root) bootQuiz(root);
+  </script>
+</Base>
