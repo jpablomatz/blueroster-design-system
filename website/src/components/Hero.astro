@@ -2,16 +2,20 @@
 /**
  * Swappable marketing hero. Home renders <Hero {...HOME_HERO} />.
  * Change HOME_HERO.photo to swap the picture. Swap this component to replace the hero.
- * Photo A is the placeholder until the mezzanine file arrives. REFERENCE_PROPOSAL.
  */
 interface Photo {
   imageSrc: string;
   imageAlt: string;
+  /** Used below 768px. Desktop keeps imageSrc. */
+  imageSrcMobile?: string;
+  /** `parapet` pins the picture to the left so the headline sits on the dark rail. */
+  place?: 'parapet';
   imageCrop?: { scale: number; origin: string };
 }
 interface Crumb {
-  href: string;
+  href?: string;
   label: string;
+  current?: boolean;
 }
 interface Props {
   h1: string;
@@ -49,14 +53,19 @@ const scale = photo.imageCrop?.scale ?? 1;
 const origin = photo.imageCrop?.origin ?? '0% 0%';
 ---
 
-<section class="hero-alt">
+<section class:list={['hero-alt', { 'is-parapet': photo.place === 'parapet' }]}>
   <div class="hero-alt__visual">
-    <img
-      src={photo.imageSrc}
-      alt={photo.imageAlt}
-      fetchpriority="high"
-      style={`--hero-scale: ${scale}; --hero-origin: ${origin};`}
-    />
+    <picture>
+      {photo.imageSrcMobile && (
+        <source media="(max-width: 767px)" srcset={photo.imageSrcMobile} type="image/webp" />
+      )}
+      <img
+        src={photo.imageSrc}
+        alt={photo.imageAlt}
+        fetchpriority="high"
+        style={`--hero-scale: ${scale}; --hero-origin: ${origin};`}
+      />
+    </picture>
   </div>
   <div class="hero-alt__overlay" aria-hidden="true"></div>
   <div class:list={['wrap', 'hero-alt__grid', { 'has-card': Boolean(cardSrc) }]}>
@@ -66,7 +75,11 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
           {crumbs.map((c, i) => (
             <>
               {i > 0 && ' / '}
-              <a href={c.href}>{c.label}</a>
+              {c.current || !c.href ? (
+                <span aria-current="page">{c.label}</span>
+              ) : (
+                <a href={c.href}>{c.label}</a>
+              )}
             </>
           ))}
         </p>
@@ -112,6 +125,7 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
   .hero-alt__visual,
   .hero-alt__overlay { position: absolute; inset: 0; }
   .hero-alt__visual { z-index: 0; overflow: hidden; }
+  .hero-alt__visual picture { display: block; width: 100%; height: 100%; }
   .hero-alt__visual img {
     width: 100%;
     height: 100%;
@@ -129,7 +143,8 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
   .hero-alt__copy { max-width: 40rem; display: flex; flex-direction: column; gap: calc(var(--spacing) * 4); }
   .hero-alt .eyebrow,
   .hero-alt__crumbs,
-  .hero-alt__crumbs a { color: color-mix(in srgb, var(--mkt-neutral-pure-white) 85%, transparent); }
+  .hero-alt__crumbs a,
+  .hero-alt__crumbs [aria-current="page"] { color: color-mix(in srgb, var(--mkt-neutral-pure-white) 85%, transparent); }
   .hero-alt h1 {
     margin: 0;
     max-width: 640px;
@@ -176,6 +191,12 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
     }
     .hero-alt__actions { flex-direction: row; align-items: center; }
     .hero-alt__card { display: block; width: 300px; max-height: 588px; overflow: hidden; border-radius: 28px; }
+    .hero-alt.is-parapet .hero-alt__visual img { object-position: left center; }
+    .hero-alt.is-parapet .hero-alt__copy,
+    .hero-alt.is-parapet h1 { max-width: 30rem; }
+    .hero-alt.is-parapet .hero-alt__grid.has-card {
+      grid-template-columns: minmax(0, 30rem) minmax(0, 300px);
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .hero-alt__visual img { animation: hero-zoom 12s ease-out 1 both; }

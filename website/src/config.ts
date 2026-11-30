@@ -43,17 +43,17 @@ export const HOME_HEADLINES = {
 } as const;
 
 /**
- * Interim Home hero. Photo A stays until the mezzanine file arrives.
- * Swap `photo` (and later the whole `<Hero />`) in one place.
- * The image is AI-generated · REFERENCE_PROPOSAL, file-cropped so the sparkle is gone.
+ * Interim Home hero. Swap `photo` in this one object when Matz replaces the mezzanine shot.
+ * REFERENCE_PROPOSAL until that swap.
  */
 export const HOME_HERO = {
   h1: HOME_HEADLINES[HOME_H1].h1,
   sub: 'Blue Roster finds who can cover it: certified, available, not already over OT. In\u00A0under\u00A05\u00A0minutes.',
   photo: {
-    imageSrc: '/assets/img/hero-logistics.webp',
-    imageAlt: 'Warehouse floor from above, placeholder until the mezzanine photo is delivered.',
-    imageCrop: { scale: 1, origin: '0% 0%' },
+    imageSrc: '/assets/img/hero-home-mezz-s5903.webp',
+    imageSrcMobile: '/assets/img/hero-home-mezz-s5903-mobile.webp',
+    imageAlt: 'A mezzanine overlooking a busy warehouse floor with people working.',
+    place: 'parapet',
   },
   cardSrc: '/assets/cards/hero-overtime-opportunities.webp',
   cardAlt: 'Blue Roster employee app: Overtime opportunities screen.',

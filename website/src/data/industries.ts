@@ -2,7 +2,7 @@ export interface Feature {
   title: string;
   body: string;
   id?: string;
-  /** Bold brand-blue supporting line. OSHA stat is allowed only here, on Manufacturing and Logistics cert cards. */
+  /** Bold brand-blue supporting line on Manufacturing and Logistics certification cards. Not a figure. */
   oshaLine?: string;
 }
 
@@ -33,7 +33,7 @@ export interface Industry {
   pose: string;
 }
 
-const osha = '100% OSHA cert enforced';
+const osha = 'OSHA certifications checked before every assignment.';
 
 export const industries: Industry[] = [
   {

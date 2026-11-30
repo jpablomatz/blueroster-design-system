@@ -1,5 +1,6 @@
 /** Routes that render the work-in-progress placeholder. Not indexed. */
 export const wipPages: Record<string, string> = {
+  industries: 'Industries',
   privacy: 'Privacy',
   terms: 'Terms',
   cookies: 'Cookies',

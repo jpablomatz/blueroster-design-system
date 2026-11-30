@@ -9,9 +9,11 @@ import { breadcrumbSchema } from '../lib/seo';
 
 interface Props { industry: Industry }
 const { industry: page } = Astro.props;
+const industryName = page.slug[0].toUpperCase() + page.slug.slice(1);
 const crumbs = [
   { name: 'Home', path: '/' },
-  { name: page.slug[0].toUpperCase() + page.slug.slice(1), path: `/${page.slug}` },
+  { name: 'Industries', path: '/industries' },
+  { name: industryName, path: `/${page.slug}` },
 ];
 const jsonLd = [breadcrumbSchema(crumbs)];
 ---
@@ -24,7 +26,11 @@ const jsonLd = [breadcrumbSchema(crumbs)];
     photo={{ imageSrc: page.image, imageAlt: page.imageAlt }}
     showTicker
     ticker={page.ticker}
-    crumbs={[{ href: '/', label: 'Home' }]}
+    crumbs={[
+      { href: '/', label: 'Home' },
+      { href: '/industries', label: 'Industries' },
+      { label: industryName, current: true },
+    ]}
     quizSource="industry_hero"
   />
 
@@ -95,12 +101,10 @@ const jsonLd = [breadcrumbSchema(crumbs)];
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap core">
+  <section class="band statement">
+    <div class="wrap">
+      <p>Who's certified. Who's available. Who's already over OT. Blue Roster checks all three before the shift is offered.</p>
       <BlueMan pose="calm-supervisor" />
-      <blockquote>
-        <p>Who's certified. Who's available. Who's already over OT. Blue Roster checks all three before the shift is offered.</p>
-      </blockquote>
     </div>
   </section>
 
