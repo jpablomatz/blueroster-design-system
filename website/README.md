@@ -211,7 +211,7 @@ The site is for review before publishing. Each row is something this handoff doe
 
 ## Hosting
 
-Likely Firebase Hosting. The developers decide. `dist/` is plain static output. Redirect data is in `data/redirects/` (`redirects.json`, `_redirects`, `vercel.json`, nginx snippet) for whoever wires the host. This repo does not add `firebase.json` or any other hosting config.
+Likely Firebase Hosting. The developers decide. `dist/` is plain static output. Redirect data is in `data/redirects/` (`redirects.json`, `_redirects`, `vercel.json`) for whoever wires the host. This repo does not add `firebase.json` or any other hosting config.
 
 ## Site flow
 
