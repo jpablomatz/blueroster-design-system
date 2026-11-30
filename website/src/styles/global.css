@@ -556,9 +556,14 @@ details.faq p { margin-top: calc(var(--spacing) * 2); color: var(--br-neutral-da
   border-color: var(--br-primary-dark);
   border-width: 2px;
 }
-.statement {
-  padding-block: calc(var(--spacing) * 20);
+section.statement {
+  background: var(--mkt-surface-page);
+  margin: 0;
+  padding-block: calc(var(--spacing) * 14);
   text-align: center;
+}
+section.statement + section.band-navy {
+  margin-top: 0;
 }
 .statement p {
   max-width: 40rem;
@@ -571,6 +576,7 @@ details.faq p { margin-top: calc(var(--spacing) * 2); color: var(--br-neutral-da
 }
 @media (min-width: 768px) {
   .statement p { font-size: 32px; }
+  section.statement { padding-block: calc(var(--spacing) * 20); }
 }
 html.is-debug .cost-figure { padding-top: calc(var(--spacing) * 6); }
 html.is-debug .cost-figure .blue-man { animation: none; transform: none; margin: 0; }
