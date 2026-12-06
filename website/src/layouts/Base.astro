@@ -9,7 +9,7 @@ import '../styles/global.css';
 import '../styles/figma-v5.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { ANALYTICS, FORM_ENDPOINTS, quiz_light_early_access, quiz_light_option, SITE } from '../config';
+import { ANALYTICS, FORM_ENDPOINTS, quiz_light_early_access, quiz_light_option, SITE, SITE_NOINDEX } from '../config';
 import type { Crumb } from '../lib/seo';
 
 interface Props {
@@ -46,7 +46,7 @@ const clientConfig = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(SITE_NOINDEX || noindex) && <meta name="robots" content={SITE_NOINDEX ? 'noindex, nofollow' : 'noindex'} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

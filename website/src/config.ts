@@ -111,3 +111,12 @@ export const STRIP_STATS = [
 
 /** Outside the 3-stat strip. Exact string. Not in JSON-LD. */
 export const EXAMPLE_544 = 'Example: 544 lost hours = 68 shifts';
+
+/**
+ * Pre-launch indexing switch. true (default) = the whole site is noindex:
+ * every page gets <meta name="robots" content="noindex, nofollow"> and
+ * robots.txt answers "Disallow: /". public/_headers adds X-Robots-Tag for
+ * hosts that read it (Netlify, Cloudflare Pages); delete that file at launch.
+ * Flip to false only with Matz's OK at launch.
+ */
+export const SITE_NOINDEX = true;

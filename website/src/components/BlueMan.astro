@@ -11,20 +11,21 @@ interface Props {
   hideMobile?: boolean;
 }
 const { pose, side = 'end', class: className, width, height, widthMobile, heightMobile, hideMobile = false } = Astro.props;
+/** Intrinsic SVG sizes (viewBox) from Legacy br-blue-men 297:662. */
 const native: Record<string, [number, number]> = {
-  'arms-up': [441, 597],
-  'bust-face-calm': [419, 503],
-  'bust-hard-hat': [612, 609],
-  'bust-plain': [623, 545],
-  'calm-supervisor': [274, 529],
-  coveralls: [253, 542],
-  'desk-stressed': [452, 476],
-  'holding-laptop': [331, 560],
-  'raising-hand': [230, 622],
-  'standing-tablet': [313, 563],
-  'standing-thinking': [212, 530],
-  waving: [265, 618],
-  'workers-handshake': [761, 722],
+  'arms-up': [221, 299],
+  'bust-face-calm': [212, 251],
+  'bust-hard-hat': [306, 304],
+  'bust-plain': [312, 273],
+  'calm-supervisor': [137, 265],
+  coveralls: [126, 271],
+  'desk-stressed': [253, 238],
+  'holding-laptop': [166, 280],
+  'raising-hand': [115, 311],
+  'standing-tablet': [156, 304],
+  'standing-thinking': [106, 265],
+  waving: [134, 309],
+  'workers-handshake': [381, 361],
 };
 const [nw, nh] = native[pose] ?? [300, 400];
 const mw = widthMobile ?? width;
@@ -36,8 +37,5 @@ const mh = heightMobile ?? height;
   data-side={side}
   style={`--bm-w:${width}px;--bm-h:${height}px;--bm-mw:${mw}px;--bm-mh:${mh}px`}
 >
-  <picture>
-    <source type="image/webp" srcset={`/assets/bluemen/${pose}.webp`} />
-    <img src={`/assets/bluemen/${pose}.png`} alt="" width={nw} height={nh} loading="lazy" decoding="async" />
-  </picture>
+  <img src={`/assets/bluemen/${pose}.svg`} alt="" width={nw} height={nh} loading="lazy" decoding="async" />
 </figure>
