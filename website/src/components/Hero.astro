@@ -197,6 +197,8 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
     .hero-alt__copy,
     .hero-alt h1,
     .hero-alt__sub { max-width: 600px; }
+    /* Figma 1304:953: 68/1.05 in a 600 box wraps to 3 lines. Web Inter renders ~0.5% wider, so allow 16px overhang. */
+    .hero-alt h1 { max-width: 616px; width: calc(100% + 16px); margin-right: -16px; }
     .hero-alt.is-parapet .hero-alt__grid.has-card {
       grid-template-columns: minmax(0, 600px) minmax(0, 300px);
     }

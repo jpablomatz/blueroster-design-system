@@ -54,90 +54,90 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="section-head">
+  <section class="v5-problem">
+    <div class="wrap v5-row">
+      <BlueMan pose="desk-stressed" width={284} height={300} widthMobile={189} heightMobile={200} />
+      <div class="v5-head is-left">
         <p class="eyebrow">The problem</p>
         <h2>Scheduling used to be a guessing game.</h2>
-      </div>
-      <div class="split-layout" style="margin-top: 32px">
-        <div class="stack">
-          <p>A call-out. A spreadsheet that's already out of date. A group text nobody answers. The hard part was never building the schedule. It's knowing, right now, who can actually take the shift.</p>
-        </div>
-        <BlueMan pose="desk-stressed" width={284} height={300} widthMobile={189} heightMobile={200} />
+        <p class="lede">A call-out. A spreadsheet that's already out of date. A group text nobody answers. The hard part was never building the schedule. It's knowing, right now, who can actually take the shift.</p>
       </div>
     </div>
   </section>
 
-  <section class="band-ice">
+  <section class="band-ice v5-what">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">What Active Scheduling is</p>
-        <h2>Schedules that think before you do.</h2>
-        <p class="lede">Traditional scheduling tells you who's on the calendar. Active Scheduling tells you who can work it: certified, available, and within overtime rules.</p>
+      <div class="v5-row">
+        <div class="v5-head">
+          <p class="eyebrow">What Active Scheduling is</p>
+          <h2>Schedules that think before you do.</h2>
+          <p class="lede">Traditional scheduling tells you who's on the calendar. Active Scheduling tells you who can work it: certified, available, and within overtime rules.</p>
+        </div>
+        <BlueMan pose="standing-thinking" width={136} height={340} hideMobile />
       </div>
-      <div class="cards three" style="margin-top: 32px">
-        <article class="card">
+      <div class="v5-cards">
+        <article class="v5-card">
           <h3>Who's certified</h3>
           <p>Licenses and skills checked before the shift is offered.</p>
-          <p class="chip-row">{chips.certified.map((name) => <span>{name}</span>)}</p>
+          <p class="v5-chips">{chips.certified.join(' · ')}</p>
         </article>
-        <article class="card">
+        <article class="v5-card">
           <h3>Who's available</h3>
           <p>The open shift goes to people who can actually take it.</p>
-          <p class="chip-row">{chips.available.map((name) => <span>{name}</span>)}</p>
+          <p class="v5-chips">{chips.available.join(' · ')}</p>
         </article>
-        <article class="card">
+        <article class="v5-card">
           <h3>Who's already over OT</h3>
           <p>Overtime follows your rules, not whoever answers first.</p>
-          <p class="chip-row">{chips.ot.map((name) => <span>{name}</span>)}</p>
+          <p class="v5-chips">{chips.ot.join(' · ')}</p>
         </article>
       </div>
-      <div class="mock-stage">
+      <div class="mock-stage v5-mocks">
         <img class="mock-desk" src="/assets/product/mockup-rosters-light.webp" alt="Rosters on a desktop screen." width="840" height="525" />
         <img class="mock-phone" src="/assets/product/mockup-phone-overtime.webp" alt="Overtime on a phone." width="204" height="442" />
-        <BlueMan class="as-man" pose="standing-thinking" width={136} height={340} hideMobile />
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="v5-how">
     <div class="wrap">
-      <div class="section-head">
-        <h2>From call-out to covered, in three steps.</h2>
-      </div>
-      <div class="split-layout" style="margin-top: 32px">
+      <div class="v5-row">
         <BlueMan pose="standing-tablet" side="start" width={188} height={340} widthMobile={133} heightMobile={240} />
-        <div class="cards three">
-          {steps.map((step, i) => (
-            <article class="card step-card">
-              <img class:list={[{ 'is-phone': shots[i].phone }]} src={shots[i].src} alt={shots[i].alt} />
-              <div class="rule">
-                <p class="step-no">{step.n}</p>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </div>
-            </article>
-          ))}
+        <div class="v5-head">
+          <h2>From call-out to covered, in three steps.</h2>
         </div>
       </div>
+      <div class="v5-steps">
+        {steps.map((step, i) => (
+          <div class="v5-step-col">
+            <img class:list={['v5-shot', { 'is-phone': shots[i].phone }]} src={shots[i].src} alt={shots[i].alt} width="384" height="265" />
+            <article class="v5-step">
+              <p class="v5-step-no">{step.n}</p>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </article>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap proof-layout">
-      <div class="proof-big">
+  <section class="v5-proof">
+    <div class="wrap v5-proof-grid">
+      <div class="v5-stat-col">
         {proofStats.map((stat) => (
-          <article>
+          <article class="v5-stat">
             <span class="stat-value">{stat.value}</span>
             <span class="stat-label">{stat.label}</span>
           </article>
         ))}
       </div>
-      <BlueMan pose="workers-handshake" width={372} height={352} hideMobile />
-      <div class="stack">
-        <h2>Less chasing. More covered shifts.</h2>
-        {CREDIBILITY_LINE && <p class="lede">{CREDIBILITY_LINE}</p>}
+      <div class="v5-proof-main">
+        <BlueMan pose="workers-handshake" width={372} height={352} hideMobile />
+        <div class="v5-head">
+          <h2>Less chasing. More covered shifts.</h2>
+          {CREDIBILITY_LINE && <p class="lede">{CREDIBILITY_LINE}</p>}
+        </div>
       </div>
     </div>
   </section>
@@ -169,20 +169,22 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
     </div>
   </section>
 
-  <section class="band-ice">
+  <section class="band-ice v5-industries">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Industries</p>
-        <h2>Different floors. Same question.</h2>
-        <p class="lede">Who can take this shift?</p>
-      </div>
-      <div class="split-layout" style="margin-top: 32px">
-        <div class="cards three">
-          <a class="card" href="/healthcare"><p class="eyebrow">Healthcare</p><h3>Healthcare</h3><p>Credentialed coverage, every shift.</p></a>
-          <a class="card" href="/logistics"><p class="eyebrow">Logistics</p><h3>Logistics</h3><p>Peak season, certified on the equipment.</p></a>
-          <a class="card" href="/manufacturing"><p class="eyebrow">Manufacturing</p><h3>Manufacturing</h3><p>The line needs someone certified on it.</p></a>
+      <div class="v5-row">
+        <div class="v5-head">
+          <p class="eyebrow">Industries</p>
+          <h2>Different floors. Same question.</h2>
+          <p class="lede">Who can take this shift?</p>
         </div>
         <BlueMan pose="coveralls" width={159} height={340} widthMobile={103} heightMobile={220} />
+      </div>
+      <div>
+        <div class="v5-cards">
+          <a class="v5-card v5-link-card" href="/healthcare"><p class="eyebrow">Healthcare</p><h3>Healthcare</h3><p>Credentialed coverage, every shift.</p><span class="learn-more" aria-hidden="true">Learn more →</span></a>
+          <a class="v5-card v5-link-card" href="/logistics"><p class="eyebrow">Logistics</p><h3>Logistics</h3><p>Peak season, certified on the equipment.</p><span class="learn-more" aria-hidden="true">Learn more →</span></a>
+          <a class="v5-card v5-link-card" href="/manufacturing"><p class="eyebrow">Manufacturing</p><h3>Manufacturing</h3><p>The line needs someone certified on it.</p><span class="learn-more" aria-hidden="true">Learn more →</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -209,8 +211,3 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
   <Closing heading="See Active Scheduling on your own floor." body="Bring your messiest week. We'll show you how it handles it." eyebrow="CONTACT · DEMO" />
 </Base>
 
-<style>
-  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .chip-row span { font-size: 13px; color: var(--br-primary-dark); background: var(--mkt-neutral-pure-white); border-radius: 99px; padding: 4px 10px; }
-  .as-man { position: absolute; right: 220px; bottom: 0; }
-</style>

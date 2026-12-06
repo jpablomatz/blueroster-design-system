@@ -55,71 +55,69 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
 
   <ProofStrip />
 
-  <section class="band-mist">
-    <div class="wrap cost-layout">
-      <BlueMan pose={bust.pose} side="start" width={bust.w} height={bust.h} widthMobile={bust.mw} heightMobile={bust.mh} />
-      <div>
-        <div class="section-head">
-          <p class="eyebrow">{page.problemEyebrow}</p>
-          <h2>{page.problemH2}</h2>
-          <p class="lede">{page.problemBody}</p>
-        </div>
-        <div class="stat-cards" style="margin-top: 24px">
-          <article>
-            <span class="stat-value">{hours.value}</span>
-            <span class="stat-label">{hours.label}</span>
-          </article>
-          <article>
-            <span class="stat-value">{fast.value}</span>
-            <span class="stat-label">{fast.label}</span>
-          </article>
-        </div>
+  <section class="v5-cost">
+    <BlueMan class="v5-cost-bust" pose={bust.pose} width={bust.w} height={bust.h} widthMobile={bust.mw} heightMobile={bust.mh} hideMobile />
+    <div class="wrap">
+      <div class="v5-head">
+        <p class="eyebrow">{page.problemEyebrow}</p>
+        <h2>{page.problemH2}</h2>
+        <p class="lede">{page.problemBody}</p>
+      </div>
+      <div class="v5-stat-row">
+        <article class="v5-stat">
+          <span class="stat-value">{hours.value}</span>
+          <span class="stat-label">{hours.label}</span>
+        </article>
+        <article class="v5-stat">
+          <span class="stat-value">{fast.value}</span>
+          <span class="stat-label">{fast.label}</span>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="band-ice">
+  <section class="band-ice v5-where">
     <div class="wrap">
-      <div class="section-head">
-        <h2>{page.painH2}</h2>
-      </div>
-      <div class="where-layout" style="margin-top: 32px">
-        <div class="cards three">
-          <article class="card pain-stat">
-            <span class="stat-value">{hours.value}</span>
-            <span class="stat-label">{hours.label}</span>
-          </article>
-          {page.pains.slice(0, 2).map((pain) => (
-            <article class="card" id={pain.id}>
-              <h3>{pain.title}</h3>
-              <p>{pain.body}</p>
-            </article>
-          ))}
+      <div class="v5-row">
+        <div class="v5-head">
+          <p class="eyebrow">Where it breaks down</p>
+          <h2>{page.painH2}</h2>
         </div>
         <BlueMan pose="desk-stressed" width={284} height={300} widthMobile={189} heightMobile={200} />
       </div>
+      <div class="v5-cards">
+        <article class="v5-card v5-problem-card">
+          <span class="stat-value">{hours.value}</span>
+          <h3 class="v5-cap">{hours.label}</h3>
+        </article>
+        {page.pains.slice(0, 2).map((pain) => (
+          <article class="v5-card v5-problem-card" id={pain.id}>
+            <h3>{pain.title}</h3>
+            <p>{pain.body}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section id="how-it-works">
+  <section id="how-it-works" class="v5-how">
     <div class="wrap">
-      <div class="section-head">
-        <h2>{page.howH2}</h2>
-        <p class="lede">{page.howSub}</p>
-      </div>
-      <div class="split-layout" style="margin-top: 32px">
+      <div class="v5-row">
         <BlueMan pose="standing-tablet" side="start" width={188} height={340} widthMobile={133} heightMobile={240} />
-        <div class="cards three">
-          {page.steps.map((step, i) => (
-            <article class="card step-card">
-              <div class="rule">
-                <p class="step-no">0{i + 1}</p>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </div>
-            </article>
-          ))}
+        <div class="v5-head">
+          <p class="eyebrow">How it works</p>
+          <h2>{page.howH2}</h2>
+          <p class="lede">{page.howSub}</p>
         </div>
+      </div>
+      <div class="v5-steps">
+        {page.steps.map((step, i) => (
+          <article class="v5-step">
+            <p class="v5-step-no">0{i + 1}</p>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -131,7 +129,7 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
         <h2>{page.featuresH2}</h2>
         <p class="lede">{page.featuresSub}</p>
       </div>
-      <div class="mock-stage">
+      <div class="mock-stage v5-mocks">
         <img class="mock-desk" src={`/assets/product/${desk}.webp`} alt="" width="840" height="525" />
         <img class="mock-phone" src="/assets/product/mockup-phone-overtime.webp" alt="" width="204" height="442" />
       </div>
@@ -148,11 +146,12 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
     </div>
   </section>
 
-  <section class="band statement">
-    <div class="wrap statement-row">
-      <div>
-        <p>Who's certified. Who's available. Who's already over OT. Blue Roster checks all three before the shift is offered.</p>
-        <p class="statement-chip"><span class="stat-value">{fast.value}</span> <span class="stat-label">{fast.label}</span></p>
+  <section class="v5-statement">
+    <div class="wrap v5-row">
+      <div class="v5-statement-card">
+        <p class="v5-statement-title">Who's certified. Who's available. Who's already over OT.</p>
+        <p class="v5-statement-sub">Blue Roster checks all three before the shift is offered.</p>
+        <p class="v5-statement-stat"><span class="stat-value">{fast.value}</span> <span class="stat-label">{fast.label}</span></p>
       </div>
       <BlueMan pose="calm-supervisor" width={176} height={340} widthMobile={124} heightMobile={240} />
     </div>
