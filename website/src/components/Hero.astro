@@ -113,7 +113,7 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
     position: relative;
     isolation: isolate;
     min-height: 640px;
-    height: min(88vh, 900px);
+    height: min(88vh, 800px);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -161,7 +161,8 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
     line-height: 1.4;
     color: color-mix(in srgb, var(--mkt-neutral-pure-white) 92%, transparent);
   }
-  .hero-alt__actions { display: flex; flex-direction: column; align-items: stretch; gap: calc(var(--spacing) * 3); }
+  .hero-alt__actions { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--spacing) * 3); }
+  .hero-alt__actions .mkt-button { width: 171px; max-width: 100%; }
   .hero-alt__link { color: var(--mkt-neutral-pure-white); font-weight: var(--font-weight-bold); text-underline-offset: 3px; }
   .hero-alt__card { display: none; margin: 0; }
   .hero-alt__card img { width: 100%; border-radius: 28px; box-shadow: 0 16px 40px rgb(0 20 60 / 0.16); }
@@ -189,13 +190,15 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
       align-items: center;
       padding-bottom: 0;
     }
+    .hero-alt { height: 800px; }
     .hero-alt__actions { flex-direction: row; align-items: center; }
     .hero-alt__card { display: block; width: 300px; max-height: 588px; overflow: hidden; border-radius: 28px; }
     .hero-alt.is-parapet .hero-alt__visual img { object-position: left center; }
-    .hero-alt.is-parapet .hero-alt__copy,
-    .hero-alt.is-parapet h1 { max-width: 30rem; }
+    .hero-alt__copy,
+    .hero-alt h1,
+    .hero-alt__sub { max-width: 600px; }
     .hero-alt.is-parapet .hero-alt__grid.has-card {
-      grid-template-columns: minmax(0, 30rem) minmax(0, 300px);
+      grid-template-columns: minmax(0, 600px) minmax(0, 300px);
     }
   }
   @media (prefers-reduced-motion: no-preference) {

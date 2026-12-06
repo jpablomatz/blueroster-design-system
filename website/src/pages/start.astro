@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import BlueMan from '../components/BlueMan.astro';
 import { quiz_light_early_access, quiz_light_option } from '../config';
 
 const showLight = quiz_light_option;
@@ -11,16 +12,22 @@ const earlyAccess = quiz_light_option && quiz_light_early_access;
   description="Three questions. Manufacturing, logistics, healthcare, or another shift operation."
   pageType="quiz"
   noindex={true}
+  hideFooter
 >
   <div class="quiz-shell">
     <div class="wrap" id="quiz">
+      <div class="quiz-entry">
       <section class="quiz-card" data-panel="entry">
-        <p class="eyebrow">Questionnaire</p>
         <h1>Find your fastest path to a full schedule.</h1>
         <p class="lede">Three quick questions. Takes under a minute.</p>
-        <button class="mkt-button" type="button" data-quiz-begin>Start</button>
-        <p class="todo">PROPOSAL · mkt-progress, mkt-option-card, mkt-option-list, mkt-button, and mkt-result-card composed in static HTML. Storybook Angular source is not in this repo. quiz_light_option={String(quiz_light_option)}. quiz_light_early_access={String(quiz_light_early_access)}.</p>
+        <div class="quiz-actions">
+          <a href="/active-scheduling" data-quiz-skip="0">Skip the quiz, show me everything →</a>
+          <button class="mkt-button" type="button" data-quiz-begin>Start</button>
+        </div>
+        <p class="todo">PROPOSAL · quiz_light_option={String(quiz_light_option)}. quiz_light_early_access={String(quiz_light_early_access)}.</p>
       </section>
+      <BlueMan pose="raising-hand" width={132} height={360} widthMobile={55} heightMobile={150} />
+      </div>
 
       <section class="quiz-card" data-panel="q1" hidden>
         <div class="mkt-progress">
@@ -102,7 +109,8 @@ const earlyAccess = quiz_light_option && quiz_light_early_access;
         <p class="placeholder-tag">PLACEHOLDER · Rooster animation · quiz calculating, about 1.5 seconds. Skipped when motion is reduced. Static logo is the fallback.</p>
       </section>
 
-      <section class="quiz-card mkt-result-card" data-panel="result" hidden>
+      <div class="quiz-result" data-panel="result" hidden>
+      <section class="quiz-card mkt-result-card">
         <div class="mkt-progress">
           <p>Step 3 of 3 · done</p>
           <ol><li class="is-on"></li><li class="is-on"></li><li class="is-on"></li></ol>
@@ -112,15 +120,13 @@ const earlyAccess = quiz_light_option && quiz_light_early_access;
         <p data-result-why></p>
         <p class="osha-line" data-result-osha hidden>OSHA certifications checked before every assignment.</p>
         <p class="todo" data-result-placeholder hidden>Placeholder · Light → Book a demo (demo video later)</p>
-        <div class="stack">
+        <div class="quiz-actions">
           <a class="mkt-button" href="/book-online" data-result-primary data-cta="book_demo" data-location="quiz_result">Book a demo</a>
           <a href="/active-scheduling" data-result-read data-cta="read_landing" data-location="quiz_result">Or read the page first →</a>
         </div>
-        <figure class="figure blue-man mkt-float" aria-hidden="true">
-          <img class="mark" src="/brand/logo-mark.svg" alt="" />
-          <figcaption>PLACEHOLDER · Blue Man · arms-up</figcaption>
-        </figure>
       </section>
+      <BlueMan class="quiz-result-man" pose="arms-up" width={252} height={340} hideMobile />
+      </div>
 
       <noscript>
         <p class="todo">The questionnaire needs JavaScript. You can still <a href="/book-online">book a demo</a> or read <a href="/active-scheduling">Active Scheduling</a>.</p>

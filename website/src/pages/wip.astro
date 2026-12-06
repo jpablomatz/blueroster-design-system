@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import BlueMan from '../components/BlueMan.astro';
 ---
 
 <Base
@@ -8,23 +9,20 @@ import Base from '../layouts/Base.astro';
   pageType="wip"
   noindex={true}
 >
-  <section class="page-hero">
-    <div class="wrap split wip">
-      <div class="stack">
+  <div class="wip-tape" aria-hidden="true"></div>
+  <section class="wip-hero">
+    <div class="wrap wip-row">
+      <div class="wip-copy">
         <p class="eyebrow">Work in progress</p>
         <h1>This page is still on shift.</h1>
         <p class="lede" data-wip-which>We're finishing it right now. Check back soon.</p>
-        <p>In the meantime, the rest of the site is open for business.</p>
-        <p class="todo">Placeholder. This is not legal text. Pass <code>?page=</code> so the line names the page that is coming. Known routes such as /help and /privacy use their own slug.</p>
+        <p class="wip-line">In the meantime, the rest of the site is open for business.</p>
         <div class="row">
           <a class="mkt-button" href="/" data-cta="back_home" data-location="wip">Back to home</a>
-          <a class="mkt-button mkt-button--ghost" href="/contact" data-cta="talk_to_us" data-location="wip">Talk to us</a>
+          <a class="mkt-button wip-talk" href="/contact" data-cta="talk_to_us" data-location="wip">Talk to us</a>
         </div>
       </div>
-      <figure class="figure blue-man mkt-float">
-        <img class="mark" src="/brand/logo-mark.svg" alt="" />
-        <figcaption>A Blue Man waving from the job site.</figcaption>
-      </figure>
+      <BlueMan pose="waving" width={171} height={400} widthMobile={119} heightMobile={280} />
     </div>
   </section>
   <script is:inline>

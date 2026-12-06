@@ -2,11 +2,42 @@
 interface Props {
   pose: string;
   side?: 'start' | 'end';
+  class?: string;
+  /** Displayed box. The image fits inside it. */
+  width: number;
+  height: number;
+  widthMobile?: number;
+  heightMobile?: number;
+  hideMobile?: boolean;
 }
-const { pose, side = 'end' } = Astro.props;
+const { pose, side = 'end', class: className, width, height, widthMobile, heightMobile, hideMobile = false } = Astro.props;
+const native: Record<string, [number, number]> = {
+  'arms-up': [441, 597],
+  'bust-face-calm': [419, 503],
+  'bust-hard-hat': [612, 609],
+  'bust-plain': [623, 545],
+  'calm-supervisor': [274, 529],
+  coveralls: [253, 542],
+  'desk-stressed': [452, 476],
+  'holding-laptop': [331, 560],
+  'raising-hand': [230, 622],
+  'standing-tablet': [313, 563],
+  'standing-thinking': [212, 530],
+  waving: [265, 618],
+  'workers-handshake': [761, 722],
+};
+const [nw, nh] = native[pose] ?? [300, 400];
+const mw = widthMobile ?? width;
+const mh = heightMobile ?? height;
 ---
 
-<figure class="figure blue-man mkt-float mkt-parallax-slow" data-side={side}>
-  <img class="mark" src="/brand/logo-mark.svg" alt="" />
-  <figcaption>PLACEHOLDER · Blue Man · {pose}. Decorative. Pose files are not in this handoff.</figcaption>
+<figure
+  class:list={['blue-man', 'mkt-float', 'mkt-parallax-slow', className, hideMobile && 'is-desktop-only']}
+  data-side={side}
+  style={`--bm-w:${width}px;--bm-h:${height}px;--bm-mw:${mw}px;--bm-mh:${mh}px`}
+>
+  <picture>
+    <source type="image/webp" srcset={`/assets/bluemen/${pose}.webp`} />
+    <img src={`/assets/bluemen/${pose}.png`} alt="" width={nw} height={nh} loading="lazy" decoding="async" />
+  </picture>
 </figure>

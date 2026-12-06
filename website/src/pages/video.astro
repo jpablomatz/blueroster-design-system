@@ -8,22 +8,21 @@ const crumbs = [
 ---
 
 <Base
-  title="Watch Active Scheduling | Blue Roster"
-  description="Watch what happens next. The final cut is not in this handoff."
+  title="Someone calls in sick at 6am. | Blue Roster"
+  description="Watch what happens next."
   pageType="video"
   crumbs={crumbs}
   jsonLd={[breadcrumbSchema(crumbs)]}
 >
-  <section class="page-hero">
-    <div class="wrap stack">
-      <h1>Watch what happens next.</h1>
-      <p class="lede">Someone calls in sick at 6 AM.</p>
-      <p class="todo">"Twenty seconds." is hidden. It returns only if the duration is confirmed.</p>
-      <button class="video-ph" type="button" data-video="phase-1-placeholder">
+  <section class="video-page">
+    <div class="wrap">
+      <p class="eyebrow">Active Scheduling</p>
+      <h1>Someone calls in sick at 6am.</h1>
+      <p class="video-sub">Watch what happens next.</p>
+      <button class="video-player" type="button" data-video="phase-1-placeholder" aria-label="Play">
         <span class="material-icons-outlined" aria-hidden="true">play_circle</span>
-        <span>PLACEHOLDER · final cut not included</span>
       </button>
-      <img class="shot" src="/assets/img/92f0db_5bca77899c834b81aa23233e08dbe310~mv2.png" alt="Poster frame from the live site video assets." />
+      <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="video">Book a demo</a>
     </div>
   </section>
 </Base>

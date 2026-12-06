@@ -16,7 +16,7 @@ const crumbs = [
   crumbs={crumbs}
   jsonLd={[breadcrumbSchema(crumbs)]}
 >
-  <section class="page-hero">
+  <section class="page-hero contact-hero">
     <div class="wrap contact-layout">
       <div class="stack">
         <p class="eyebrow">Contact</p>
@@ -25,7 +25,7 @@ const crumbs = [
         <p class="todo"></p>
         <p><a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a><br />{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</p>
       </div>
-      <form class="card stack" data-form="contact" action="#" method="post" novalidate>
+      <form class="card stack contact-form" data-form="contact" action="#" method="post" novalidate>
         <div class="form-grid two">
           <label class="mkt-field">Full name *
             <input class="mkt-text-field" name="name" autocomplete="name" placeholder="Jane Smith" required />
@@ -63,7 +63,7 @@ const crumbs = [
     </div>
   </section>
 
-  <section>
+  <section class="form-states">
     <div class="wrap">
       <h2>Form states</h2>
       <p class="lede">Reference for the mobile spec frame (field errors, success, fail). Not a step in the page flow. The live form above uses the same error and fail copy.</p>
@@ -79,19 +79,13 @@ const crumbs = [
             <span class="mkt-error">Please enter a valid work email.</span>
           </label>
         </article>
-        <article class="mkt-result-card" data-form-success hidden>
+        <article class="mkt-result-card" data-form-success>
           <p class="eyebrow">Success</p>
           <h3>Got it. We'll be in touch soon.</h3>
           <p>Want to see it in action?</p>
           <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="contact">Book a demo</a>
         </article>
-        <article class="mkt-result-card" style="display:block">
-          <p class="eyebrow">Success (specimen)</p>
-          <h3>Got it. We'll be in touch soon.</h3>
-          <p>Want to see it in action?</p>
-          <a class="mkt-button" href="/book-online">Book a demo</a>
-        </article>
-        <article class="mkt-result-card is-fail" data-form-fail hidden>
+        <article class="mkt-result-card is-fail" data-form-fail>
           <p class="eyebrow">Fail</p>
           <h3>Something went wrong. Try again, or email us at.</h3>
           <p>Nothing was sent. The contact endpoint is empty.</p>

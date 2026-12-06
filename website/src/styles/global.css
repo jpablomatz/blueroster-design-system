@@ -766,12 +766,10 @@ html:not(.is-debug) .core { grid-template-columns: 1fr; }
   .ticker { animation: none; }
 }
 
-.todo, .placeholder-tag, .debug-only, .blue-man, .rooster-slot__frame { display: none; }
+.todo, .placeholder-tag, .debug-only, .rooster-slot__frame { display: none; }
 html.is-debug .todo,
 html.is-debug .placeholder-tag,
-html.is-debug .debug-only,
-html.is-debug .blue-man { display: block; }
-html.is-debug .blue-man { display: flex; }
+html.is-debug .debug-only { display: block; }
 html.is-debug .rooster-slot__frame {
   display: block;
   min-height: calc(var(--spacing) * 16);
