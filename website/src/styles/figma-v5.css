@@ -825,12 +825,10 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 /* ── Industry grid · 4 cards (István, Dec 7 · PENDING Matz review) ──────────────
    Only the home Industries grid and the Active Scheduling hub "Industries with a page".
    Revert = delete this block + the `industry-grid-4` class (index.astro, active-scheduling/index.astro). */
-.industry-grid-4 { grid-template-columns: 1fr; }
-@media (min-width: 768px) { .industry-grid-4 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) {
-  .industry-grid-4,
-  .cards.three.industry-grid-4 { grid-template-columns: repeat(4, 1fr); }
-}
+/* HANDOFF-fire-dropdown §5.2: 4 cols ≥1200 · 2x2 768–1199 · 1 col <768, 24px gap */
+.v5-cards.industry-grid-4, .cards.three.industry-grid-4 { grid-template-columns: 1fr; gap: 24px; align-items: stretch; }
+@media (min-width: 768px) { .v5-cards.industry-grid-4, .cards.three.industry-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .v5-cards.industry-grid-4, .cards.three.industry-grid-4 { grid-template-columns: repeat(4, 1fr); } }
 
 /* ── Pillar page · Template (Figma 1182:1268) · Toad QA active-scheduling-subpages-v1 ── */
 .pillar-hero { background: var(--mkt-surface-page); padding: 56px 0 88px; }
@@ -954,3 +952,10 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 .nav-main .nav-panel--as .nav-panel__group { break-inside: avoid; }
 .nav-main .nav-panel--as .nav-panel__col > .nav-panel__group:first-child .group { padding-top: 0; }
 .nav-main .nav-panel--as .nav-panel__col > a:first-child + .nav-panel__group .group { padding-top: 8px; }
+
+/* Contact form: fields never overflow the card (iOS/Safari intrinsic widths on select/input) */
+.contact-form, .contact-form * { box-sizing: border-box; }
+.contact-form { min-width: 0; max-width: 100%; }
+.contact-form .form-grid, .contact-form .form-grid > *, .contact-form label, .contact-form .field { min-width: 0; }
+.contact-form input, .contact-form select, .contact-form textarea { width: 100%; max-width: 100%; min-width: 0; }
+.contact-form select { text-overflow: ellipsis; }

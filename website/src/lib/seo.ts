@@ -68,7 +68,7 @@ export function softwareSchema() {
     operatingSystem: 'Web',
     url: SITE.url,
     description:
-      "Blue Roster checks who's certified, who's available, and who's already over overtime before a shift is offered. For manufacturing, logistics, healthcare, and fire departments.",
+      "Blue Roster checks who's certified, who's available, and who's already over overtime before a shift is offered. For logistics, manufacturing, healthcare, and fire departments.",
     publisher: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
   };
   assertCleanSchema(node);

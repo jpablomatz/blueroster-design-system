@@ -2,7 +2,7 @@
 
 > Status: PENDING APPROVAL. Do not treat this file as published. The owner has not approved llms.txt or AI-crawler rules.
 
-Blue Roster is an Active Scheduling platform for shift-based operations in the United States, including manufacturing, logistics, healthcare, and fire departments.
+Blue Roster is an Active Scheduling platform for shift-based operations in the United States, including logistics, manufacturing, healthcare, and fire departments.
 
 Central message: Who's certified. Who's available. Who's already over OT.
 
@@ -23,8 +23,8 @@ These numbers are on the site with an "Illustrative figures" note. They are not 
 
 - Home: https://blueroster.com/
 - Active Scheduling: https://blueroster.com/active-scheduling
-- Manufacturing: https://blueroster.com/manufacturing
 - Logistics: https://blueroster.com/logistics
+- Manufacturing: https://blueroster.com/manufacturing
 - Healthcare: https://blueroster.com/healthcare
 - Fire Departments: https://blueroster.com/fire-departments
 - FAQ: https://blueroster.com/faq

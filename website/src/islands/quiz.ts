@@ -1,12 +1,12 @@
 import { config, track, trackCta } from './analytics';
 
-type Industry = 'manufacturing' | 'logistics' | 'healthcare' | 'fire-departments' | 'other';
+type Industry = 'logistics' | 'manufacturing' | 'healthcare' | 'fire-departments' | 'other';
 type Pain = 'callouts' | 'certifications' | 'overtime';
 type PathChoice = 'demo' | 'light';
 
 const INDUSTRY_LABEL: Record<Industry, string> = {
-  manufacturing: 'Manufacturing',
   logistics: 'Logistics',
+  manufacturing: 'Manufacturing',
   healthcare: 'Healthcare',
   /* Title label (Hemmingway fire-site-integration-v1, approved by Matz Dec 7). */
   'fire-departments': 'Fire department',
@@ -40,8 +40,8 @@ const ANCHOR: Record<Pain, string> = {
 };
 
 const PATH_FOR: Record<Industry, string> = {
-  manufacturing: '/manufacturing',
   logistics: '/logistics',
+  manufacturing: '/manufacturing',
   healthcare: '/healthcare',
   'fire-departments': '/fire-departments',
   other: '/active-scheduling',

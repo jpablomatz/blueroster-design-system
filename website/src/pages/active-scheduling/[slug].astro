@@ -33,8 +33,8 @@ const productUi: Record<string, { src: string; alt: string; frame: 'desktop' | '
 };
 const { pillar } = Astro.props;
 const ui = productUi[pillar.slug];
-/** Narrow screens (phone, card): steps 2×2 on the left, screenshot on the right (Matz, 2026-12-07). */
-const split = ui && ui.frame !== 'desktop';
+/** Steps 2×2 left + screenshot right: only the pages Matz asked for (2026-12-07). Figma Time Off (1184:3793) keeps 4 columns. */
+const split = ['mobile-app', 'overtime-costs'].includes(pillar.slug);
 const path = `/active-scheduling/${pillar.slug}`;
 const crumbs = [
   { name: 'Home', path: '/' },
@@ -127,8 +127,8 @@ const closingBody = clean(closing?.blocks?.[0]?.text) || 'Bring one messy week. 
     <div class="wrap">
       <h2>Running a floor like yours?</h2>
       <div class="row" style="margin-top: calc(var(--spacing) * 3)">
-        <a href="/manufacturing">Running a plant? See Manufacturing →</a>
         <a href="/logistics">Running a DC? See Logistics →</a>
+        <a href="/manufacturing">Running a plant? See Manufacturing →</a>
         <a href="/healthcare">Running a unit? See Healthcare →</a>
         <a href="/fire-departments">Running a station? See Fire Departments →</a>
       </div>

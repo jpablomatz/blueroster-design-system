@@ -9,7 +9,7 @@ import type { FaqItem } from '../lib/seo';
 export const faqs: FaqItem[] = [
   {
     q: 'What industries does Blue Roster work for?',
-    a: "Blue Roster is built for any operation that runs on shifts and can't afford coverage gaps. The public industry pages are manufacturing, logistics, healthcare, and fire departments. If your business depends on getting the right certified person into the right shift, it was built for you.",
+    a: "Blue Roster is built for any operation that runs on shifts and can't afford coverage gaps. The public industry pages are logistics, manufacturing, healthcare, and fire departments. If your business depends on getting the right certified person into the right shift, it was built for you.",
   },
   {
     q: 'How is Active Scheduling different from a shift calendar?',

@@ -84,7 +84,7 @@ export const SITE = {
   legalName: 'Blue Roster Software',
   url: 'https://blueroster.com',
   description:
-    "Blue Roster checks who's certified, who's available and who's already over OT. For manufacturing, logistics, healthcare and fire departments.",
+    "Blue Roster checks who's certified, who's available and who's already over OT. For logistics, manufacturing, healthcare and fire departments.",
   phone: '(415) 453-8500',
   phoneTel: '+1-415-453-8500',
   email: 'info@blueroster.com',
