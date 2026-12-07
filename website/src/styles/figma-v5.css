@@ -935,3 +935,22 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 .pillar-mock .product-frame.is-phone { width: min(204px, 60%); }
 .pillar-mock .product-frame.is-card { width: min(390px, 100%); border-radius: 12px; }
 @media (max-width: 767px) { .pillar-mock { margin-top: 32px; } }
+
+/* Pillar steps · split (mobile-app, overtime-costs): 2×2 steps left, screenshot right, centred. Stacks < 1024. */
+.pillar-steps__body { display: block; }
+@media (min-width: 1024px) {
+  .pillar-steps.is-split .pillar-steps__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 64px; align-items: center; margin-top: 48px; }
+  .pillar-steps.is-split .v5-steps.is-four { grid-template-columns: repeat(2, 1fr); margin-top: 0; row-gap: 40px; }
+  .pillar-steps.is-split .pillar-mock { margin-top: 0; }
+  .pillar-steps.is-split .pillar-mock .product-frame.is-phone { width: 240px; }
+  .pillar-steps.is-split .pillar-mock .product-frame.is-card { width: 440px; }
+}
+/* Only the screenshot renders in the mockup slot: no pseudo-elements or extra layers. */
+.pillar-mock { isolation: isolate; }
+.pillar-mock .product-frame::before, .pillar-mock .product-frame::after { content: none; }
+
+/* Active Scheduling dropdown: 2 columns, groups never split */
+.nav-main .nav-panel--as { display: grid; grid-template-columns: repeat(2, minmax(0, 290px)); gap: 0 16px; align-items: start; min-width: 0; width: max-content; max-width: calc(100vw - 48px); }
+.nav-main .nav-panel--as .nav-panel__group { break-inside: avoid; }
+.nav-main .nav-panel--as .nav-panel__col > .nav-panel__group:first-child .group { padding-top: 0; }
+.nav-main .nav-panel--as .nav-panel__col > a:first-child + .nav-panel__group .group { padding-top: 8px; }

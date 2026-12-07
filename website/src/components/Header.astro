@@ -10,6 +10,8 @@ const industryLinks = [
 ];
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const groups = ['Who\'s certified?', 'Who\'s available?', 'Who\'s already over OT?', 'Runs the whole operation'];
+/** Desktop dropdown in 2 columns; a group is never split. Rows (label + links): Overview 1 + available 7 = 8 | certified 3 + OT 3 + operation 4 = 10. */
+const asColumns = [[groups[1]], [groups[0], groups[2], groups[3]]];
 ---
 
 <header class="site-header" data-header>
@@ -22,15 +24,19 @@ const groups = ['Who\'s certified?', 'Who\'s available?', 'Who\'s already over O
         <button type="button" class="nav-drop__btn" aria-expanded="false" aria-controls="nav-as">
           Active Scheduling<img class="nav-chevron" src="/assets/icons/expand-more.svg" alt="" width="18" height="18" />
         </button>
-        <div id="nav-as" class="nav-panel" hidden>
-          <a href="/active-scheduling">Overview</a>
-          {groups.map((group) => (
-            <span>
-              <span class="group">{group}</span>
-              {pillars.filter((p) => p.group === group).map((p) => (
-                <a href={`/active-scheduling/${p.slug}`}>{p.h1}</a>
+        <div id="nav-as" class="nav-panel nav-panel--as" hidden>
+          {asColumns.map((col, i) => (
+            <div class="nav-panel__col">
+              {i === 0 && <a href="/active-scheduling">Overview</a>}
+              {col.map((group) => (
+                <div class="nav-panel__group">
+                  <span class="group">{group}</span>
+                  {pillars.filter((p) => p.group === group).map((p) => (
+                    <a href={`/active-scheduling/${p.slug}`}>{p.h1}</a>
+                  ))}
+                </div>
               ))}
-            </span>
+            </div>
           ))}
         </div>
       </div>
