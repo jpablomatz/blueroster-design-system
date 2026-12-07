@@ -21,6 +21,8 @@ export interface Industry {
   problemBody: string;
   painH2: string;
   pains: { title: string; body: string; id?: string; stat?: { value: string; label: string } }[];
+  /** Cards for "Where it breaks down" as drawn in the industry's own Figma frame. When set, replaces the stat card + pains. */
+  problemCards?: { value?: string; title: string; body: string; id?: string }[];
   howH2: string;
   howSub: string;
   steps: { title: string; body: string }[];
@@ -59,6 +61,19 @@ export const industries: Industry[] = [
     problemBody:
       "Manual scheduling isn't just inefficient — in manufacturing, it's a safety risk, a compliance liability, and a direct hit to output.",
     painH2: 'Three ways reactive scheduling hurts your operation.',
+    problemCards: [
+      { value: '4.5 h', title: 'Saved every week', body: 'That time belongs on the production floor.' },
+      {
+        id: 'overtime-costs',
+        title: 'Overtime costs out of control',
+        body: 'Without demand-driven scheduling, overtime is reactive and unevenly distributed — leading to cost overruns and team resentment. Rules-based OT assignment fixes this automatically.',
+      },
+      {
+        id: 'coverage-gaps',
+        title: 'Last-minute shifts — with the wrong person',
+        body: 'When a certified operator calls in sick, who do you call? Blue Roster already knows — and sends the OT opportunity to the right person instantly, before the line feels it.',
+      },
+    ],
     pains: [
       {
         id: 'overtime-costs',
@@ -75,7 +90,7 @@ export const industries: Industry[] = [
         body: 'When a certified operator calls in sick, Blue Roster looks for someone certified, available, and under overtime — before the line feels it.',
       },
     ],
-    howH2: 'From gap to covered.',
+    howH2: 'From gap to covered in under 5 minutes.',
     howSub: "Blue Roster's Active Scheduling engine handles the process — certifications, availability, and overtime — every time.",
     steps: [
       {
@@ -166,7 +181,7 @@ export const industries: Industry[] = [
                 body: 'Unpredictable scheduling and uneven overtime are hard on a warehouse crew. Blue Roster offers overtime by your rules.',
       },
     ],
-    howH2: 'From gap to covered.',
+    howH2: 'From gap to covered in under 5 minutes.',
     howSub: 'The same three checks — certified, available, under overtime — applied to the dock, the aisle, and the surge.',
     steps: [
       {
@@ -256,7 +271,7 @@ export const industries: Industry[] = [
                 body: 'The person who answers is not always the person who should take the hours. Blue Roster flags who is already over overtime before you make the call.',
       },
     ],
-    howH2: 'From gap to covered.',
+    howH2: 'From gap to covered in under 5 minutes.',
     howSub: 'Credential, availability, overtime. Then the offer.',
     steps: [
       {

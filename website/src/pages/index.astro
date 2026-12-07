@@ -142,30 +142,30 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
     </div>
   </section>
 
-  <section>
+  <section class="v5-pillars">
     <div class="wrap">
-      <div class="split-layout">
+      <div class="v5-row">
         <BlueMan pose="holding-laptop" side="start" width={190} height={320} hideMobile />
-        <div>
+        <div class="v5-head">
           <h2>Every question your schedule has to answer.</h2>
           <p class="lede">Pick a question. See how Blue Roster answers it.</p>
-          <div class="pillar-grid" style="margin-top: 32px">
-            {groups.map((group) => (
-              <>
-                <h3 class="group-label">{group}</h3>
-                {pillars.filter((p) => p.group === group).map((p) => (
-                  <a href={`/active-scheduling/${p.slug}`}>
-                    <h3>{p.h1}</h3>
-                    <p>{p.blurb}</p>
-                    <p class="learn-more">Learn more →</p>
-                  </a>
-                ))}
-              </>
-            ))}
-          </div>
-          <p style="margin-top: 32px; text-align: center"><a href="/active-scheduling">Explore Active Scheduling →</a></p>
         </div>
       </div>
+      {groups.map((group) => (
+        <div class="v5-group">
+          <h3 class="v5-group-label">{group}</h3>
+          <div class="v5-cards">
+            {pillars.filter((p) => p.group === group).map((p) => (
+              <a class="v5-card v5-link-card v5-pillar" href={`/active-scheduling/${p.slug}`}>
+                <h4>{p.h1}</h4>
+                <p>{p.blurb}</p>
+                <span class="learn-more" aria-hidden="true">Learn more →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p class="v5-explore"><a href="/active-scheduling">Explore Active Scheduling →</a></p>
     </div>
   </section>
 
@@ -195,14 +195,14 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
         <p class="eyebrow">Questions</p>
         <h2>Still have questions? Good.</h2>
       </div>
-      <div style="margin-top: 24px; max-width: 720px; margin-inline: auto">
+      <div class="v5-faq">
         {homeFaqs.map((item) => (
           <article class="faq-open">
             <h3>{item.q}</h3>
             <p>{item.a}</p>
           </article>
         ))}
-        <p style="margin-top: 24px; text-align: center"><a href="/faq">See all questions →</a></p>
+        <p class="v5-faq-more"><a href="/faq">See all questions →</a></p>
       </div>
       <BlueMan class="bust-crop" pose="bust-plain" width={434} height={380} widthMobile={251} heightMobile={220} />
     </div>

@@ -20,9 +20,9 @@ const earlyAccess = quiz_light_option && quiz_light_early_access;
       <section class="quiz-card" data-panel="entry">
         <h1>Find your fastest path to a full schedule.</h1>
         <p class="lede">Three quick questions. Takes under a minute.</p>
-        <div class="quiz-actions">
-          <a href="/active-scheduling" data-quiz-skip="0">Skip the quiz, show me everything →</a>
+        <div class="quiz-actions is-start">
           <button class="mkt-button" type="button" data-quiz-begin>Start</button>
+          <a href="/active-scheduling" data-quiz-skip="0">Skip the quiz, show me everything →</a>
         </div>
         <p class="todo">PROPOSAL · quiz_light_option={String(quiz_light_option)}. quiz_light_early_access={String(quiz_light_early_access)}.</p>
       </section>
@@ -120,7 +120,7 @@ const earlyAccess = quiz_light_option && quiz_light_early_access;
         <p data-result-why></p>
         <p class="osha-line" data-result-osha hidden>OSHA certifications checked before every assignment.</p>
         <p class="todo" data-result-placeholder hidden>Placeholder · Light → Book a demo (demo video later)</p>
-        <div class="quiz-actions">
+        <div class="quiz-actions is-result">
           <a class="mkt-button" href="/book-online" data-result-primary data-cta="book_demo" data-location="quiz_result">Book a demo</a>
           <a href="/active-scheduling" data-result-read data-cta="read_landing" data-location="quiz_result">Or read the page first →</a>
         </div>

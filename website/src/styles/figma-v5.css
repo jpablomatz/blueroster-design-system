@@ -415,7 +415,7 @@ a.header-cta.mkt-button {
 }
 .quiz-shell h1 { font-size: 40px; color: #0f172a; }
 .quiz-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
-.quiz-actions a { color: var(--br-primary-dark); font-weight: var(--font-weight-medium); font-size: 16px; }
+.quiz-actions a:not(.mkt-button) { color: var(--br-primary-dark); font-weight: var(--font-weight-medium); font-size: 16px; }
 .quiz-actions .mkt-button { width: auto; min-height: 0; padding: 12px 22px; font-size: 15px; border-radius: 8px; }
 .mkt-progress { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .mkt-progress ol { display: flex; gap: 6px; height: 6px; flex: 1; padding: 0; margin: 8px 0 0; list-style: none; }
@@ -592,4 +592,160 @@ section.v5-statement { background: var(--mkt-neutral-pure-white); padding-block:
   .v5-mocks { aspect-ratio: auto; }
   .v5-mocks .mock-desk { position: static; width: 100%; }
   .v5-mocks .mock-phone { position: static; width: min(204px, 60%); margin: 16px auto 0; display: block; }
+}
+
+
+/* ===== v6 pass: Toad visual QA v2 (P1/P2). Figma 95vgcOmJbHpvSOiLvybtZj ===== */
+:root { --field-border: var(--mkt-neutral-gray-600); --option-border: var(--mkt-gray-700); }
+
+/* CT4 / QE2: result button visible + left, link below (1260:1797/1799); entry Start first, skip right of it (1260:1513) */
+.quiz-actions.is-result { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 20px; }
+.quiz-actions.is-result .mkt-button { color: var(--mkt-neutral-pure-white); font-weight: var(--font-weight-semibold); }
+.quiz-actions.is-start { justify-content: flex-start; gap: 24px; }
+
+/* CT3 / CT10: quiz card tokens on every panel (1260:1510, 1260:1566, 1260:1786) */
+.quiz-card {
+  width: 100%; max-width: 720px;
+  background: var(--mkt-neutral-pure-white);
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgb(15 23 41 / 0.06);
+  padding: 40px 48px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+.quiz-card > *, .quiz-card form > * { margin: 0; }
+.quiz-card[data-panel="entry"] { padding: 40px 48px; min-height: 340px; gap: 24px; }
+.quiz-card h2, .quiz-card legend h2 { font-size: 32px; line-height: normal; color: #0f172a; font-weight: var(--font-weight-bold); }
+.quiz-shell h1 { line-height: normal; }
+.quiz-card .lede, .quiz-card p[data-result-why] { font-size: 18px; line-height: normal; color: #475569; }
+.quiz-card form { display: flex; flex-direction: column; gap: 24px; }
+.quiz-card .mkt-option-list { gap: 12px; }
+.quiz-card legend { padding: 0; margin-bottom: 24px; float: none; width: 100%; }
+.quiz-card .mkt-result-card, .quiz-card.mkt-result-card { border-color: #e2e8f0; padding: 40px 48px; }
+.quiz-card .eyebrow { color: var(--br-primary-dark); }
+/* CT11 / B2 / B5: options. Border meets 3:1 (DS gray 700); label #0F172A, semibold when selected; radio never shrinks */
+.mkt-option-card { gap: 14px; border: 1px solid var(--option-border); color: #0f172a; font-weight: 400; }
+.mkt-option-card:has(input:checked) { font-weight: var(--font-weight-semibold); border: 2px solid var(--br-primary); padding: 17px 19px; }
+.mkt-option-card input { flex: none; }
+/* CT15 progress: label semibold 14, segments r3 gap 8 #DCE3EC */
+.mkt-progress p { font-size: 14px; font-weight: var(--font-weight-semibold); color: var(--br-primary-dark); }
+.mkt-progress ol { gap: 8px; }
+.mkt-progress li { border-radius: 3px; background: #dce3ec; }
+/* QE1 / QE3: entry row, Blue Man bottom-aligned with the card on desktop */
+.quiz-entry { align-items: flex-end; }
+.quiz-result { align-items: flex-end; }
+
+/* CT5 / B2: contact form (1254:667): w620, shadow, p40, 56px fields #535353, labels Bold 16 #002458 */
+@media (min-width: 1200px) { .contact-layout { grid-template-columns: 1fr 620px; gap: 64px; } }
+.contact-form {
+  max-width: 620px; width: 100%;
+  background: var(--mkt-neutral-pure-white);
+  border: 1px solid var(--br-neutral-light);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(0 36 89 / 0.12);
+  padding: 40px;
+}
+.contact-form .mkt-field { font-size: 16px; font-weight: var(--font-weight-bold); color: #002458; gap: 8px; }
+.contact-form .mkt-field span { font-size: 14px; font-weight: 400; }
+.contact-form .mkt-text-field, .contact-form .mkt-select {
+  border: 1px solid var(--field-border); border-radius: 8px; background: var(--mkt-neutral-pure-white);
+  font-size: 16px; font-weight: 400; color: var(--br-neutral-darkest);
+}
+.contact-form input.mkt-text-field, .contact-form select.mkt-select { height: 56px; min-height: 56px; padding: 0 16px; }
+.contact-form textarea.mkt-text-field { padding: 16px; min-height: 120px; }
+.contact-form .mkt-text-field[aria-invalid="true"] { border-color: var(--br-semantic2); }
+/* CT6: form-state cards (1254:683/687/691): r12 p28 gap12, eyebrow SB12 ls .96, title SB18 */
+.form-states .state-grid .card, .form-states .mkt-result-card {
+  background: var(--mkt-neutral-pure-white); border: 1px solid var(--br-neutral-light); border-radius: 12px; padding: 28px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.form-states .mkt-result-card.is-fail { border-color: #b42318; }
+.form-states .state-grid .card .eyebrow, .form-states .mkt-result-card .eyebrow { font-size: 12px; letter-spacing: 0.96px; color: var(--br-primary-dark); }
+.form-states h3, .form-states .mkt-result-card h2, .form-states .mkt-result-card h3 { font-size: 18px; font-weight: var(--font-weight-semibold); line-height: 1.4; }
+.form-states .mkt-field { font-weight: var(--font-weight-bold); color: #002458; font-size: 16px; }
+.form-states .mkt-text-field { border: 1px solid var(--field-border); border-radius: 8px; }
+.form-states input.mkt-text-field { height: 56px; min-height: 56px; padding: 0 16px; }
+
+/* CT1: home pillars (1287:200). Head row, groups full width, link-cards 384 */
+section.v5-pillars { padding-block: 128px; background: var(--mkt-neutral-pure-white); }
+.v5-group { margin-top: 48px; }
+.v5-group-label { font-size: 31px; line-height: 1.0; font-weight: var(--font-weight-bold); color: var(--br-neutral-darkest); margin: 0 0 16px; }
+.v5-group .v5-cards { margin-top: 0; }
+.v5-explore { text-align: center; margin: 48px 0 0; font-size: 17px; font-weight: var(--font-weight-semibold); }
+.v5-card h4 { font-size: 20px; font-weight: var(--font-weight-bold); line-height: 1.4; color: var(--br-neutral-darkest); margin: 0; }
+a.v5-link-card:hover h3, a.v5-link-card:hover h4 { text-decoration: underline; }
+/* CT12: industry-card eyebrow blue */
+.v5-card .eyebrow { color: var(--br-primary-dark); }
+/* CT2: industry feature cards (1254:300): gap 14, icon tile 48 (#C7DDFD r10 in the svg), highlight bold 15 */
+.v5-feature { gap: 14px; }
+.v5-feature .feature-icon { width: 48px; height: 48px; border-radius: 10px; }
+.v5-feature .osha-line { font-size: 15px; font-weight: var(--font-weight-bold); color: var(--br-primary-dark); margin: 0; }
+.v5-card p.osha-line { color: var(--br-primary-dark); font-weight: var(--font-weight-bold); }
+.v5-features { margin-top: 32px; }
+
+/* CT7 / A5: FAQ (1176:365): white section, 860 column, bottom rules, py24, minus icon, answer #535353 */
+section.questions { background: var(--mkt-neutral-pure-white); }
+.v5-faq { max-width: 860px; margin: 48px auto 0; }
+.v5-faq .faq-open { border-top: 0; border-bottom: 1px solid var(--br-neutral-light); padding: 24px 40px 24px 0; position: relative; }
+.v5-faq .faq-open h3 { font-size: 18px; font-weight: var(--font-weight-semibold); line-height: 1.4; margin: 0 0 8px; color: var(--br-neutral-darkest); }
+.v5-faq .faq-open h3::after { content: "−" / ""; position: absolute; right: 0; top: 22px; font-size: 20px; font-weight: var(--font-weight-semibold); color: var(--br-primary-dark); }
+.v5-faq .faq-open p { font-size: 16px; line-height: 1.4; color: var(--br-neutral); margin: 0; }
+.v5-faq-more { margin: 24px 0 0; text-align: center; }
+
+/* A6 ticker spread across the width */
+@media (min-width: 768px) { .ticker-strip ul { justify-content: space-between; } }
+
+/* ----- mobile ----- */
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }                                   /* GX1 / B4: Figma 1287:378 */
+  .site-header .wrap { padding-inline: var(--gutter); }
+
+  /* CT8 / C5: home quiz band (1287:591): r16 px20 py24 gap12, title 22, sub 16, Start full width first, skip 14 below */
+  .quiz-band { border-radius: 16px; padding: 24px 20px; gap: 12px; flex-direction: column; align-items: stretch; min-height: 0; }
+  .quiz-band h2 { font-size: 22px; }
+  .quiz-band p { font-size: 16px; }
+  .quiz-band__actions { flex-direction: column-reverse; align-items: stretch; gap: 12px; margin-top: 4px; }
+  .quiz-band__actions .mkt-button { width: 100%; text-align: center; justify-content: center; min-height: 45px; }
+  .quiz-band__actions a:not(.mkt-button) { font-size: 14px; text-align: left; }
+
+  /* QE1 / CT10: quiz entry one column, Blue Man on top (1267:5144 55x150, card 350) */
+  .quiz-entry { flex-direction: column-reverse; align-items: center; gap: 24px; }
+  .quiz-result { flex-direction: column; align-items: stretch; }
+  .quiz-card, .quiz-card[data-panel="entry"] { padding: 24px 20px; min-height: 0; gap: 20px; }
+  .quiz-card .mkt-result-card, .quiz-card.mkt-result-card { padding: 24px 20px; }
+  .quiz-shell h1 { font-size: 24px; }
+  .quiz-card h2, .quiz-card legend h2 { font-size: 24px; }
+  .quiz-card .lede { font-size: 16px; }
+  .quiz-actions.is-start, .quiz-actions.is-result { align-items: stretch; }
+  .quiz-actions.is-start .mkt-button { width: 100%; }
+  .quiz-actions.is-start a { text-align: center; }
+  .quiz-shell { padding-top: 32px; }
+
+  /* CT1 mobile: compact pill (1287:642), group label 19 (1287:641) */
+  section.v5-pillars { padding-block: 64px; }
+  .v5-group { margin-top: 32px; }
+  .v5-group-label { font-size: 19px; margin-bottom: 12px; }
+  .v5-group .v5-cards { grid-template-columns: 1fr; gap: 12px; }
+  .v5-pillar { padding: 14px 16px; gap: 4px; }
+  .v5-pillar h4 { font-size: 16px; font-weight: var(--font-weight-semibold); line-height: 1.4; }
+  .v5-pillar p { font-size: 14px; }
+  .v5-pillar .learn-more { display: none; }
+
+  /* HX3 / A4: What-AS has no mockups on mobile (1287:602) */
+  .v5-what .v5-mocks { display: none; }
+
+  /* CT9: core-message mobile (1261:2065) */
+  .v5-statement-card { border-radius: 16px; padding: 28px 24px; gap: 12px; }
+  .v5-statement-title { font-size: 22px; }
+  .v5-statement-sub { font-size: 16px; }
+  .v5-statement-stat .stat-value { font-size: 32px; line-height: 1.1; }
+  .v5-statement-stat .stat-label { font-size: 15px; }
+
+  /* FAQ mobile: bust sits under the list instead of over the text */
+  .questions .bust-crop { position: static; margin: 32px 0 -64px -60px; }
+  /* FAQ mobile */
+  .v5-faq .faq-open { padding-block: 20px; }
+
+  /* CT5 mobile (1267:5180): px16 */
+  .contact-form { padding: 40px 16px; }
 }

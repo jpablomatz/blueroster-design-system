@@ -86,16 +86,28 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
         <BlueMan pose="desk-stressed" width={284} height={300} widthMobile={189} heightMobile={200} />
       </div>
       <div class="v5-cards">
-        <article class="v5-card v5-problem-card">
-          <span class="stat-value">{hours.value}</span>
-          <h3 class="v5-cap">{hours.label}</h3>
-        </article>
-        {page.pains.slice(0, 2).map((pain) => (
-          <article class="v5-card v5-problem-card" id={pain.id}>
-            <h3>{pain.title}</h3>
-            <p>{pain.body}</p>
-          </article>
-        ))}
+        {page.problemCards ? (
+          page.problemCards.map((card) => (
+            <article class="v5-card v5-problem-card" id={card.id}>
+              {card.value && <span class="stat-value">{card.value}</span>}
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </article>
+          ))
+        ) : (
+          <>
+            <article class="v5-card v5-problem-card">
+              <span class="stat-value">{hours.value}</span>
+              <h3 class="v5-cap">{hours.label}</h3>
+            </article>
+            {page.pains.slice(0, 2).map((pain) => (
+              <article class="v5-card v5-problem-card" id={pain.id}>
+                <h3>{pain.title}</h3>
+                <p>{pain.body}</p>
+              </article>
+            ))}
+          </>
+        )}
       </div>
     </div>
   </section>
@@ -133,9 +145,9 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
         <img class="mock-desk" src={`/assets/product/${desk}.webp`} alt="" width="840" height="525" />
         <img class="mock-phone" src="/assets/product/mockup-phone-overtime.webp" alt="" width="204" height="442" />
       </div>
-      <div class="cards three" style="margin-top: 32px">
+      <div class="v5-cards v5-features">
         {page.features.map((feature, i) => (
-          <article class="card" id={feature.id}>
+          <article class="v5-card v5-feature" id={feature.id}>
             <img class="feature-icon" src={`/assets/icons/feature-${icons[i]}.svg`} alt="" width="48" height="48" />
             <h3>{feature.title}</h3>
             <p>{feature.body}</p>
