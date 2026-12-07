@@ -20,3 +20,7 @@ All of these use the WIP template with noindex until real content ships. None ma
 | 404 | Existing 404 design from the earlier phase; reuse the header/footer v2 | Gallo |
 
 WIP template behaviour: title `{Page name} · Coming soon | Blue Roster`, robots noindex, excluded from the sitemap, primary CTA Back to home (`cta_click{cta:"back_home",location:"wip"}`).
+
+## 2026-12-07 · Art direction (István, delegated by Matz)
+- Hub industry strip: Logistics, Manufacturing, Healthcare, Fire Departments are links (sitewide order); Security, Facilities, Retail & Food Service stay plain text (no pages). Focus ring 2px #064DB7.
+- Fire hero <1024 only (`.hero-alt--fire`): overlay #04142E 35%→88%@55%→96% became 65%→88%@52%→58%@68%→45%. Worst-case text contrast on photo pixels ≥ 5.3:1 at 360–1023 px. Desktop unchanged (worst 12.4:1).

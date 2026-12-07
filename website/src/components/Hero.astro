@@ -42,6 +42,8 @@ interface Props {
   quizSource?: string;
   /** e.g. `pending-hemmingway` while copy is template text. */
   copyStatus?: string;
+  /** Per-page hero tuning class, e.g. 'fire' → .hero-alt--fire (lighter mobile overlay). */
+  tone?: string;
 }
 const {
   h1,
@@ -59,12 +61,13 @@ const {
   secondaryLabel = 'Find your fit in 3 questions →',
   quizSource = 'hero',
   copyStatus,
+  tone,
 } = Astro.props;
 const scale = photo.imageCrop?.scale ?? 1;
 const origin = photo.imageCrop?.origin ?? '0% 0%';
 ---
 
-<section class:list={['hero-alt', { 'is-parapet': photo.place === 'parapet' }]} data-copy-status={copyStatus}>
+<section class:list={['hero-alt', tone && `hero-alt--${tone}`, { 'is-parapet': photo.place === 'parapet' }]} data-copy-status={copyStatus}>
   <div class="hero-alt__visual">
     {photo.placeholder ? (
       <div class="hero-alt__placeholder" aria-hidden="true" data-placeholder={photo.placeholder}></div>

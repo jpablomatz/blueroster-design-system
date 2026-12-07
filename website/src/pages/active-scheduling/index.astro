@@ -45,8 +45,17 @@ const eightPillars: [string, string][] = [
   ['Tactical & Strategic Decisions', 'Supervisors get optimization recommendations for routine planning and crisis response — covering vacations, sick calls, or demand spikes.'],
   ['Integrated Communication', 'A single hub where employees check schedules, request changes, and ask questions. Instant feedback from supervisors and schedulers.'],
 ];
-/** Figma "Industry strip" 1185:4015 — order and labels verbatim (plain text, not links). */
-const strip = ['Manufacturing', 'Healthcare', 'Logistics', 'Security', 'Facilities', 'Retail & Food Service'];
+/** Figma "Industry strip" 1185:4015 (style). */
+/** István, Dec 7: the 4 industries with pages first (linked, sitewide order), then the Figma-only ones as plain text. */
+const strip: { name: string; href?: string }[] = [
+  { name: 'Logistics', href: '/logistics' },
+  { name: 'Manufacturing', href: '/manufacturing' },
+  { name: 'Healthcare', href: '/healthcare' },
+  { name: 'Fire Departments', href: '/fire-departments' },
+  { name: 'Security' },
+  { name: 'Facilities' },
+  { name: 'Retail & Food Service' },
+];
 const topics = order.map(([slug, title]) => ({ ...pillars.find((p) => p.slug === slug)!, cardTitle: title }));
 ---
 
@@ -91,8 +100,8 @@ const topics = order.map(([slug, title]) => ({ ...pillars.find((p) => p.slug ===
 
   <div class="hub-strip">
     <ul class="hub-strip__list" aria-label="Industries">
-      {strip.map((name, i) => (
-        <li>{name}{i < strip.length - 1 && <span class="hub-strip__dot" aria-hidden="true">·</span>}</li>
+      {strip.map((item, i) => (
+        <li>{item.href ? <a href={item.href}>{item.name}</a> : <span>{item.name}</span>}{i < strip.length - 1 && <span class="hub-strip__dot" aria-hidden="true">·</span>}</li>
       ))}
     </ul>
   </div>

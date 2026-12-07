@@ -55,6 +55,7 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
     photo={{ imageSrc: page.image, imageAlt: page.imageAlt, placeholder: page.photoPlaceholder, imageSrcset: page.imageSrcset, imageAvifSrcset: page.imageAvifSrcset, imageSizes: page.imageSizes, imagePositionMobile: page.imagePositionMobile }}
     crumbs={heroCrumbs}
     quizSource="industry_hero"
+    tone={page.slug === 'fire-departments' ? 'fire' : undefined}
     copyStatus={copyStatus}
   />
 
