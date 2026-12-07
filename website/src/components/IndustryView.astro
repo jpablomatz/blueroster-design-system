@@ -10,42 +10,55 @@ import { STRIP_STATS } from '../config';
 
 interface Props { industry: Industry }
 const { industry: page } = Astro.props;
-const industryName = page.slug[0].toUpperCase() + page.slug.slice(1);
+const industryName = page.name ?? page.slug[0].toUpperCase() + page.slug.slice(1);
+const pagePath = page.path ?? `/${page.slug}`;
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Industries', path: '/industries' },
-  { name: industryName, path: `/${page.slug}` },
+  { name: industryName, path: pagePath },
 ];
+const heroCrumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/industries', label: 'Industries' },
+  { label: industryName, current: true },
+];
+const copyStatus = page.copyPending ? 'pending-hemmingway' : undefined;
 const jsonLd = [breadcrumbSchema(crumbs)];
 const bust = {
   manufacturing: { pose: 'bust-hard-hat', w: 362, h: 360, mw: 221, mh: 220 },
   logistics: { pose: 'bust-plain', w: 412, h: 360, mw: 251, mh: 220 },
   healthcare: { pose: 'bust-face-calm', w: 300, h: 360, mw: 183, mh: 220 },
+  'fire-departments': { pose: 'bust-plain', w: 412, h: 360, mw: 251, mh: 220 },
 }[page.slug];
 const icons = {
   manufacturing: ['verified', 'calendar', 'bolt', 'map', 'swap', 'phone'],
   logistics: ['calendar', 'verified', 'map', 'bolt', 'swap', 'phone'],
   healthcare: ['verified', 'bolt', 'calendar', 'map', 'swap', 'phone'],
+  'fire-departments': ['calendar', 'verified', 'map', 'bolt', 'swap', 'phone'],
 }[page.slug];
 const desk = {
   manufacturing: 'mockup-gantt-light',
   logistics: 'mockup-rosters-light',
   healthcare: 'mockup-action-center-light',
+  'fire-departments': 'mockup-rosters-light',
 }[page.slug];
 const fast = STRIP_STATS.find((s) => s.value === 'Under 5 minutes')!;
 const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
 ---
 
 <Base title={page.title} description={page.meta} pageType="industry" crumbs={crumbs} jsonLd={jsonLd}>
+  {page.copyPending && <Fragment set:html={'<!-- COPY · Pendiente Hemmingway: template text from Figma 1336:3300 / 1336:3490 (PROPOSAL). PHOTO · Pendiente Pablo. -->'} />}
   <Hero
     h1={page.h1}
     sub={page.sub}
     eyebrow={page.eyebrow}
-    photo={{ imageSrc: page.image, imageAlt: page.imageAlt }}
+    photo={{ imageSrc: page.image, imageAlt: page.imageAlt, placeholder: page.photoPlaceholder }}
+    crumbs={heroCrumbs}
     quizSource="industry_hero"
+    copyStatus={copyStatus}
   />
 
-  <div class="ticker-strip">
+  <div class="ticker-strip" data-copy-status={copyStatus}>
     <div class="wrap">
       <ul>
         {page.ticker.map((item) => <li>{item}</li>)}
@@ -53,9 +66,9 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
     </div>
   </div>
 
-  <ProofStrip />
+  {!page.noStats && <ProofStrip />}
 
-  <section class="v5-cost">
+  <section class="v5-cost" data-copy-status={copyStatus}>
     <BlueMan class="v5-cost-bust" pose={bust.pose} width={bust.w} height={bust.h} widthMobile={bust.mw} heightMobile={bust.mh} hideMobile />
     <div class="wrap">
       <div class="v5-head">
@@ -63,7 +76,7 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
         <h2>{page.problemH2}</h2>
         <p class="lede">{page.problemBody}</p>
       </div>
-      <div class="v5-stat-row">
+      {!page.noStats && <div class="v5-stat-row">
         <article class="v5-stat">
           <span class="stat-value">{hours.value}</span>
           <span class="stat-label">{hours.label}</span>
@@ -72,11 +85,11 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
           <span class="stat-value">{fast.value}</span>
           <span class="stat-label">{fast.label}</span>
         </article>
-      </div>
+      </div>}
     </div>
   </section>
 
-  <section class="band-ice v5-where">
+  <section class="band-ice v5-where" data-copy-status={copyStatus}>
     <div class="wrap">
       <div class="v5-row">
         <div class="v5-head">
@@ -112,7 +125,7 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
     </div>
   </section>
 
-  <section id="how-it-works" class="v5-how">
+  <section id="how-it-works" class="v5-how" data-copy-status={copyStatus}>
     <div class="wrap">
       <div class="v5-row">
         <BlueMan pose="standing-tablet" side="start" width={188} height={340} widthMobile={133} heightMobile={240} />
@@ -134,7 +147,7 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
     </div>
   </section>
 
-  <section>
+  <section data-copy-status={copyStatus}>
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">{page.featuresEyebrow}</p>
@@ -158,12 +171,12 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
     </div>
   </section>
 
-  <section class="v5-statement">
+  <section class="v5-statement" data-copy-status={copyStatus}>
     <div class="wrap v5-row">
       <div class="v5-statement-card">
         <p class="v5-statement-title">Who's certified. Who's available. Who's already over OT.</p>
         <p class="v5-statement-sub">Blue Roster checks all three before the shift is offered.</p>
-        <p class="v5-statement-stat"><span class="stat-value">{fast.value}</span> <span class="stat-label">{fast.label}</span></p>
+        {!page.noStats && <p class="v5-statement-stat"><span class="stat-value">{fast.value}</span> <span class="stat-label">{fast.label}</span></p>}
       </div>
       <BlueMan pose="calm-supervisor" width={176} height={340} widthMobile={124} heightMobile={240} />
     </div>

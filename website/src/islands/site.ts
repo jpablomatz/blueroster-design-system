@@ -17,6 +17,51 @@ function mobileNav(): void {
     panel.toggleAttribute('hidden', !open);
     toggle.setAttribute('aria-expanded', String(open));
   });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || panel.hasAttribute('hidden')) return;
+    panel.setAttribute('hidden', '');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+}
+
+/** Header dropdowns (desktop + mobile nav): button[aria-expanded] + panel[hidden]. Esc closes, outside click closes. */
+function disclosures(): void {
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-disclosure]'));
+  const parts = groups
+    .map((group) => {
+      const button = group.querySelector<HTMLButtonElement>('button[aria-controls]');
+      const panel = button ? document.getElementById(button.getAttribute('aria-controls') || '') : null;
+      return button && panel ? { group, button, panel } : null;
+    })
+    .filter((p): p is { group: HTMLElement; button: HTMLButtonElement; panel: HTMLElement } => Boolean(p));
+  const set = (p: (typeof parts)[number], open: boolean) => {
+    p.button.setAttribute('aria-expanded', String(open));
+    p.panel.hidden = !open;
+    p.group.classList.toggle('is-open', open);
+  };
+  parts.forEach((p) => {
+    p.button.addEventListener('click', () => {
+      const open = p.button.getAttribute('aria-expanded') !== 'true';
+      parts.forEach((o) => { if (o !== p && o.group.parentElement === p.group.parentElement) set(o, false); });
+      set(p, open);
+    });
+    p.group.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && p.button.getAttribute('aria-expanded') === 'true') {
+        event.stopPropagation();
+        set(p, false);
+        p.button.focus();
+      }
+    });
+    p.group.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (next && !p.group.contains(next) && p.group.closest('.nav-main')) set(p, false);
+    });
+  });
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    parts.forEach((p) => { if (!p.group.contains(target) && p.group.closest('.nav-main')) set(p, false); });
+  });
 }
 
 function consent(): void {
@@ -174,6 +219,7 @@ export function bootSite(): void {
   captureAttribution();
   headerShadow();
   mobileNav();
+  disclosures();
   consent();
   ctas();
   faqs();

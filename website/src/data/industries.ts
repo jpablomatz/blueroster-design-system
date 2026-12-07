@@ -7,7 +7,17 @@ export interface Feature {
 }
 
 export interface Industry {
-  slug: 'manufacturing' | 'logistics' | 'healthcare';
+  slug: 'manufacturing' | 'logistics' | 'healthcare' | 'fire-departments';
+  /** Display name (breadcrumb, nav). Defaults to the capitalised slug. */
+  name?: string;
+  /** Public path. Defaults to `/${slug}`. */
+  path?: string;
+  /** PROPOSAL pages: grey photo placeholder label instead of a real photo. */
+  photoPlaceholder?: string;
+  /** Hide every figure on the page (proof strip, stat cards, closing stat). */
+  noStats?: boolean;
+  /** Copy is template text from the Figma frame, awaiting Hemmingway. */
+  copyPending?: boolean;
   title: string;
   meta: string;
   eyebrow: string;
@@ -321,6 +331,103 @@ export const industries: Industry[] = [
     closingBody:
       'See how Blue Roster keeps every shift covered and every required credential checked.',
     pose: 'face-calm',
+  },
+  {
+    /* PROPOSAL · Figma 1336:3300 (D) / 1336:3490 (M). Approved by Matz Dec 7, 2026 ("Sí, con el dropdown").
+       COPY = template text exactly as in the frame (Logistics template) · Pendiente Hemmingway.
+       PHOTO · Pendiente Pablo. No stats until sourced. */
+    slug: 'fire-departments',
+    name: 'Fire Departments',
+    path: '/industries/fire-departments',
+    photoPlaceholder: 'PHOTO · Pendiente Pablo',
+    noStats: true,
+    copyPending: true,
+    title: 'Fire Department Shift Scheduling | Blue Roster',
+    meta: 'Blue Roster staffs to demand automatically — certified people, in the right place, before the surge hits.',
+    eyebrow: 'Blue Roster for Fire Departments',
+    h1: "Peak season hits hard when your schedule isn't ready.",
+    sub: 'Blue Roster staffs your DC to demand automatically — certified people, in the right place, before the surge hits.',
+    image: '',
+    imageAlt: '',
+    ticker: [
+      'Forklift Operators',
+      'Surge Scheduling',
+      'Peak Season Coverage',
+      'Equipment Certifications',
+      'OT Rules Engine',
+      'DC Heat Map',
+      'Seasonal Planning',
+      'Distribution Centers',
+    ],
+    problemEyebrow: 'The real cost of surge blindness',
+    problemH2: 'When volume spikes, you need staff in minutes — not hours.',
+    problemBody:
+      "In logistics, demand doesn't wait for Monday morning planning meetings. Blue Roster keeps your DC staffed through peak season, holiday surges, and everything in between.",
+    painH2: 'Three ways your scheduling is costing you during peak.',
+    pains: [],
+    problemCards: [
+      {
+        title: 'Average time to staff a volume surge manually',
+        body: 'Peak season volume spikes can arrive with minimal notice.',
+      },
+      {
+        title: 'Of forklift incidents involve operators without proper certification',
+        body: 'Staffing under pressure leads to shortcuts — including assigning uncertified operators to equipment. Blue Roster enforces forklift and reach truck certifications on every single assignment.',
+      },
+      {
+        title: 'Higher turnover vs other industries — often driven by scheduling',
+        body: 'Unpredictable scheduling and unfair OT distribution drives warehouse turnover. Blue Roster distributes OT fairly and transparently — reducing resentment and keeping your best people longer.',
+      },
+    ],
+    howH2: 'From gap to covered, automatically.',
+    howSub: "Blue Roster's Active Scheduling engine handles the entire process — automatically, every time.",
+    steps: [
+      {
+        title: 'Demand spike detected',
+        body: 'Volume forecast shows a surge Thursday and Friday. Blue Roster calculates the staffing gap by zone and equipment type, and initiates the fill process automatically — no manual trigger needed.',
+      },
+      {
+        title: 'Certified staff notified',
+        body: 'The system finds available operators with the right certifications — forklift, reach truck, pallet jack — ordered by seniority and OT eligibility. Opportunities sent instantly. No calls, no group texts.',
+      },
+      {
+        title: 'DC fully covered',
+        body: 'Staff accept via the app. Certifications validated automatically. Heat map updates in real time. Your DC is ready for peak volume — before it arrives.',
+      },
+    ],
+    featuresEyebrow: 'Built for logistics operations',
+    featuresH2: 'Every tool you need to run your DC at full capacity.',
+    featuresSub: 'From daily DC coverage to peak season planning — built for the speed and complexity of modern distribution.',
+    features: [
+      {
+        title: 'Demand-driven surge scheduling',
+        body: 'Connect volume forecasts to your schedule. Blue Roster automatically adjusts staffing levels based on inbound volume, order velocity, and seasonal patterns — before gaps appear.',
+      },
+      {
+        title: 'Equipment certification enforcement',
+        body: "Track forklift, reach truck, pallet jack, and OSHA certifications. Every assignment is validated automatically — no one touches equipment they're not certified to operate.",
+      },
+      {
+        title: 'Real-time DC coverage heat map',
+        body: 'Visual heat map shows staffing levels across every zone, dock, and shift — updated in real time. Spot understaffed areas before they create bottlenecks or safety risks.',
+      },
+      {
+        title: 'Automated OT call-out',
+        body: 'When a gap opens, Blue Roster sends targeted OT opportunities to eligible, certified operators instantly — ordered by seniority and cost rules. Fair, fast, and compliant every time.',
+      },
+      {
+        title: 'High-turnover workforce flexibility',
+        body: 'With high turnover rates, your schedule needs to adapt constantly. Blue Roster handles onboarding, certification tracking, and shift assignments for new hires automatically from day one.',
+      },
+      {
+        title: 'Mobile-first worker app',
+        body: 'Workers accept OT, swap shifts, and view schedules from their phones. Faster communication, less confusion — and managers get full DC visibility from anywhere.',
+      },
+    ],
+    closingH2: 'Ready to staff any surge in minutes, not hours?',
+    closingBody:
+      'See how Blue Roster keeps your DC fully staffed through peak season and daily surges — automatically.',
+    pose: 'bust-plain',
   },
 ];
 

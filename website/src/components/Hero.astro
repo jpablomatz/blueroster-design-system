@@ -11,6 +11,8 @@ interface Photo {
   /** `parapet` pins the picture to the left so the headline sits on the dark rail. */
   place?: 'parapet';
   imageCrop?: { scale: number; origin: string };
+  /** PROPOSAL pages: grey #535353 placeholder with this label instead of a photo. */
+  placeholder?: string;
 }
 interface Crumb {
   href?: string;
@@ -32,6 +34,8 @@ interface Props {
   secondaryHref?: string;
   secondaryLabel?: string;
   quizSource?: string;
+  /** e.g. `pending-hemmingway` while copy is template text. */
+  copyStatus?: string;
 }
 const {
   h1,
@@ -48,13 +52,17 @@ const {
   secondaryHref = '/start',
   secondaryLabel = 'Find your fit in 3 questions →',
   quizSource = 'hero',
+  copyStatus,
 } = Astro.props;
 const scale = photo.imageCrop?.scale ?? 1;
 const origin = photo.imageCrop?.origin ?? '0% 0%';
 ---
 
-<section class:list={['hero-alt', { 'is-parapet': photo.place === 'parapet' }]}>
+<section class:list={['hero-alt', { 'is-parapet': photo.place === 'parapet' }]} data-copy-status={copyStatus}>
   <div class="hero-alt__visual">
+    {photo.placeholder ? (
+      <div class="hero-alt__placeholder" role="img" aria-label="Photo placeholder"></div>
+    ) : (
     <picture>
       {photo.imageSrcMobile && (
         <source media="(max-width: 767px)" srcset={photo.imageSrcMobile} type="image/webp" />
@@ -66,8 +74,10 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
         style={`--hero-scale: ${scale}; --hero-origin: ${origin};`}
       />
     </picture>
+    )}
   </div>
   <div class="hero-alt__overlay" aria-hidden="true"></div>
+  {photo.placeholder && <p class="hero-alt__ph-label" aria-hidden="true">{photo.placeholder}</p>}
   <div class:list={['wrap', 'hero-alt__grid', { 'has-card': Boolean(cardSrc) }]}>
     <div class="hero-alt__copy">
       {crumbs.length > 0 && (
@@ -145,6 +155,27 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
   .hero-alt__crumbs,
   .hero-alt__crumbs a,
   .hero-alt__crumbs [aria-current="page"] { color: color-mix(in srgb, var(--mkt-neutral-pure-white) 85%, transparent); }
+  /* Figma 1337:3546 / 1337:3563: breadcrumb sits a fixed 24px above the eyebrow (copy gap 16 + 8). */
+  .hero-alt__crumbs { margin: 0 0 8px; font-size: 14px; line-height: normal; font-weight: 400; }
+  .hero-alt__crumbs a { text-decoration: none; }
+  .hero-alt__crumbs a:hover { text-decoration: underline; }
+  .hero-alt__placeholder { width: 100%; height: 100%; background: #535353; position: relative; }
+  /* Label sits on top of the overlay, like the frame (D 1040/380, M 20/110 inside the hero). */
+  .hero-alt__ph-label {
+    position: absolute;
+    z-index: 1;
+    left: 20px;
+    top: 46px;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  @media (min-width: 1024px) {
+    .hero-alt__ph-label { left: min(1040px, calc(100% - 260px)); top: 380px; }
+  }
   .hero-alt h1 {
     margin: 0;
     max-width: 640px;
