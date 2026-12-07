@@ -43,15 +43,17 @@ export const HOME_HEADLINES = {
 } as const;
 
 /**
- * Interim Home hero. Swap `photo` in this one object when Matz replaces the mezzanine shot.
- * REFERENCE_PROPOSAL until that swap.
+ * Home hero. Photo = s5903 "enhanced" realism polish, approved by Matz (Dec 7, 2026).
+ * REFERENCE_PROPOSAL: AI-generated (local ComfyUI), not a real photo of a customer site.
+ * Source: blue-roster/web/hero-photo-alt/REFERENCE_PROPOSAL_hero-home_mezz-s5903-enhanced_2880x1620.png
+ * (desktop = full frame 1920x1080, mobile = 9:16 crop x1331 w911 -> 1080x1920, webp q82).
  */
 export const HOME_HERO = {
   h1: HOME_HEADLINES[HOME_H1].h1,
   sub: 'Blue Roster finds who can cover it: certified, available, not already over OT. In\u00A0under\u00A05\u00A0minutes.',
   photo: {
-    imageSrc: '/assets/img/hero-home-mezz-s5903.webp',
-    imageSrcMobile: '/assets/img/hero-home-mezz-s5903-mobile.webp',
+    imageSrc: '/assets/img/hero-home-mezz-s5903-enhanced-REFERENCE_PROPOSAL.webp',
+    imageSrcMobile: '/assets/img/hero-home-mezz-s5903-enhanced-REFERENCE_PROPOSAL-mobile.webp',
     imageAlt: 'A mezzanine overlooking a busy warehouse floor with people working.',
     place: 'parapet',
   },
