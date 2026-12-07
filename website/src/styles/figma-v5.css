@@ -925,3 +925,13 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
   .hub-blueman--topics { position: absolute; right: max(53px, calc(50% - 667px)); bottom: 0; margin: 0; }
   .hub-blueman--topics img { width: 212px; }
 }
+
+/* Pillar product UI under the steps — Home "Mockups" pattern (1287:163): +48, desk 840 (r12-16 + shadow), phone 204.
+   Frame styling = existing .product-frame (global.css). Screens are real, unedited (no crop: contain at native ratio). */
+.pillar-mock { margin-top: 48px; display: flex; justify-content: center; }
+.pillar-mock .product-frame img { display: block; width: 100%; height: auto; }
+.pillar-mock .product-frame.desktop { width: min(840px, 100%); }
+.pillar-mock .product-frame.desktop img { max-height: none; object-fit: contain; box-shadow: 0 16px 40px rgb(0 20 60 / 0.12); }
+.pillar-mock .product-frame.is-phone { width: min(204px, 60%); }
+.pillar-mock .product-frame.is-card { width: min(390px, 100%); border-radius: 12px; }
+@media (max-width: 767px) { .pillar-mock { margin-top: 32px; } }
