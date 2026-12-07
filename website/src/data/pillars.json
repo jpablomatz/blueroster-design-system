@@ -1,6 +1,7 @@
 [
   {
     "slug": "coverage-gaps",
+    "name": "Coverage Gaps",
     "title": "Shift Coverage Software | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "A call-out should not cost you a shift. Blue Roster finds certified, available people and fills open shifts in under 5 minutes.",
@@ -131,6 +132,7 @@
   },
   {
     "slug": "demand-matching",
+    "name": "Demand Matching",
     "title": "Demand Matching Software | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "Staff to the demand you actually have. Blue Roster builds schedules from demand instead of last week's template.",
@@ -272,6 +274,7 @@
   },
   {
     "slug": "integrations",
+    "name": "Integrations",
     "title": "Scheduling Integrations Software | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "Scheduling that connects to the systems you already run. Hours, roles, and records stay in sync with payroll, HRIS, and time clocks.",
@@ -401,6 +404,7 @@
   },
   {
     "slug": "labor-compliance",
+    "name": "Labor Compliance",
     "title": "Labor Compliance Software | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "Rules checked before the shift, not after the audit. Blue Roster enforces breaks, rest, and overtime limits as the schedule is built.",
@@ -530,6 +534,7 @@
   },
   {
     "slug": "mobile-app",
+    "name": "Mobile Access",
     "title": "Shift Scheduling Mobile App | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "No download required. The schedule runs in any browser, phone included, for swaps, open shifts, and time off.",
@@ -656,6 +661,7 @@
   },
   {
     "slug": "multi-site",
+    "name": "Multi-Site",
     "title": "Multi-Site Scheduling Software | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "Every site, one view. Blue Roster shows coverage across locations without a separate schedule for each.",
@@ -782,6 +788,7 @@
   },
   {
     "slug": "overtime-costs",
+    "name": "Overtime Control",
     "title": "Overtime Cost Software | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "Overtime goes where your rules say it should. Blue Roster flags who is already over OT before the shift is offered.",
@@ -916,6 +923,7 @@
   },
   {
     "slug": "retention",
+    "name": "Retention",
     "title": "Shift Retention Software | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "Fair schedules keep good people. Blue Roster spreads overtime by your rules instead of whoever answers first.",
@@ -1042,6 +1050,7 @@
   },
   {
     "slug": "schedule-builder",
+    "name": "Schedule Builder",
     "title": "Schedule Builder Software | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "Build the week from demand, certifications, and overtime rules. Blue Roster keeps the schedule compliant as you adjust it.",
@@ -1176,6 +1185,7 @@
   },
   {
     "slug": "shift-swaps",
+    "name": "Shift Swaps",
     "title": "Shift Swap Software | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "Shift swaps that follow your rules. Blue Roster checks certification, availability, and overtime before a swap is approved.",
@@ -1311,6 +1321,7 @@
   },
   {
     "slug": "skills-certifications",
+    "name": "Skills & Certifications",
     "title": "Certification Tracking for Shift Work | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "Expired licenses never make the schedule. Blue Roster tracks skills and certifications and blocks assignments that are not qualified.",
@@ -1436,6 +1447,7 @@
   },
   {
     "slug": "team-communication",
+    "name": "Communication",
     "title": "Team Scheduling Communication | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "The right message to the right people. Blue Roster replaces the group text with a message tied to the shift.",
@@ -1562,6 +1574,7 @@
   },
   {
     "slug": "time-off-requests",
+    "name": "Time Off",
     "title": "Time Off Request Software | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
     "meta": "Time off, approved without breaking coverage. Blue Roster checks the rules before a request is accepted.",

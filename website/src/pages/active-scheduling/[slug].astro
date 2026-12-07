@@ -1,4 +1,10 @@
 ---
+/**
+ * Pillar page · Template — Figma 95vgcOmJbHpvSOiLvybtZj, component 1182:1268 (instances 1184:1422 … 1184:3793).
+ * Hero → Problem → Steps → (Stats: hidden, no sourced values) → FAQ (open list) → industry links → one Closing.
+ * Cross-link card (1182:1405) is left out: no per-page copy in pillars.json (logged in WIP-MISSING).
+ * Mobile: no Figma pillar frame; the desktop template stacks.
+ */
 import Base from '../../layouts/Base.astro';
 import Closing from '../../components/Closing.astro';
 import StatNote from '../../components/StatNote.astro';
@@ -10,109 +16,88 @@ export function getStaticPaths() {
   return pillars.map((pillar) => ({ params: { slug: pillar.slug }, props: { pillar } }));
 }
 
-const cards: Record<string, { src: string; alt: string; frame: string }> = {
-  'overtime-costs': {
-    src: '/assets/cards/pillar-overtime-costs-overtime-card.webp',
-    alt: 'Blue Roster employee app: an overtime opportunity card.',
-    frame: 'phone',
-  },
-  'time-off-requests': {
-    src: '/assets/cards/pillar-time-off-requests-time-off-request.webp',
-    alt: 'Blue Roster employee app: time off request screen.',
-    frame: 'phone',
-  },
-  'mobile-app': {
-    src: '/assets/cards/pillar-mobile-app-my-schedule-week.webp',
-    alt: 'Blue Roster employee app: My Schedule week screen.',
-    frame: 'phone',
-  },
-  'schedule-builder': {
-    src: '/assets/cards/pillar-schedule-builder-rosters.webp',
-    alt: 'Blue Roster administrator app: rosters screen.',
-    frame: 'desktop',
-  },
-  'demand-matching': {
-    src: '/assets/cards/pillar-demand-matching-workload-engine.webp',
-    alt: 'Blue Roster administrator app: workload engine screen. Overtime is shown in green.',
-    frame: 'desktop',
-  },
-  'coverage-gaps': {
-    src: '/assets/cards/pillar-coverage-gaps-action-center.webp',
-    alt: 'Blue Roster administrator app: Action Center live view.',
-    frame: 'desktop',
-  },
-};
 const { pillar } = Astro.props;
-const card = cards[pillar.slug];
 const path = `/active-scheduling/${pillar.slug}`;
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Active Scheduling', path: '/active-scheduling' },
-  { name: pillar.h1, path },
+  { name: pillar.name, path },
 ];
 const jsonLd = [breadcrumbSchema(crumbs)];
 if (pillar.faqs.length) jsonLd.push(faqSchema(pillar.faqs));
+
+/** Never show "[Pendiente: …]" on a public page. */
+const clean = (text = '') => text.replace(/\s*\[Pendiente[^\]]*\]\.?/g, '').trim();
+
+const [problem, how, results, closing] = pillar.sections;
+const faqs = results?.faqs?.length ? results.faqs : pillar.faqs;
+const heroImage = `/assets/img/${pillar.image.replace(/\.png$/, '.webp')}`;
+const closingBody = clean(closing?.blocks?.[0]?.text) || 'Bring one messy week. We\'ll show you how Blue Roster handles it.';
 ---
 
 <Base title={pillar.title} description={pillar.meta} pageType="pillar" crumbs={crumbs} jsonLd={jsonLd}>
-  <section class="page-hero">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="crumbs"><a href="/">Home</a> / <a href="/active-scheduling">Active Scheduling</a> / {pillar.h1}</p>
-        <p class="eyebrow">{pillar.group}</p>
+  <section class="pillar-hero">
+    <div class="wrap pillar-hero__grid">
+      <div class="pillar-hero__copy">
+        <p class="pillar-crumbs"><a href="/active-scheduling">Active Scheduling</a> / <span aria-current="page">{pillar.name}</span></p>
+        <p class="eyebrow">{pillar.name}</p>
         <h1 id={pillar.slug}>{pillar.h1}</h1>
-        <p class="lede">{pillar.lede}</p>
-        <p class="todo">{pillar.titleNote}</p>
-        <div class="row">
-          <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
-          <a class="mkt-button mkt-button--text" href="/start" data-cta="find_fit" data-location="hero">Find your fit in 3 questions →</a>
-        </div>
+        <p class="pillar-hero__lede">{pillar.lede}</p>
+        <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
       </div>
-      {card && (
-        <figure class:list={['product-frame', card.frame, pillar.slug === 'coverage-gaps' && 'is-action-center']}>
-          <img src={card.src} alt={card.alt} />
-          {pillar.slug === 'coverage-gaps' && <p class="debug-only">PROPOSAL · The Cert expiring and Approaching OT rows are not Legacy card types.</p>}
-        </figure>
-      )}
+      <img class="pillar-hero__img" src={heroImage} alt={pillar.imageAlt} width="596" height="333" fetchpriority="high" />
     </div>
   </section>
 
-  {pillar.sections.map((section) => (
-    <section class="band">
-      <div class="wrap prose stack">
-        {section.h2 && <h2>{section.h2}</h2>}
-        {section.blocks?.map((block) => {
-          if (block.type === 'stat' || block.type === 'todo') return null;
-          return <p>{block.text}</p>;
-        })}
-        {section.steps?.length > 0 && (
-          <div class="steps">
-            {section.steps.map((step, i) => (
-              <article class="card">
-                <p class="step-no">0{i + 1}</p>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </article>
-            ))}
-          </div>
-        )}
-        {section.faqs?.length > 0 && (
-          <div>
-            <h3>Questions</h3>
-            {section.faqs.map((item) => (
-              <details class="faq" data-faq={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-                {hasStat(item.a) && <StatNote />}
-              </details>
-            ))}
-          </div>
-        )}
+  {problem && (
+    <section class="pillar-problem">
+      <div class="wrap pillar-problem__grid">
+        <div>
+          <p class="eyebrow">The problem</p>
+          <h2>{problem.h2}</h2>
+        </div>
+        <div class="pillar-problem__body">
+          {problem.blocks?.filter((b) => b.type === 'p' && clean(b.text)).map((b) => <p>{clean(b.text)}</p>)}
+        </div>
       </div>
     </section>
-  ))}
+  )}
 
-  <section>
+  {how?.steps?.length > 0 && (
+    <section class="pillar-steps">
+      <div class="wrap">
+        <div class="v5-head"><h2>{how.h2}</h2></div>
+        <div class="v5-steps is-four">
+          {how.steps.map((step, i) => (
+            <article class="v5-step">
+              <p class="v5-step-no">0{i + 1}</p>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* Stats (1182:1348): hidden. No pillar stat has a citable source yet (WIP-MISSING). */}
+
+  {faqs?.length > 0 && (
+    <section class="pillar-faq">
+      <div class="wrap v5-faq">
+        <h2>Answering {pillar.name.toLowerCase()} questions</h2>
+        {faqs.map((item) => (
+          <article class="faq-open" data-faq={item.q}>
+            <h3>{item.q}</h3>
+            <p>{clean(item.a)}</p>
+            {hasStat(item.a) && <StatNote />}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="pillar-links">
     <div class="wrap">
       <h2>Running a floor like yours?</h2>
       <div class="row" style="margin-top: calc(var(--spacing) * 3)">
@@ -124,5 +109,5 @@ if (pillar.faqs.length) jsonLd.push(faqSchema(pillar.faqs));
     </div>
   </section>
 
-  <Closing heading="See it on your own schedule." body="Bring one messy week. We'll show you how Blue Roster handles it." />
+  <Closing heading={closing?.h2 || 'See it on your own schedule.'} body={closingBody} eyebrow="GET STARTED" />
 </Base>

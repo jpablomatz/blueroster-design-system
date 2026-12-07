@@ -831,3 +831,52 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
   .industry-grid-4,
   .cards.three.industry-grid-4 { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* ── Pillar page · Template (Figma 1182:1268) · Toad QA active-scheduling-subpages-v1 ── */
+.pillar-hero { background: var(--mkt-surface-page); padding: 56px 0 88px; }
+.pillar-hero__grid { display: grid; gap: 40px; align-items: center; }
+.pillar-hero__copy { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.pillar-hero__copy > * { margin: 0; }
+.pillar-crumbs { font-size: 14px; font-weight: var(--font-weight-medium); color: var(--br-neutral); }
+.pillar-crumbs a { color: var(--br-primary); text-decoration: none; }
+.pillar-crumbs a:hover { text-decoration: underline; }
+.pillar-hero .eyebrow { text-transform: uppercase; }
+.pillar-hero h1 { font-size: 40px; line-height: 1.1; font-weight: var(--font-weight-bold); color: var(--br-neutral-darkest); }
+.pillar-hero__lede { font-size: 18px; line-height: 1.4; color: var(--br-neutral); }
+.pillar-hero__img { width: 100%; height: auto; aspect-ratio: 596 / 333; object-fit: cover; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 36, 89, 0.12); display: block; }
+@media (min-width: 1024px) {
+  .pillar-hero__grid { grid-template-columns: minmax(0, 540px) minmax(0, 596px); justify-content: space-between; gap: 64px; }
+  .pillar-hero h1 { font-size: 52px; }
+  .pillar-hero__lede { font-size: 20px; }
+}
+
+.pillar-problem { background: var(--band-mist); padding-block: 96px; }
+.pillar-problem__grid { display: grid; gap: 24px; }
+.pillar-problem .eyebrow { margin: 0 0 12px; }
+.pillar-problem h2 { font-size: 36px; line-height: 1.2; margin: 0; }
+.pillar-problem__body p { font-size: 18px; line-height: 1.6; color: var(--br-neutral); margin: 0; }
+.pillar-problem__body p + p { margin-top: 16px; }
+@media (min-width: 1024px) {
+  .pillar-problem__grid { grid-template-columns: minmax(0, 480px) minmax(0, 640px); justify-content: space-between; gap: 80px; }
+}
+
+.pillar-steps { background: var(--mkt-surface-page); padding-block: 96px; }
+.pillar-steps .v5-head { max-width: 760px; margin-inline: auto; text-align: center; }
+.pillar-steps .v5-head h2 { font-size: 40px; line-height: 1.2; margin: 0; }
+.v5-steps.is-four { grid-template-columns: 1fr; }
+@media (min-width: 768px) { .v5-steps.is-four { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .v5-steps.is-four { grid-template-columns: repeat(4, 1fr); } }
+
+.pillar-faq { background: var(--band-mist); padding: 96px 0 48px; }
+.pillar-faq h2 { font-size: 32px; line-height: 1.2; margin: 0 0 16px; }
+.pillar-links { background: var(--mkt-surface-page); }
+
+@media (max-width: 767px) {
+  .pillar-hero { padding: 32px 0 48px; }
+  .pillar-hero h1 { font-size: 32px; }
+  .pillar-problem, .pillar-steps { padding-block: 64px; }
+  .pillar-problem h2 { font-size: 28px; }
+  .pillar-steps .v5-head h2 { font-size: 28px; }
+  .pillar-faq { padding: 64px 0 32px; }
+  .pillar-faq h2 { font-size: 24px; }
+}
