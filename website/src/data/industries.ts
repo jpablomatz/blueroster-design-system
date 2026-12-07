@@ -338,7 +338,7 @@ export const industries: Industry[] = [
        PHOTO · Pendiente Pablo. No stats until sourced. */
     slug: 'fire-departments',
     name: 'Fire Departments',
-    path: '/industries/fire-departments',
+    path: '/fire-departments',
     /* PHOTO · Pendiente Pablo (s7202 picked, retouch pending). Neutral grey; the label is never rendered (Alex handoff §3). */
     photoPlaceholder: 'PHOTO · Pendiente Pablo',
     noStats: true,
