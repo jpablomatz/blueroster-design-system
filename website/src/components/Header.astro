@@ -8,6 +8,7 @@ const industryLinks = [
   { href: '/healthcare', label: 'Healthcare' },
   { href: '/industries/fire-departments', label: 'Fire Departments' },
 ];
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const groups = ['Who\'s certified?', 'Who\'s available?', 'Who\'s already over OT?', 'Runs the whole operation'];
 ---
 
@@ -38,7 +39,7 @@ const groups = ['Who\'s certified?', 'Who\'s available?', 'Who\'s already over O
           Industries<img class="nav-chevron" src="/assets/icons/expand-more.svg" alt="" width="18" height="18" />
         </button>
         <div id="nav-industries" class="nav-panel nav-panel--industries" hidden>
-          {industryLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+          {industryLinks.map((l) => <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}
         </div>
       </div>
       <a href="/why-blue-roster">Why Blue Roster</a>
@@ -67,7 +68,7 @@ const groups = ['Who\'s certified?', 'Who\'s available?', 'Who\'s already over O
       Industries<img class="nav-chevron" src="/assets/icons/expand-more.svg" alt="" width="18" height="18" />
     </button>
     <div id="nav-m-industries" class="nav-panel" hidden>
-      {industryLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+      {industryLinks.map((l) => <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}
     </div>
   </div>
   <a href="/why-blue-roster">Why Blue Roster</a>

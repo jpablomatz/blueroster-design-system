@@ -794,7 +794,10 @@ section.questions { background: var(--mkt-neutral-pure-white); }
   line-height: normal;
   color: #111827;
 }
-.nav-main .nav-panel--industries a:hover, .nav-main .nav-panel--industries a:focus-visible { background: var(--br-region-solid); }
+.nav-main .nav-panel--industries a:hover { background: var(--br-region-solid); }
+/* Focus ring kept visible (inset so the 8px panel radius doesn't clip it). Current page = brand blue + bold. */
+.nav-main .nav-panel--industries a:focus-visible { background: var(--br-region-solid); outline: 2px solid var(--br-primary); outline-offset: -2px; }
+.nav-panel a[aria-current="page"] { color: var(--br-primary-dark); font-weight: var(--font-weight-semibold, 600); }
 .nav-mobile__group { display: block; }
 .nav-mobile__btn {
   width: 100%;

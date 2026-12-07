@@ -47,7 +47,7 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
 ---
 
 <Base title={page.title} description={page.meta} pageType="industry" crumbs={crumbs} jsonLd={jsonLd}>
-  {page.copyPending && <Fragment set:html={'<!-- COPY · Pendiente Hemmingway: template text from Figma 1336:3300 / 1336:3490 (PROPOSAL). PHOTO · Pendiente Pablo. -->'} />}
+  {page.copyPending && <Fragment set:html={'<!-- PROPOSAL · Figma 1336:3300 / 1336:3490. Hero H1 + sub approved (Matz, Dec 7). All other copy = template text, COPY · Pendiente Hemmingway. PHOTO · Pendiente Pablo. -->'} />}
   <Hero
     h1={page.h1}
     sub={page.sub}

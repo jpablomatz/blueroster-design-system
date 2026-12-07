@@ -339,14 +339,17 @@ export const industries: Industry[] = [
     slug: 'fire-departments',
     name: 'Fire Departments',
     path: '/industries/fire-departments',
+    /* PHOTO · Pendiente Pablo (s7202 picked, retouch pending). Neutral grey; the label is never rendered (Alex handoff §3). */
     photoPlaceholder: 'PHOTO · Pendiente Pablo',
     noStats: true,
     copyPending: true,
     title: 'Fire Department Shift Scheduling | Blue Roster',
-    meta: 'Blue Roster staffs to demand automatically — certified people, in the right place, before the surge hits.',
+    /* Meta title/description: Pendiente Hemmingway. Description reuses the approved hero sub. */
+    meta: "Blue Roster checks who's certified, who's available and who's already over OT before any open shift goes out.",
     eyebrow: 'Blue Roster for Fire Departments',
-    h1: "Peak season hits hard when your schedule isn't ready.",
-    sub: 'Blue Roster staffs your DC to demand automatically — certified people, in the right place, before the surge hits.',
+    /* H1 + sub approved by Matz Dec 7, 2026 (Figma 1336:3331/3507, 1336:3332/3508). Rest of the page = template, pending Hemmingway. */
+    h1: 'Minimum staffing, every shift. Without the phone tree.',
+    sub: "Blue Roster checks who's certified, who's available and who's already over OT before any open shift goes out.",
     image: '',
     imageAlt: '',
     ticker: [
