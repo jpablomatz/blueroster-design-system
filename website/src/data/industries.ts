@@ -14,6 +14,11 @@ export interface Industry {
   path?: string;
   /** PROPOSAL pages: grey photo placeholder label instead of a real photo. */
   photoPlaceholder?: string;
+  imageSrcset?: string;
+  imageAvifSrcset?: string;
+  imageSizes?: string;
+  /** object-position below 1024px. */
+  imagePositionMobile?: string;
   /** Hide every figure on the page (proof strip, stat cards, closing stat). */
   noStats?: boolean;
   /** Copy is template text from the Figma frame, awaiting Hemmingway. */
@@ -335,12 +340,10 @@ export const industries: Industry[] = [
   {
     /* PROPOSAL · Figma 1336:3300 (D) / 1336:3490 (M). Approved by Matz Dec 7, 2026 ("Sí, con el dropdown").
        COPY = template text exactly as in the frame (Logistics template) · Pendiente Hemmingway.
-       PHOTO · Pendiente Pablo. No stats until sourced. */
+       PHOTO · c55-blue approved (Matz, Dec 7). No stats until sourced. */
     slug: 'fire-departments',
     name: 'Fire Departments',
     path: '/fire-departments',
-    /* PHOTO · Pendiente Pablo (s7202-clean rejected by Matz Dec 7). Neutral grey; the label is never rendered (Alex handoff §3). */
-    photoPlaceholder: 'PHOTO · Pendiente Pablo',
     noStats: true,
     copyPending: true,
     title: 'Fire Department Shift Scheduling | Blue Roster',
@@ -350,8 +353,14 @@ export const industries: Industry[] = [
     /* H1 + sub approved by Matz Dec 7, 2026 (Figma 1336:3331/3507, 1336:3332/3508). Rest of the page = template, pending Hemmingway. */
     h1: 'Minimum staffing, every shift. Without the phone tree.',
     sub: "Blue Roster checks who's certified, who's available and who's already over OT before any open shift goes out.",
-    image: '',
-    imageAlt: '',
+    /* PHOTO · s7202-v2 c55-blue, approved by Matz Dec 7 1:25 AM (REFERENCE_PROPOSAL: AI-generated in ComfyUI, Pablo).
+       Replaces s7202 / s7202-clean. Mobile focal point 78% 50% (Pablo): keeps the firefighters in the 390×743 crop. */
+    image: '/assets/img/hero-fire-s7202-v2-c55-blue-REFERENCE_PROPOSAL-1920.webp',
+    imageSrcset: '/assets/img/hero-fire-s7202-v2-c55-blue-REFERENCE_PROPOSAL-828.webp 828w, /assets/img/hero-fire-s7202-v2-c55-blue-REFERENCE_PROPOSAL-1280.webp 1280w, /assets/img/hero-fire-s7202-v2-c55-blue-REFERENCE_PROPOSAL-1920.webp 1920w, /assets/img/hero-fire-s7202-v2-c55-blue-REFERENCE_PROPOSAL-2752.webp 2752w',
+    imageAvifSrcset: '/assets/img/hero-fire-s7202-v2-c55-blue-REFERENCE_PROPOSAL-828.avif 828w, /assets/img/hero-fire-s7202-v2-c55-blue-REFERENCE_PROPOSAL-1280.avif 1280w, /assets/img/hero-fire-s7202-v2-c55-blue-REFERENCE_PROPOSAL-1920.avif 1920w, /assets/img/hero-fire-s7202-v2-c55-blue-REFERENCE_PROPOSAL-2752.avif 2752w',
+    imageSizes: '(max-width: 767px) 345vw, (max-width: 1023px) 180vw, 100vw',
+    imagePositionMobile: '78% 50%',
+    imageAlt: 'Two firefighters in turnout gear stand beside a fire engine in a station apparatus bay.',
     ticker: [
       'Forklift Operators',
       'Surge Scheduling',

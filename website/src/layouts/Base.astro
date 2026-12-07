@@ -59,31 +59,53 @@ const clientConfig = {
     {jsonLd.map((node) => <script type="application/ld+json" set:html={JSON.stringify(node)} />)}
   </head>
   <body data-page-type={pageType}>
-    <div class="mkt-loader" id="br-first-visit-loader" role="status" hidden>
-      <div>
-        <img src="/brand/logo-full.svg" alt="" width="178" height="32" />
-        <div class="rooster-slot__frame" data-rooster-slot="first-visit-loader"></div>
-        <p class="placeholder-tag">PLACEHOLDER · Rooster animation · first-visit loader. Once per session. Static logo is the fallback.</p>
+    <div class="mkt-loader" id="br-first-visit-loader" role="status" aria-label="Loading Blue Roster" hidden>
+      <div class="mkt-loader__logo rooster-slot" data-rooster-slot="first-visit-loader">
+        <!-- Rooster reveal (handoff logo-reveal-horizontal/blue-v7.mp4), cropped to the logo on white. Static logo = reduced motion / fallback. -->
+        <video class="mkt-loader__video" muted playsinline preload="none" width="480" height="274" aria-hidden="true">
+          <source src="/brand/loader/rooster-reveal-blue-v7.webm" type="video/webm" />
+          <source src="/brand/loader/rooster-reveal-blue-v7.mp4" type="video/mp4" />
+        </video>
+        <img class="mkt-loader__static" src="/brand/logo-full.svg" alt="" width="231" height="42" />
       </div>
     </div>
     <script is:inline>
       (function () {
         var loader = document.getElementById('br-first-visit-loader');
         if (!loader) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         try {
           if (sessionStorage.getItem('mkt-loader-seen') === '1') return;
           sessionStorage.setItem('mkt-loader-seen', '1');
         } catch (e) {
           return;
         }
-        loader.hidden = false;
-        setTimeout(function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var video = loader.querySelector('video');
+        var finished = false;
+        var done = function () {
+          if (finished) return;
+          finished = true;
+          window.removeEventListener('keydown', done, true);
           loader.classList.add('is-leaving');
-          setTimeout(function () {
-            loader.hidden = true;
-          }, 200);
-        }, 1200);
+          setTimeout(function () { loader.hidden = true; if (video) video.pause(); }, reduce ? 0 : 200);
+        };
+        var showStatic = function () {
+          if (finished) return;
+          loader.classList.add('is-static');
+          setTimeout(done, 1200);
+        };
+        loader.hidden = false;
+        loader.addEventListener('click', done);
+        window.addEventListener('keydown', done, true);
+        if (reduce || !video || typeof video.play !== 'function') { showStatic(); return; }
+        loader.classList.add('is-video');
+        video.addEventListener('ended', done);
+        video.addEventListener('error', showStatic, true);
+        video.autoplay = true;
+        var p = video.play();
+        if (p && p.catch) p.catch(showStatic);
+        /* Full animation is 5.46 s; never block the page longer than 7 s. */
+        setTimeout(done, 7000);
       })();
     </script>
     <a class="skip" href="#main">Skip to main content</a>

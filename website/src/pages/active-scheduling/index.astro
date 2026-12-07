@@ -3,9 +3,9 @@
  * Active Scheduling hub — Figma 95vgcOmJbHpvSOiLvybtZj, desktop 1185:3917, mobile 1191:5547.
  * Built: Hero (1185:3958), 13 topics (1185:4027) with the Desk schedule Blue Man (1199:5787 / mobile 1199:5815),
  * hero Blue Man row on mobile (1199:5813), single-button Closing.
- * Not built: "8 Pillars" (1185:3967, 8 vs 13 still Pendiente — with it the Desk planning Blue Man 1199:5786),
- * Industry strip (1185:4015, the 4-col industry grid stays), "In action" stats (1185:4100: no sourced values,
- * with it the Arms up Blue Man 1199:5817 on mobile).
+ * "8 Pillars" (1185:3967 / mobile 1191:5580) + Desk planning Blue Man (1199:5786, desktop only) and
+ * Industry strip (1185:4015 / mobile 1191:5628): built exactly as Figma (István, Dec 7). The 4-col grid "Industries with a page" stays.
+ * Not built: "In action" stats (1185:4100: no sourced values, with it the Arms up Blue Man 1199:5817 on mobile).
  */
 import Base from '../../layouts/Base.astro';
 import Closing from '../../components/Closing.astro';
@@ -34,6 +34,19 @@ const order: [string, string][] = [
   ['multi-site', 'Multi-Site'],
   ['integrations', 'Integrations'],
 ];
+/** Figma "Pillar cards" 1185:3972 — titles and bodies verbatim, no eyebrow, no link. */
+const eightPillars: [string, string][] = [
+  ['Demand Driven', 'Schedules built on actual demand patterns — matching workforce to workload across seasonal cycles, weekly shifts, and unexpected absences.'],
+  ['Rule Based', 'A customizable rules engine that enforces seniority, breaks, certifications, training requirements, and overtime policies automatically.'],
+  ['Real-Time View', 'Complete visibility into scheduled hours, supervisor assignments, task details, and live coverage gaps — instantly.'],
+  ['Collaborative', 'Employees request shift swaps with instant feedback. Supervisors resolve last-minute gaps. All decisions respect rules and cost.'],
+  ['Increased Predictability', 'Maximum advance notice into upcoming schedules. Employees see hours, supervisors, tasks, and changes as early as possible.'],
+  ['Increased Flexibility', 'Seamless shift-swap requests that maintain skill requirements and cost controls. Employees get work-life balance. Ops get compliance.'],
+  ['Tactical & Strategic Decisions', 'Supervisors get optimization recommendations for routine planning and crisis response — covering vacations, sick calls, or demand spikes.'],
+  ['Integrated Communication', 'A single hub where employees check schedules, request changes, and ask questions. Instant feedback from supervisors and schedulers.'],
+];
+/** Figma "Industry strip" 1185:4015 — order and labels verbatim (plain text, not links). */
+const strip = ['Manufacturing', 'Healthcare', 'Logistics', 'Security', 'Facilities', 'Retail & Food Service'];
 const topics = order.map(([slug, title]) => ({ ...pillars.find((p) => p.slug === slug)!, cardTitle: title }));
 ---
 
@@ -58,6 +71,31 @@ const topics = order.map(([slug, title]) => ({ ...pillars.find((p) => p.slug ===
       </div>
     </div>
   </section>
+
+  <section class="hub-eight">
+    <div class="wrap">
+      <div class="v5-head"><h2>8 Pillars of Active Scheduling</h2></div>
+      <div class="hub-topic-grid">
+        {eightPillars.map(([title, body]) => (
+          <article class="v5-card">
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+    <div class="hub-blueman hub-blueman--eight" aria-hidden="true">
+      <img src="/assets/bluemen/desk-planning.webp" alt="" width="153" height="160" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <div class="hub-strip">
+    <ul class="hub-strip__list" aria-label="Industries">
+      {strip.map((name, i) => (
+        <li>{name}{i < strip.length - 1 && <span class="hub-strip__dot" aria-hidden="true">·</span>}</li>
+      ))}
+    </ul>
+  </div>
 
   <section class="hub-topics">
     <div class="wrap">

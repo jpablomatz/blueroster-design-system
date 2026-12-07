@@ -2,7 +2,7 @@
 import BlueMan from './BlueMan.astro';
 interface Props {
   heading: string;
-  body: string;
+  body?: string;
   eyebrow?: string;
   tall?: boolean;
   /** Figma Closing CTA (1176:369) on pillar/hub pages has one button. */
@@ -16,7 +16,7 @@ const { heading, body, eyebrow = 'CONTACT · DEMO', tall = false, secondary = tr
     <div class="closing-copy">
       <p class="eyebrow closing-eyebrow">{eyebrow}</p>
       <h2>{heading}</h2>
-      <p class="closing-sub">{body}</p>
+      {body && <p class="closing-sub">{body}</p>}
       <div class="row">
         <a class="mkt-button closing-primary" href="/book-online" data-cta="book_demo" data-location="closing">Book a demo</a>
         {secondary && <a class="mkt-button mkt-button--ghost closing-ghost" href="/contact" data-cta="talk_to_us" data-location="closing">Talk to us</a>}

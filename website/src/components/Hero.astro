@@ -11,6 +11,12 @@ interface Photo {
   /** `parapet` pins the picture to the left so the headline sits on the dark rail. */
   place?: 'parapet';
   imageCrop?: { scale: number; origin: string };
+  /** Responsive sources (w descriptors). AVIF first, WebP fallback. */
+  imageSrcset?: string;
+  imageAvifSrcset?: string;
+  imageSizes?: string;
+  /** object-position below 1024px (stacked hero), e.g. '78% 50%' to keep the subject in a portrait crop. */
+  imagePositionMobile?: string;
   /** PROPOSAL pages: neutral grey #535353 block instead of a photo. The label lives only in data-placeholder (never rendered). */
   placeholder?: string;
 }
@@ -64,14 +70,19 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
       <div class="hero-alt__placeholder" aria-hidden="true" data-placeholder={photo.placeholder}></div>
     ) : (
     <picture>
+      {photo.imageAvifSrcset && (
+        <source type="image/avif" srcset={photo.imageAvifSrcset} sizes={photo.imageSizes} />
+      )}
       {photo.imageSrcMobile && (
         <source media="(max-width: 767px)" srcset={photo.imageSrcMobile} type="image/webp" />
       )}
       <img
         src={photo.imageSrc}
+        srcset={photo.imageSrcset}
+        sizes={photo.imageSrcset ? photo.imageSizes : undefined}
         alt={photo.imageAlt}
         fetchpriority="high"
-        style={`--hero-scale: ${scale}; --hero-origin: ${origin};`}
+        style={`--hero-scale: ${scale}; --hero-origin: ${origin};${photo.imagePositionMobile ? ` --hero-pos-m: ${photo.imagePositionMobile};` : ''}`}
       />
     </picture>
     )}
@@ -139,7 +150,7 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center center;
+    object-position: var(--hero-pos-m, center center);
     transform: scale(var(--hero-scale, 1));
     transform-origin: var(--hero-origin, 0% 0%);
   }

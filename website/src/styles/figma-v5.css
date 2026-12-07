@@ -959,3 +959,34 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 .contact-form .form-grid, .contact-form .form-grid > *, .contact-form label, .contact-form .field { min-width: 0; }
 .contact-form input, .contact-form select, .contact-form textarea { width: 100%; max-width: 100%; min-width: 0; }
 .contact-form select { text-overflow: ellipsis; }
+
+/* Hub · 8 Pillars (1185:3967 / 1191:5580): white, py128 (mobile 72), head 760, cards 282 gap 24 (mobile 350, gap 10) */
+.hub-eight { background: var(--mkt-neutral-pure-white, #fff); padding-block: 72px; position: relative; }
+.hub-eight .v5-head { max-width: 760px; margin-inline: auto; }
+.hub-blueman--eight { display: none; }
+@media (min-width: 1024px) { .hub-eight { padding-block: 128px; } }
+/* Desk planning Blue Man (1199:5786): 153×160, x93, bottom of the section; desktop only (not in mobile frame) */
+@media (min-width: 1280px) {
+  .hub-eight { padding-bottom: 201px; } /* Figma: cards end 678 → section end 879 (room for the Blue Man) */
+  .hub-blueman--eight { display: block; position: absolute; left: max(93px, calc(50% - 627px)); bottom: 0; }
+  .hub-blueman--eight img { width: 153px; height: auto; display: block; }
+}
+/* Hub · Industry strip (1185:4015 / 1191:5628): #F9F9F9, rules #D1D5DB, 15px Medium #535353, dots #8EBAFA */
+.hub-strip { background: var(--mkt-surface-page); border-block: 1px solid var(--br-neutral-light); padding: 16px 20px; }
+.hub-strip__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; font-size: 14px; line-height: 1.4; }
+.hub-strip__list li { display: inline-flex; gap: 12px; font-weight: var(--font-weight-medium); color: var(--br-neutral); white-space: nowrap; }
+.hub-strip__dot { font-weight: var(--font-weight-regular, 400); color: var(--br-primary-light); }
+@media (min-width: 1024px) {
+  .hub-strip { padding: 20px 0; }
+  .hub-strip__list { gap: 20px; font-size: 15px; }
+  .hub-strip__list li { gap: 20px; }
+}
+
+/* First-visit loader · rooster reveal (Matz, Dec 7): logo 30% larger than the old 178 px static (= 231 px lockup). */
+.mkt-loader { background: #fff; cursor: pointer; }
+.mkt-loader__logo { display: grid; place-items: center; }
+.mkt-loader__video { display: none; width: 239px; height: auto; background: #fff; }
+.mkt-loader__static { display: none; width: 231px; height: auto; }
+.mkt-loader.is-video .mkt-loader__video { display: block; }
+.mkt-loader.is-static .mkt-loader__video { display: none; }
+.mkt-loader.is-static .mkt-loader__static { display: block; }

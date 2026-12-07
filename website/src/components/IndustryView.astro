@@ -47,12 +47,12 @@ const hours = STRIP_STATS.find((s) => s.value === '4.5 h')!;
 ---
 
 <Base title={page.title} description={page.meta} pageType="industry" crumbs={crumbs} jsonLd={jsonLd}>
-  {page.copyPending && <Fragment set:html={'<!-- PROPOSAL · Figma 1336:3300 / 1336:3490. Hero H1 + sub approved (Matz, Dec 7). All other copy = template text, COPY · Pendiente Hemmingway. PHOTO · Pendiente Pablo. -->'} />}
+  {page.copyPending && <Fragment set:html={'<!-- PROPOSAL · Figma 1336:3300 / 1336:3490. Hero H1 + sub approved (Matz, Dec 7). All other copy = template text, COPY · Pendiente Hemmingway. PHOTO · c55-blue approved by Matz Dec 7 (REFERENCE_PROPOSAL, AI-generated). -->'} />}
   <Hero
     h1={page.h1}
     sub={page.sub}
     eyebrow={page.eyebrow}
-    photo={{ imageSrc: page.image, imageAlt: page.imageAlt, placeholder: page.photoPlaceholder }}
+    photo={{ imageSrc: page.image, imageAlt: page.imageAlt, placeholder: page.photoPlaceholder, imageSrcset: page.imageSrcset, imageAvifSrcset: page.imageAvifSrcset, imageSizes: page.imageSizes, imagePositionMobile: page.imagePositionMobile }}
     crumbs={heroCrumbs}
     quizSource="industry_hero"
     copyStatus={copyStatus}
