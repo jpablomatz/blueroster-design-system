@@ -7,8 +7,6 @@
  */
 import Base from '../../layouts/Base.astro';
 import Closing from '../../components/Closing.astro';
-import StatNote from '../../components/StatNote.astro';
-import { hasStat } from '../../lib/stats';
 import pillars from '../../data/pillars.json';
 import { breadcrumbSchema, faqSchema } from '../../lib/seo';
 
@@ -39,7 +37,7 @@ const closingBody = clean(closing?.blocks?.[0]?.text) || 'Bring one messy week. 
   <section class="pillar-hero">
     <div class="wrap pillar-hero__grid">
       <div class="pillar-hero__copy">
-        <p class="pillar-crumbs"><a href="/active-scheduling">Active Scheduling</a> / <span aria-current="page">{pillar.name}</span></p>
+        <p class="pillar-crumbs"><a href="/active-scheduling">Active Scheduling</a> <span class="pillar-crumbs__sep" aria-hidden="true">/</span> <span aria-current="page">{pillar.name}</span></p>
         <p class="eyebrow">{pillar.name}</p>
         <h1 id={pillar.slug}>{pillar.h1}</h1>
         <p class="pillar-hero__lede">{pillar.lede}</p>
@@ -90,7 +88,6 @@ const closingBody = clean(closing?.blocks?.[0]?.text) || 'Bring one messy week. 
           <article class="faq-open" data-faq={item.q}>
             <h3>{item.q}</h3>
             <p>{clean(item.a)}</p>
-            {hasStat(item.a) && <StatNote />}
           </article>
         ))}
       </div>
@@ -109,5 +106,5 @@ const closingBody = clean(closing?.blocks?.[0]?.text) || 'Bring one messy week. 
     </div>
   </section>
 
-  <Closing heading={closing?.h2 || 'See it on your own schedule.'} body={closingBody} eyebrow="GET STARTED" />
+  <Closing heading={closing?.h2 || 'See it on your own schedule.'} body={closingBody} eyebrow="GET STARTED" secondary={false} />
 </Base>

@@ -835,10 +835,11 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 /* ── Pillar page · Template (Figma 1182:1268) · Toad QA active-scheduling-subpages-v1 ── */
 .pillar-hero { background: var(--mkt-surface-page); padding: 56px 0 88px; }
 .pillar-hero__grid { display: grid; gap: 40px; align-items: center; }
-.pillar-hero__copy { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.pillar-hero__copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
 .pillar-hero__copy > * { margin: 0; }
 .pillar-crumbs { font-size: 14px; font-weight: var(--font-weight-medium); color: var(--br-neutral); }
-.pillar-crumbs a { color: var(--br-primary); text-decoration: none; }
+.pillar-crumbs a { color: var(--br-primary-dark); text-decoration: none; }
+.pillar-crumbs__sep { color: var(--br-neutral-light); }
 .pillar-crumbs a:hover { text-decoration: underline; }
 .pillar-hero .eyebrow { text-transform: uppercase; }
 .pillar-hero h1 { font-size: 40px; line-height: 1.1; font-weight: var(--font-weight-bold); color: var(--br-neutral-darkest); }
@@ -867,9 +868,14 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 @media (min-width: 768px) { .v5-steps.is-four { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .v5-steps.is-four { grid-template-columns: repeat(4, 1fr); } }
 
-.pillar-faq { background: var(--band-mist); padding: 96px 0 48px; }
-.pillar-faq h2 { font-size: 32px; line-height: 1.2; margin: 0 0 16px; }
-.pillar-links { background: var(--mkt-surface-page); }
+.pillar-faq { background: var(--mkt-surface-page); padding: 96px 0 48px; }
+.pillar-faq h2 { font-size: 32px; line-height: 1.2; margin: 0 0 48px; }
+/* Items never collapse, so no "−" marker (Matz/QA v2 N5) */
+.pillar-faq.pillar-faq .faq-open { padding-right: 0; }
+.pillar-faq.pillar-faq .faq-open h3::after { content: none; }
+/* br/button 1176:337: 15/600, px22 py12 → 138×45 */
+.pillar-hero .mkt-button, .hub-hero .mkt-button { font-size: 15px; font-weight: var(--font-weight-semibold); line-height: 1.4; padding: 12px 22px; min-height: 0; border-width: 0; }
+.pillar-links { background: var(--band-mist); }
 
 @media (max-width: 767px) {
   .pillar-hero { padding: 32px 0 48px; }
@@ -879,4 +885,43 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
   .pillar-steps .v5-head h2 { font-size: 28px; }
   .pillar-faq { padding: 64px 0 32px; }
   .pillar-faq h2 { font-size: 24px; }
+}
+
+/* ── Active Scheduling hub (Figma 1185:3917 desktop / 1191:5547 mobile) ── */
+.hub-hero { background: var(--mkt-surface-page); padding: 40px 0 48px; }
+.hub-hero__grid { display: grid; gap: 20px; align-items: center; }
+.hub-hero__copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.hub-hero__copy > * { margin: 0; }
+.hub-hero .eyebrow { font-size: 12px; letter-spacing: 0.96px; line-height: 1.4; }
+.hub-hero h1 { font-size: 36px; line-height: 1.1; font-weight: var(--font-weight-bold); color: var(--br-neutral-darkest); }
+.hub-hero__lede { font-size: 17px; line-height: 1.4; color: var(--br-neutral); }
+.hub-hero__copy .mkt-button { align-self: stretch; }
+.hub-hero__img { width: 100%; height: auto; aspect-ratio: 596 / 333; object-fit: cover; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 36, 89, 0.12); display: block; }
+.hub-blueman { display: flex; justify-content: center; }
+.hub-blueman img { display: block; height: auto; }
+.hub-blueman--hero img { width: 189px; }
+.hub-topics { background: var(--band-ice); padding-block: 72px; position: relative; }
+.hub-topics .v5-head { max-width: 760px; margin-inline: auto; }
+.hub-topic-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 28px; align-items: stretch; }
+.hub-blueman--topics { margin-top: 28px; }
+.hub-blueman--topics img { width: 150px; }
+@media (min-width: 768px) {
+  .hub-topic-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+@media (min-width: 1024px) {
+  .hub-hero { padding: 88px 0 96px; }
+  .hub-hero__grid { grid-template-columns: minmax(0, 540px) minmax(0, 596px); justify-content: space-between; gap: 64px; }
+  .hub-hero__copy { gap: 24px; }
+  .hub-hero .eyebrow { font-size: 13px; letter-spacing: 1.04px; }
+  .hub-hero h1 { font-size: 56px; }
+  .hub-hero__lede { font-size: 20px; }
+  .hub-hero__copy .mkt-button { align-self: flex-start; }
+  .hub-blueman--hero { display: none; }
+  .hub-topics { padding-block: 128px; }
+  .hub-topic-grid { grid-template-columns: repeat(4, 1fr); margin-top: 48px; }
+}
+/* Desktop: Desk schedule Blue Man in the band's bottom-right corner (1199:5787: 212×240, x1175, bottom 0) */
+@media (min-width: 1280px) {
+  .hub-blueman--topics { position: absolute; right: max(53px, calc(50% - 667px)); bottom: 0; margin: 0; }
+  .hub-blueman--topics img { width: 212px; }
 }

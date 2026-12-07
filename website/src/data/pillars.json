@@ -10,7 +10,7 @@
     "group": "Who's available?",
     "blurb": "Open shifts filled before anyone notices.",
     "image": "92f0db_ac128b3d62b043acac9b24171f2ae0fc~mv2.png",
-    "imageAlt": "Never Get Caught Short-Staffed",
+    "imageAlt": "A supervisor holding a tablet stands in a bright operations floor while colleagues work at desks behind him.",
     "sections": [
       {
         "h2": "You texted 12 people to cover one shift. One replied.",
@@ -141,7 +141,7 @@
     "group": "Who's available?",
     "blurb": "Staff to the demand you actually have.",
     "image": "92f0db_1e885eb2f0624c92b7172d3a21c4eaa6~mv2.png",
-    "imageAlt": "Match Staffing to Demand",
+    "imageAlt": "Workers move between production lines in a large, open plant with a wall display at the far end.",
     "sections": [
       {
         "h2": "Last week’s schedule, copied into next week.",
@@ -283,7 +283,7 @@
     "group": "Runs the whole operation",
     "blurb": "Works with the tools you already run.",
     "image": "92f0db_26a17546a4ca41f6919853b53b674c5e~mv2.png",
-    "imageAlt": "Payroll, HRIS and Time Clock Integrations",
+    "imageAlt": "A manager stands at a desk with two monitors while a colleague works at a computer in the office behind him.",
     "sections": [
       {
         "h2": "Four systems, four versions of the same person.",
@@ -413,7 +413,7 @@
     "group": "Who's certified?",
     "blurb": "Rules checked before the shift, not after the audit.",
     "image": "92f0db_bbea9a442c384f5881a788455e7f2b5c~mv2.png",
-    "imageAlt": "Stay Compliant, Automatically",
+    "imageAlt": "A manager holding a folder of papers stands at a desk with a computer in a bright office.",
     "sections": [
       {
         "h2": "Compliance is checked by whoever happens to remember the rule.",
@@ -543,7 +543,7 @@
     "group": "Who's available?",
     "blurb": "The schedule lives in everyone's pocket.",
     "image": "92f0db_6be722413c454c75909f9d0515127ac2~mv2.png",
-    "imageAlt": "Scheduling in Their Pocket",
+    "imageAlt": "Warehouse workers in high-visibility vests walk the aisles of a distribution center with a cart.",
     "sections": [
       {
         "h2": "The schedule is on a wall your team is not standing at.",
@@ -670,7 +670,7 @@
     "group": "Runs the whole operation",
     "blurb": "Every site, one view.",
     "image": "92f0db_bd02bbd89dec44ddbb75760c0ef82743~mv2.png",
-    "imageAlt": "One View Across All Your Locations",
+    "imageAlt": "A manager holding a tablet looks out over a production floor from a mezzanine.",
     "sections": [
       {
         "h2": "Three sites, three spreadsheets, no way to compare them.",
@@ -797,7 +797,7 @@
     "group": "Who's already over OT?",
     "blurb": "Overtime goes where it should, not to whoever answers first.",
     "image": "92f0db_4bec3ea9bf5f44dda982ddd9d84b5811~mv2.png",
-    "imageAlt": "Cut Overtime Costs Automatically",
+    "imageAlt": "A supervisor uses a wall-mounted touchscreen while two workers walk through the plant behind him.",
     "sections": [
       {
         "h2": "You find out about overtime when it's already paid for.",
@@ -932,7 +932,7 @@
     "group": "Who's already over OT?",
     "blurb": "Fair schedules keep good people.",
     "image": "92f0db_b4c8a1a8255a4a019131cbf486147a0f~mv2.png",
-    "imageAlt": "Boost Retention with Fair, Predictable Schedules",
+    "imageAlt": "Two employees talk at a table in a bright break area next to the production floor.",
     "sections": [
       {
         "h2": "The schedule is the job, as far as your team is concerned.",
@@ -1059,7 +1059,7 @@
     "group": "Runs the whole operation",
     "blurb": "Build the week in minutes, not afternoons.",
     "image": "92f0db_acffd5c9920e4d53bd1e99950db5a1bf~mv2.png",
-    "imageAlt": "Build Schedules in Minutes, Not Hours",
+    "imageAlt": "A scheduler works at a computer in an office with windows overlooking the production floor.",
     "sections": [
       {
         "h2": "Four and a half hours a week, every week, forever.",
@@ -1194,7 +1194,7 @@
     "group": "Who's available?",
     "blurb": "Swaps that approve themselves when the rules allow.",
     "image": "92f0db_42df71500389481b99690df3cd64418a~mv2.png",
-    "imageAlt": "Shift Swaps Without the Headache",
+    "imageAlt": "Two coworkers look at a phone together on the plant floor while another worker walks past.",
     "sections": [
       {
         "h2": "Every swap request lands in a supervisor’s text thread.",
@@ -1330,7 +1330,7 @@
     "group": "Who's certified?",
     "blurb": "Expired licenses never make the schedule.",
     "image": "92f0db_29bd219525cf4221ac5eda49cc2c541d~mv2.png",
-    "imageAlt": "Schedule by Skill and Certification",
+    "imageAlt": "A supervisor in a safety vest checks equipment with a technician on the shop floor.",
     "sections": [
       {
         "h2": "The certification expired in March. The spreadsheet still says current.",
@@ -1456,7 +1456,7 @@
     "group": "Who's available?",
     "blurb": "The right message to the right people. No group texts.",
     "image": "92f0db_2640ab2f8bb64dd18363cafa14128348~mv2.png",
-    "imageAlt": "Keep Everyone in the Loop",
+    "imageAlt": "Two workers in coveralls talk on an open manufacturing floor.",
     "sections": [
       {
         "h2": "The information exists. It is in someone’s text messages.",
@@ -1583,7 +1583,7 @@
     "group": "Who's available?",
     "blurb": "Time off, approved without breaking coverage.",
     "image": "92f0db_2de32e3479e34aa2a1db956ac4b3c56a~mv2.png",
-    "imageAlt": "Time Off Requests, Simplified",
+    "imageAlt": "An employee holding a tablet stands in a bright office while a coworker walks past.",
     "sections": [
       {
         "h2": "The request was approved. The schedule never heard about it.",

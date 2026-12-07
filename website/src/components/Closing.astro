@@ -5,8 +5,10 @@ interface Props {
   body: string;
   eyebrow?: string;
   tall?: boolean;
+  /** Figma Closing CTA (1176:369) on pillar/hub pages has one button. */
+  secondary?: boolean;
 }
-const { heading, body, eyebrow = 'CONTACT · DEMO', tall = false } = Astro.props;
+const { heading, body, eyebrow = 'CONTACT · DEMO', tall = false, secondary = true } = Astro.props;
 ---
 
 <section class:list={['band-navy', tall && 'is-tall']}>
@@ -17,7 +19,7 @@ const { heading, body, eyebrow = 'CONTACT · DEMO', tall = false } = Astro.props
       <p class="closing-sub">{body}</p>
       <div class="row">
         <a class="mkt-button closing-primary" href="/book-online" data-cta="book_demo" data-location="closing">Book a demo</a>
-        <a class="mkt-button mkt-button--ghost closing-ghost" href="/contact" data-cta="talk_to_us" data-location="closing">Talk to us</a>
+        {secondary && <a class="mkt-button mkt-button--ghost closing-ghost" href="/contact" data-cta="talk_to_us" data-location="closing">Talk to us</a>}
       </div>
     </div>
     <div class="closing-disc" aria-hidden="true">
