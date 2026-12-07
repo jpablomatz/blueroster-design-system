@@ -178,6 +178,25 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
   @media (max-width: 767px) {
     .hero-alt__grid { padding-bottom: 120px; }
   }
+  /* Mobile/tablet only: local #04142E scrim behind eyebrow + H1 so the 85% white eyebrow keeps >= 4.5:1
+     on every pixel of the enhanced s5903 photo. Desktop (>=1024) is untouched. */
+  @media (max-width: 1023px) {
+    .hero-alt.is-parapet h1 { position: relative; }
+    .hero-alt.is-parapet h1::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: -72px -20px -12px;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        color-mix(in srgb, var(--mkt-hero-overlay) 40%, transparent) 22%,
+        color-mix(in srgb, var(--mkt-hero-overlay) 40%, transparent) 80%,
+        transparent 100%
+      );
+    }
+  }
   @media (min-width: 1024px) {
     .hero-alt { justify-content: center; }
     .hero-alt__visual img { object-position: center center; }
