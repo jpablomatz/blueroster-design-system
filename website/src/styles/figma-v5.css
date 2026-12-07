@@ -1008,3 +1008,7 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 .hub-strip__list a { color: inherit; text-decoration: none; border-radius: 4px; }
 .hub-strip__list a:hover { color: var(--br-primary-dark); text-decoration: underline; text-underline-offset: 3px; }
 .hub-strip__list a:focus-visible { outline: 2px solid var(--br-primary-dark); outline-offset: 2px; color: var(--br-primary-dark); }
+
+/* Focus ring = keyboard only (István, Dec 7). Never on click/tap, never persistent or :active. */
+:where(a, button, summary, [role="button"], [tabindex]):focus:not(:focus-visible) { outline: none; box-shadow: none; }
+:where(a, button, summary, [role="button"], label) { -webkit-tap-highlight-color: transparent; }
