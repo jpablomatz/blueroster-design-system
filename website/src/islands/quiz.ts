@@ -1,6 +1,6 @@
 import { config, track, trackCta } from './analytics';
 
-type Industry = 'manufacturing' | 'logistics' | 'healthcare' | 'other';
+type Industry = 'manufacturing' | 'logistics' | 'healthcare' | 'fire-departments' | 'other';
 type Pain = 'callouts' | 'certifications' | 'overtime';
 type PathChoice = 'demo' | 'light';
 
@@ -8,6 +8,8 @@ const INDUSTRY_LABEL: Record<Industry, string> = {
   manufacturing: 'Manufacturing',
   logistics: 'Logistics',
   healthcare: 'Healthcare',
+  /* Title label (Hemmingway fire-site-integration-v1, approved by Matz Dec 7). */
+  'fire-departments': 'Fire department',
   other: 'Shift',
 };
 
@@ -24,6 +26,13 @@ const WHY: Record<Pain, string> = {
   overtime: "Blue Roster flags who's already over OT before you make the call.",
 };
 
+/** Link label when it differs from the title label (Hemmingway fire-site-integration-v1, approved). */
+const LINK_LABEL: Partial<Record<Industry, string>> = { 'fire-departments': 'Fire Departments' };
+/** Fire-only why override for certifications (approved copy: no stat, no "licenses"). */
+const WHY_OVERRIDE: Partial<Record<Industry, Partial<Record<Pain, string>>>> = {
+  'fire-departments': { certifications: 'Lapsed certifications never make the schedule.' },
+};
+
 const ANCHOR: Record<Pain, string> = {
   callouts: 'coverage-gaps',
   certifications: 'skills-certifications',
@@ -34,6 +43,7 @@ const PATH_FOR: Record<Industry, string> = {
   manufacturing: '/manufacturing',
   logistics: '/logistics',
   healthcare: '/healthcare',
+  'fire-departments': '/fire-departments',
   other: '/active-scheduling',
 };
 
@@ -153,12 +163,12 @@ export function bootQuiz(root: HTMLElement): void {
     const placeholder = root.querySelector<HTMLElement>('[data-result-placeholder]');
     const osha = root.querySelector<HTMLElement>('[data-result-osha]');
     if (titleEl) titleEl.textContent = title;
-    if (whyEl && pain) whyEl.textContent = WHY[pain];
-    if (osha) osha.hidden = pain !== 'certifications';
+    if (whyEl && pain) whyEl.textContent = WHY_OVERRIDE[ind]?.[pain] ?? WHY[pain];
+    if (osha) osha.hidden = pain !== 'certifications' || ind === 'fire-departments';
     if (link) {
       link.href = href;
       link.textContent =
-        ind === 'other' ? 'Or read Active Scheduling first →' : `Or read the ${who} page first →`;
+        ind === 'other' ? 'Or read Active Scheduling first →' : `Or read the ${LINK_LABEL[ind] ?? who} page first →`;
     }
     const lightFlow = flags().quiz_light_option && flags().quiz_light_early_access && pathChoice === 'light';
     const lightPlaceholder = flags().quiz_light_option && !flags().quiz_light_early_access && pathChoice === 'light';

@@ -11,7 +11,7 @@ const crumbs = [
 
 <Base
   title="Contact Blue Roster"
-  description="Tell us how your operation runs. Manufacturing, logistics, healthcare, and other shift teams."
+  description="Tell us how your operation runs. Manufacturing, logistics, healthcare, fire departments, and other shift teams."
   pageType="contact"
   crumbs={crumbs}
   jsonLd={[breadcrumbSchema(crumbs)]}
@@ -44,10 +44,11 @@ const crumbs = [
         </div>
         <label class="mkt-field">Industry
           <select class="mkt-select" name="industry">
-            <option value="">Select one (Manufacturing, Healthcare, Logistics, Other)</option>
+            <option value="">Select one (Manufacturing, Healthcare, Logistics, Fire Departments, Other)</option>
             <option>Manufacturing</option>
             <option>Healthcare</option>
             <option>Logistics</option>
+            <option>Fire Departments</option>
             <option>Other</option>
           </select>
         </label>

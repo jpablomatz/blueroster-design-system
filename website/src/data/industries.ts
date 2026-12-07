@@ -339,13 +339,13 @@ export const industries: Industry[] = [
     slug: 'fire-departments',
     name: 'Fire Departments',
     path: '/fire-departments',
-    /* PHOTO · Pendiente Pablo (s7202 picked, retouch pending). Neutral grey; the label is never rendered (Alex handoff §3). */
+    /* PHOTO · Pendiente Pablo (s7202-clean rejected by Matz Dec 7). Neutral grey; the label is never rendered (Alex handoff §3). */
     photoPlaceholder: 'PHOTO · Pendiente Pablo',
     noStats: true,
     copyPending: true,
     title: 'Fire Department Shift Scheduling | Blue Roster',
-    /* Meta title/description: Pendiente Hemmingway. Description reuses the approved hero sub. */
-    meta: "Blue Roster checks who's certified, who's available and who's already over OT before any open shift goes out.",
+    /* Meta title + description approved by Matz Dec 7 (Hemmingway fire-site-integration-v1 §3). */
+    meta: 'Minimum staffing without the phone tree. Blue Roster offers open shifts only to members who are certified, available and not already over OT.',
     eyebrow: 'Blue Roster for Fire Departments',
     /* H1 + sub approved by Matz Dec 7, 2026 (Figma 1336:3331/3507, 1336:3332/3508). Rest of the page = template, pending Hemmingway. */
     h1: 'Minimum staffing, every shift. Without the phone tree.',
@@ -370,6 +370,7 @@ export const industries: Industry[] = [
     pains: [],
     problemCards: [
       {
+        id: 'coverage-gaps',
         title: 'Average time to staff a volume surge manually',
         body: 'Peak season volume spikes can arrive with minimal notice.',
       },
@@ -378,6 +379,7 @@ export const industries: Industry[] = [
         body: 'Staffing under pressure leads to shortcuts — including assigning uncertified operators to equipment. Blue Roster enforces forklift and reach truck certifications on every single assignment.',
       },
       {
+        id: 'overtime-costs',
         title: 'Higher turnover vs other industries — often driven by scheduling',
         body: 'Unpredictable scheduling and unfair OT distribution drives warehouse turnover. Blue Roster distributes OT fairly and transparently — reducing resentment and keeping your best people longer.',
       },
@@ -407,6 +409,7 @@ export const industries: Industry[] = [
         body: 'Connect volume forecasts to your schedule. Blue Roster automatically adjusts staffing levels based on inbound volume, order velocity, and seasonal patterns — before gaps appear.',
       },
       {
+        id: 'skills-certifications',
         title: 'Equipment certification enforcement',
         body: "Track forklift, reach truck, pallet jack, and OSHA certifications. Every assignment is validated automatically — no one touches equipment they're not certified to operate.",
       },

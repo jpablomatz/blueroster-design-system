@@ -821,3 +821,13 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
   .site-header .wrap { padding-inline: calc(var(--spacing) * 10); }
   .nav-main > a, .nav-drop__btn { padding-inline: calc(var(--spacing) * 2); }
 }
+
+/* ── Industry grid · 4 cards (István, Dec 7 · PENDING Matz review) ──────────────
+   Only the home Industries grid and the Active Scheduling hub "Industries with a page".
+   Revert = delete this block + the `industry-grid-4` class (index.astro, active-scheduling/index.astro). */
+.industry-grid-4 { grid-template-columns: 1fr; }
+@media (min-width: 768px) { .industry-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) {
+  .industry-grid-4,
+  .cards.three.industry-grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
