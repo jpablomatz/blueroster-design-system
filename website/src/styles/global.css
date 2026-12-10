@@ -549,13 +549,10 @@ details.faq p { margin-top: calc(var(--spacing) * 2); color: var(--br-neutral-da
   border-radius: 12px;
   box-shadow: var(--shadow-header);
 }
-.demo-card .mkt-button[disabled] {
-  opacity: 1;
-  background: var(--mkt-neutral-pure-white);
-  color: var(--br-primary-dark);
-  border-color: var(--br-primary-dark);
-  border-width: 2px;
-}
+.demo-card .mkt-button[type="submit"] { align-self: flex-start; white-space: nowrap; }
+.demo-confirm { display: grid; gap: calc(var(--spacing) * 3); justify-items: start; }
+.demo-confirm h2 { margin: 0; }
+.calendar-dow { display: grid; place-items: center; min-height: calc(var(--spacing) * 8); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); color: var(--br-text-label); }
 section.statement {
   background: var(--mkt-surface-page);
   margin: 0;
@@ -605,6 +602,7 @@ html.is-debug .cost-figure .blue-man { animation: none; transform: none; margin:
   gap: calc(var(--spacing) * 1);
 }
 .calendar button, .times button {
+  cursor: pointer;
   border: 1px solid var(--br-component-border);
   background: var(--br-component-fill);
   border-radius: var(--radius-md);
@@ -619,6 +617,8 @@ html.is-debug .cost-figure .blue-man { animation: none; transform: none; margin:
   color: var(--mkt-neutral-pure-white);
   opacity: 1;
 }
+.calendar button:disabled { cursor: not-allowed; opacity: 0.4; }
+.calendar-pad { min-height: calc(var(--spacing) * 10); }
 .times { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--spacing) * 2); }
 
 .video-ph {

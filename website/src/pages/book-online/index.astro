@@ -21,36 +21,49 @@ const times = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM
 
   <section class="demo-stage">
     <div class="wrap demo-form">
-      <form class="card demo-card stack" data-form="demo" action="#" method="post">
+      <form class="card demo-card stack" data-form="demo" action="#" method="post" novalidate>
         <h2>Pick a time that works.</h2>
         <p>Times shown in your time zone.</p>
-        <div class="calendar" aria-disabled="true">
-          {days.map((d) => <button type="button" disabled>{d}</button>)}
+        <div class="calendar" role="group" aria-label="Pick a day" data-calendar>
+          {days.map((d) => <span class="calendar-dow" aria-hidden="true">{d}</span>)}
+          {/* Static fallback: 14 day buttons. site.ts rebuilds them with the real next 14 days on load. */}
           {Array.from({ length: 14 }, (_, i) => (
-            <button type="button" disabled class={i === 9 ? 'is-selected' : undefined} aria-pressed={i === 9 ? 'true' : 'false'}>{i + 1}</button>
+            <button type="button" aria-pressed="false" data-day={String(i + 1)}>{i + 1}</button>
           ))}
         </div>
-        <div class="times mkt-option-list" aria-disabled="true">
+        <span class="mkt-error" data-error-for="day" hidden>Please pick a day.</span>
+        <div class="times mkt-option-list" role="group" aria-label="Pick a time" data-times>
           {times.map((t) => (
-            <button type="button" disabled class={t === '10:00 AM' ? 'is-selected' : undefined} aria-pressed={t === '10:00 AM' ? 'true' : 'false'}>{t}</button>
+            <button type="button" aria-pressed="false" data-time={t}>{t}</button>
           ))}
         </div>
+        <span class="mkt-error" data-error-for="time" hidden>Please pick a time.</span>
         <h2>Tell us about you.</h2>
         <div class="form-grid two">
-          <label class="mkt-field">Full name *<input class="mkt-text-field" name="name" disabled placeholder="Jane Smith" /></label>
-          <label class="mkt-field">Work email *<input class="mkt-text-field" name="email" type="email" disabled placeholder="jane@company.com" /></label>
-          <label class="mkt-field">Phone<input class="mkt-text-field" name="phone" disabled /></label>
-          <label class="mkt-field">Company<input class="mkt-text-field" name="company" disabled /></label>
-          <label class="mkt-field">Job title<input class="mkt-text-field" name="role" disabled /></label>
-          <label class="mkt-field">Industry<input class="mkt-text-field" name="industry" disabled placeholder="Prefilled from the questionnaire when one was completed" /></label>
+          <label class="mkt-field">Full name *<input class="mkt-text-field" name="name" autocomplete="name" placeholder="Jane Smith" required />
+            <span class="mkt-error" data-error-for="name" hidden>Please enter your name.</span>
+          </label>
+          <label class="mkt-field">Work email *<input class="mkt-text-field" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required />
+            <span class="mkt-error" data-error-for="email" hidden>Please enter a valid work email.</span>
+          </label>
+          <label class="mkt-field">Phone<input class="mkt-text-field" name="phone" type="tel" autocomplete="tel" /></label>
+          <label class="mkt-field">Company<input class="mkt-text-field" name="company" autocomplete="organization" /></label>
+          <label class="mkt-field">Job title<input class="mkt-text-field" name="role" autocomplete="organization-title" /></label>
+          <label class="mkt-field">Industry<input class="mkt-text-field" name="industry" placeholder="Prefilled from the questionnaire when one was completed" /></label>
         </div>
         <label class="mkt-field">Anything we should know before the call?
-          <textarea class="mkt-text-field" name="message" disabled></textarea>
+          <textarea class="mkt-text-field" name="message"></textarea>
         </label>
         <p>By booking, you agree to receive reminders about this demo by email.</p>
         <AttributionFields />
-        <button class="mkt-button" type="submit" disabled>Book my demo</button>
+        <button class="mkt-button" type="submit">Book my demo</button>
       </form>
+      <article class="mkt-result-card demo-confirm" data-demo-confirm hidden tabindex="-1">
+        <p class="eyebrow">Preview</p>
+        <h2 data-demo-summary>You picked a time.</h2>
+        <p><strong>Preview only: nothing was booked or sent.</strong> The scheduler isn't connected yet, so no calendar invite or email will arrive.</p>
+        <button class="mkt-button mkt-button--ghost" type="button" data-demo-reset>Pick another time</button>
+      </article>
     </div>
   </section>
 </Base>

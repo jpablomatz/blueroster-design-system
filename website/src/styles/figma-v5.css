@@ -62,7 +62,10 @@ a.header-cta.mkt-button {
   color: var(--mkt-neutral-pure-white);
 }
 .hero-alt .mkt-button--l {
-  width: 171px;
+  width: auto;
+  min-width: 171px;
+  white-space: nowrap;
+  flex-shrink: 0;
   height: 57px;
   min-height: 57px;
   padding: 18px 32px;

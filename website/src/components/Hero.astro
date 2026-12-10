@@ -190,7 +190,7 @@ const origin = photo.imageCrop?.origin ?? '0% 0%';
     color: color-mix(in srgb, var(--mkt-neutral-pure-white) 92%, transparent);
   }
   .hero-alt__actions { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--spacing) * 3); }
-  .hero-alt__actions .mkt-button { width: 171px; max-width: 100%; }
+  .hero-alt__actions .mkt-button { width: auto; min-width: 171px; white-space: nowrap; }
   .hero-alt__link { color: var(--mkt-neutral-pure-white); font-weight: var(--font-weight-bold); text-underline-offset: 3px; }
   .hero-alt__card { display: none; margin: 0; }
   .hero-alt__card img { width: 100%; border-radius: 28px; box-shadow: 0 16px 40px rgb(0 20 60 / 0.16); }

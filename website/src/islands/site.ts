@@ -215,6 +215,103 @@ function waitlistForm(): void {
   });
 }
 
+/** Book a demo: interactive PREVIEW only. No scheduler connected; nothing is sent or stored. */
+function demoForm(): void {
+  const form = document.querySelector<HTMLFormElement>('[data-form="demo"]');
+  if (!form) return;
+  const calendar = form.querySelector<HTMLElement>('[data-calendar]');
+  const times = form.querySelector<HTMLElement>('[data-times]');
+  const confirm = document.querySelector<HTMLElement>('[data-demo-confirm]');
+  let day = '';
+  let time = '';
+
+  // Real dates: the current week from Sunday, through today + 13. Past days are disabled.
+  if (calendar) {
+    calendar.querySelectorAll('button, .calendar-pad').forEach((el) => el.remove());
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const first = new Date(today);
+    first.setDate(today.getDate() - today.getDay());
+    const last = new Date(today);
+    last.setDate(today.getDate() + 13);
+    const fmt = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    for (const d = new Date(first); d <= last; d.setDate(d.getDate() + 1)) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = String(d.getDate());
+      const label = fmt.format(d);
+      button.setAttribute('aria-label', label);
+      button.dataset.day = label;
+      if (d < today) {
+        button.disabled = true;
+      } else {
+        button.setAttribute('aria-pressed', 'false');
+      }
+      calendar.append(button);
+    }
+  }
+
+  const slot = (name: string) => form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+  const showError = (name: string, message: string) => {
+    const el = slot(name);
+    if (!el) return;
+    el.hidden = !message;
+    el.textContent = message;
+  };
+  const pick = (group: HTMLElement | null, attr: 'day' | 'time', onPick: (v: string) => void) => {
+    group?.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('button');
+      if (!button || button.disabled || !group.contains(button)) return;
+      group.querySelectorAll<HTMLButtonElement>('button[aria-pressed]').forEach((b) => {
+        const on = b === button;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      onPick(button.dataset[attr] || button.textContent || '');
+      showError(attr, '');
+    });
+  };
+  pick(calendar, 'day', (v) => { day = v; });
+  pick(times, 'time', (v) => { time = v; });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = form.querySelector<HTMLInputElement>('[name="name"]');
+    const email = form.querySelector<HTMLInputElement>('[name="email"]');
+    let invalid = false;
+    const setError = (input: HTMLInputElement | null, message: string) => {
+      if (!input) return;
+      input.setAttribute('aria-invalid', String(message.length > 0));
+      showError(input.name, message);
+      if (message) invalid = true;
+    };
+    showError('day', day ? '' : 'Please pick a day.');
+    showError('time', time ? '' : 'Please pick a time.');
+    if (!day || !time) invalid = true;
+    setError(name, name && name.value.trim() ? '' : 'Please enter your name.');
+    setError(email, email && isEmail(email.value.trim()) ? '' : 'Please enter a valid work email.');
+    if (invalid) {
+      form.querySelector<HTMLElement>('.mkt-error:not([hidden])')?.scrollIntoView({ block: 'center' });
+      return;
+    }
+    // PLACEHOLDER · No scheduler chosen yet (WIP-MISSING "Book a demo (scheduler)"). demo_booked is NOT fired.
+    track('demo_preview_submit', { placeholder: 'true' });
+    const summary = document.querySelector<HTMLElement>('[data-demo-summary]');
+    if (summary) summary.textContent = `You picked ${day} at ${time}.`;
+    form.hidden = true;
+    if (confirm) {
+      confirm.hidden = false;
+      confirm.focus();
+    }
+  });
+
+  document.querySelector('[data-demo-reset]')?.addEventListener('click', () => {
+    if (confirm) confirm.hidden = true;
+    form.hidden = false;
+    form.querySelector<HTMLButtonElement>('[data-calendar] button:not(:disabled)')?.focus();
+  });
+}
+
 export function bootSite(): void {
   captureAttribution();
   headerShadow();
@@ -227,5 +324,6 @@ export function bootSite(): void {
   video();
   contactForm();
   waitlistForm();
+  demoForm();
   loadTags();
 }
