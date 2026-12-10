@@ -550,6 +550,7 @@ details.faq p { margin-top: calc(var(--spacing) * 2); color: var(--br-neutral-da
   box-shadow: var(--shadow-header);
 }
 .demo-card .mkt-button[type="submit"] { align-self: flex-start; white-space: nowrap; }
+.demo-card[hidden], .demo-confirm[hidden] { display: none; }
 .demo-confirm { display: grid; gap: calc(var(--spacing) * 3); justify-items: start; }
 .demo-confirm h2 { margin: 0; }
 .calendar-dow { display: grid; place-items: center; min-height: calc(var(--spacing) * 8); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); color: var(--br-text-label); }

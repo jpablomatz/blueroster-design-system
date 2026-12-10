@@ -271,6 +271,13 @@ function demoForm(): void {
       showError(attr, '');
     });
   };
+  form.querySelectorAll<HTMLInputElement>('[name="name"], [name="email"]').forEach((input) => {
+    input.addEventListener('input', () => {
+      if (input.getAttribute('aria-invalid') !== 'true') return;
+      input.setAttribute('aria-invalid', 'false');
+      showError(input.name, '');
+    });
+  });
   pick(calendar, 'day', (v) => { day = v; });
   pick(times, 'time', (v) => { time = v; });
 
