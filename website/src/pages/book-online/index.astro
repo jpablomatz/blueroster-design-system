@@ -1,14 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import AttributionFields from '../../components/AttributionFields.astro';
 
-const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-const times = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM'];
+/** Google Calendar appointment schedule (Matz). Public booking link + its embed URL. */
+const bookingUrl = 'https://calendar.app.google/iRtBaZKaVUpLR4Kj9';
+const embedSrc =
+  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2quf9nJIg6FT4npb7is6PWllwy5VJCGsDQbi0GdQTO7XIVsoeUny7XjB-MOMb_KflC0_1aNGhM?gv=true';
 ---
 
 <Base
   title="Book a Blue Roster Demo"
-  description="Decision page for the demo form. Nothing is booked from this preview."
+  description="Book a 20-minute Blue Roster demo. Pick a time that works for you."
   pageType="demo"
   noindex={true}
 >
@@ -21,49 +22,18 @@ const times = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM
 
   <section class="demo-stage">
     <div class="wrap demo-form">
-      <form class="card demo-card stack" data-form="demo" action="#" method="post" novalidate>
+      <div class="card demo-card demo-embed stack">
         <h2>Pick a time that works.</h2>
-        <p>Times shown in your time zone.</p>
-        <div class="calendar" role="group" aria-label="Pick a day" data-calendar>
-          {days.map((d) => <span class="calendar-dow" aria-hidden="true">{d}</span>)}
-          {/* Static fallback: 14 day buttons. site.ts rebuilds them with the real next 14 days on load. */}
-          {Array.from({ length: 14 }, (_, i) => (
-            <button type="button" aria-pressed="false" data-day={String(i + 1)}>{i + 1}</button>
-          ))}
-        </div>
-        <span class="mkt-error" data-error-for="day" hidden>Please pick a day.</span>
-        <div class="times mkt-option-list" role="group" aria-label="Pick a time" data-times>
-          {times.map((t) => (
-            <button type="button" aria-pressed="false" data-time={t}>{t}</button>
-          ))}
-        </div>
-        <span class="mkt-error" data-error-for="time" hidden>Please pick a time.</span>
-        <h2>Tell us about you.</h2>
-        <div class="form-grid two">
-          <label class="mkt-field">Full name *<input class="mkt-text-field" name="name" autocomplete="name" placeholder="Jane Smith" required />
-            <span class="mkt-error" data-error-for="name" hidden>Please enter your name.</span>
-          </label>
-          <label class="mkt-field">Work email *<input class="mkt-text-field" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required />
-            <span class="mkt-error" data-error-for="email" hidden>Please enter a valid work email.</span>
-          </label>
-          <label class="mkt-field">Phone<input class="mkt-text-field" name="phone" type="tel" autocomplete="tel" /></label>
-          <label class="mkt-field">Company<input class="mkt-text-field" name="company" autocomplete="organization" /></label>
-          <label class="mkt-field">Job title<input class="mkt-text-field" name="role" autocomplete="organization-title" /></label>
-          <label class="mkt-field">Industry<input class="mkt-text-field" name="industry" placeholder="Prefilled from the questionnaire when one was completed" /></label>
-        </div>
-        <label class="mkt-field">Anything we should know before the call?
-          <textarea class="mkt-text-field" name="message"></textarea>
-        </label>
-        <p>By booking, you agree to receive reminders about this demo by email.</p>
-        <AttributionFields />
-        <button class="mkt-button" type="submit">Book my demo</button>
-      </form>
-      <article class="mkt-result-card demo-confirm" data-demo-confirm hidden tabindex="-1">
-        <p class="eyebrow">Preview</p>
-        <h2 data-demo-summary>You picked a time.</h2>
-        <p><strong>Preview only: nothing was booked or sent.</strong> The scheduler isn't connected yet, so no calendar invite or email will arrive.</p>
-        <button class="mkt-button mkt-button--ghost" type="button" data-demo-reset>Pick another time</button>
-      </article>
+        {/* Google Calendar appointment schedule "Blue Roster demo" (20 min, Google Meet). Booking happens inside Google; demo_booked is not fired. */}
+        <iframe
+          class="demo-embed-frame"
+          src={embedSrc}
+          title="Book a Blue Roster demo (Google Calendar booking page)"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+        <p class="demo-embed-fallback">Calendar not loading? <a href={bookingUrl} target="_blank" rel="noopener">Open the booking page</a></p>
+      </div>
     </div>
   </section>
 </Base>
