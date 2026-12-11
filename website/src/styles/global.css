@@ -554,16 +554,26 @@ details.faq p { margin-top: calc(var(--spacing) * 2); color: var(--br-neutral-da
 .demo-confirm { display: grid; gap: calc(var(--spacing) * 3); justify-items: start; }
 .demo-confirm h2 { margin: 0; }
 .demo-embed h2 { margin: 0; }
+/* /book-online embed: card spans the .wrap; iframe bleeds to the card border so Google's day columns fit. */
+.demo-embed { overflow: hidden; }
 .demo-embed-frame {
   display: block;
-  width: 100%;
-  min-width: 0;
-  height: 1000px;
+  width: calc(100% + var(--spacing) * 10);
+  max-width: none;
+  margin-inline: calc(var(--spacing) * -5);
+  height: 2140px;
   border: 0;
-  border-radius: var(--radius-md);
   background: var(--mkt-neutral-pure-white);
 }
-@media (min-width: 768px) { .demo-embed-frame { height: 760px; } }
+@media (max-width: 374px) {
+  .demo-embed-wrap { width: calc(100% - var(--spacing) * 4); }
+}
+@media (max-width: 339px) {
+  .demo-embed-wrap { width: 100%; }
+  .demo-embed { border-radius: 0; border-inline: 0; }
+}
+@media (min-width: 768px) { .demo-embed-frame { height: 1680px; } }
+@media (min-width: 1100px) { .demo-embed-frame { height: 1620px; } }
 .demo-embed-fallback { margin: 0; font-size: var(--text-sm); }
 .calendar-dow { display: grid; place-items: center; min-height: calc(var(--spacing) * 8); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); color: var(--br-text-label); }
 section.statement {
