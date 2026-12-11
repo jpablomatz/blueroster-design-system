@@ -1,0 +1,131 @@
+---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-900.css';
+import '../../../tokens/tokens.css';
+import '../../../tokens/marketing.css';
+import '../styles/global.css';
+import '../styles/figma-v5.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ANALYTICS, FORM_ENDPOINTS, quiz_light_early_access, quiz_light_option, SITE, SITE_NOINDEX } from '../config';
+import type { Crumb } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  pageType: string;
+  noindex?: boolean;
+  crumbs?: Crumb[];
+  jsonLd?: Record<string, unknown>[];
+  hideFooter?: boolean;
+}
+
+const { title, description, pageType, noindex = false, crumbs = [], jsonLd = [], hideFooter = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = new URL('/assets/img/92f0db_7bb0eaf8a1794762bc9289442eb10922~mv2.png', Astro.site).toString();
+const clientConfig = {
+  gtmId: ANALYTICS.gtmId,
+  linkedInPartnerId: ANALYTICS.linkedInPartnerId,
+  quiz_light_option,
+  quiz_light_early_access,
+  endpoints: FORM_ENDPOINTS,
+  pageType,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      if (new URLSearchParams(location.search).has('debug')) document.documentElement.classList.add('is-debug');
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(SITE_NOINDEX || noindex) && <meta name="robots" content={SITE_NOINDEX ? 'noindex, nofollow' : 'noindex'} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.legalName} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" />
+    <script id="br-config" type="application/json" set:html={JSON.stringify(clientConfig)} />
+    {jsonLd.map((node) => <script type="application/ld+json" set:html={JSON.stringify(node)} />)}
+  </head>
+  <body data-page-type={pageType}>
+    <div class="mkt-loader" id="br-first-visit-loader" role="status" aria-label="Loading Blue Roster" hidden>
+      <div class="mkt-loader__logo rooster-slot" data-rooster-slot="first-visit-loader">
+        <!-- Rooster reveal (handoff logo-reveal-horizontal/blue-v7.mp4), cropped to the logo on white. Static logo = reduced motion / fallback. -->
+        <video class="mkt-loader__video" muted playsinline preload="none" width="480" height="274" aria-hidden="true">
+          <source src="/brand/loader/rooster-reveal-blue-v7.webm" type="video/webm" />
+          <source src="/brand/loader/rooster-reveal-blue-v7.mp4" type="video/mp4" />
+        </video>
+        <img class="mkt-loader__static" src="/brand/logo-full.svg" alt="" width="231" height="42" />
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var loader = document.getElementById('br-first-visit-loader');
+        if (!loader) return;
+        try {
+          if (sessionStorage.getItem('mkt-loader-seen') === '1') return;
+          sessionStorage.setItem('mkt-loader-seen', '1');
+        } catch (e) {
+          return;
+        }
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var video = loader.querySelector('video');
+        var finished = false;
+        var done = function () {
+          if (finished) return;
+          finished = true;
+          window.removeEventListener('keydown', done, true);
+          loader.classList.add('is-leaving');
+          setTimeout(function () { loader.hidden = true; if (video) video.pause(); }, reduce ? 0 : 200);
+        };
+        var showStatic = function () {
+          if (finished) return;
+          loader.classList.add('is-static');
+          setTimeout(done, 1200);
+        };
+        loader.hidden = false;
+        loader.addEventListener('click', done);
+        window.addEventListener('keydown', done, true);
+        if (reduce || !video || typeof video.play !== 'function') { showStatic(); return; }
+        loader.classList.add('is-video');
+        video.addEventListener('ended', done);
+        video.addEventListener('error', showStatic, true);
+        video.autoplay = true;
+        var p = video.play();
+        if (p && p.catch) p.catch(showStatic);
+        /* Full animation is 5.46 s; never block the page longer than 7 s. */
+        setTimeout(done, 7000);
+      })();
+    </script>
+    <a class="skip" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    {!hideFooter && <Footer />}
+    <div class="consent" data-consent hidden>
+      <p class="consent__copy">We measure which pages help, with Google Tag Manager and LinkedIn. Nothing loads until you allow it.</p>
+      <p class="consent__copy consent__copy--short">We measure which pages help. Nothing loads until you allow it.</p>
+      <p data-consent-empty class="todo">Tag IDs are empty in config, so allowing analytics still loads nothing.</p>
+      <div class="row">
+        <button class="mkt-button" type="button" data-consent-accept>Allow</button>
+        <button class="mkt-button mkt-button--ghost" type="button" data-consent-reject>Decline</button>
+      </div>
+    </div>
+    <script>
+      import { bootSite } from '../islands/site';
+      bootSite();
+    </script>
+  </body>
+</html>

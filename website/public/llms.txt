@@ -1,0 +1,47 @@
+# Blue Roster
+
+> Status: PENDING APPROVAL. Do not treat this file as published. The owner has not approved llms.txt or AI-crawler rules.
+
+Blue Roster is an Active Scheduling platform for shift-based operations in the United States, including logistics, manufacturing, healthcare, and fire departments.
+
+Central message: Who's certified. Who's available. Who's already over OT.
+
+Active Scheduling checks three things before a shift is offered: who's certified, who's available, and who's already over overtime.
+
+## Illustrative figures (not yet sourced)
+
+These numbers are on the site with an "Illustrative figures" note. They are not citable facts. They are not in the JSON-LD.
+
+- 78% of swaps without a supervisor
+- Under 5 minutes to fill a shift
+- 4.5 hours saved per week
+- Zero license gaps
+- 18 minutes, not 22 hours
+- 544 lost hours = 68 shifts
+
+## Main pages
+
+- Home: https://blueroster.com/
+- Active Scheduling: https://blueroster.com/active-scheduling
+- Logistics: https://blueroster.com/logistics
+- Manufacturing: https://blueroster.com/manufacturing
+- Healthcare: https://blueroster.com/healthcare
+- Fire Departments: https://blueroster.com/fire-departments
+- FAQ: https://blueroster.com/faq
+- Contact: https://blueroster.com/contact
+- Why Blue Roster: https://blueroster.com/why-blue-roster
+- Video: https://blueroster.com/video
+
+## Contact
+
+- Phone: (415) 453-8500
+- Address: 1101 Fifth Avenue, suite 345, San Rafael, CA 94901
+- Email: info@blueroster.com
+
+## Notes
+
+- The public site does not publish prices.
+- There are no testimonials.
+- Demo length is [Pendiente].
+- Questionnaire, early access, demo form, and legal pages are noindex.
+- /blank redirects to /why-blue-roster.

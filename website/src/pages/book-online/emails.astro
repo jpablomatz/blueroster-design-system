@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Demo email draft | Blue Roster"
+  description="PROPOSAL copy for the two demo emails. Not sent by this site."
+  pageType="demo-emails"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="wrap prose stack">
+      <p class="crumbs"><a href="/book-online">Book a demo</a> / Email draft</p>
+      <p class="placeholder-tag">PROPOSAL · Hemmingway demo-emails v1. Not wired to any sender.</p>
+      <h1>Demo booking emails</h1>
+      <p>From name: Blue Roster. Reply-to: [Pendiente: mailbox that receives replies].</p>
+
+      <h2>1. Confirmation to the prospect (.ics attached)</h2>
+      <p><strong>Subject:</strong> Your Blue Roster demo is set for {'{{date}}'}</p>
+      <p><strong>Preheader:</strong> {'{{time}} {{timezone}} · {{duration}} · calendar invite attached'}</p>
+      <p>Hi {'{{first_name}}'},</p>
+      <p>Your Active Scheduling demo is booked. Here are the details:</p>
+      <p>Date: {'{{date}}'}<br />Time: {'{{time}}'} ({'{{timezone}}'})<br />Length: {'{{duration}}'}<br />Where: {'{{meeting_link}}'}</p>
+      <p>We've attached a calendar invite so it's already on your schedule.</p>
+      <h3>What to expect</h3>
+      <p>We'll walk through Blue Roster using situations your team runs into: a last-minute call-out, a certification check, an overtime decision. Bring your messiest week and the questions you'd ask before choosing a scheduling tool. If someone else on your team should see it, forward this email and they're welcome to join.</p>
+      <h3>Need to change the time?</h3>
+      <p>Just reply to this email and we'll find a new slot or cancel it for you.</p>
+      <p>See you on {'{{date}}'},<br />The Blue Roster team<br />blueroster.com</p>
+      <p class="todo">[Footer legal: Pendiente physical address in the email footer and a privacy link when the policy exists.]</p>
+
+      <h2>2. Internal alert to {`jpmartinez@blueroster.com`}</h2>
+      <p><strong>Subject:</strong> New demo: {'{{company}} · {{date}} {{time}} {{timezone}}'}</p>
+      <p>New demo booked.</p>
+      <p>When: {'{{date}}'}, {'{{time}}'} ({'{{timezone}}'}) · {'{{duration}}'}<br />Link: {'{{meeting_link}}'}</p>
+      <h3>Contact</h3>
+      <p>Name: {'{{first_name}}'} [Pendiente: add {'{{last_name}}'} if the form captures it]<br />
+        Email: {'{{email}}'}<br />
+        Company: {'{{company}}'}<br />
+        Role: {'{{role}}'}<br />
+        Phone: {'{{phone}}'}<br />
+        Industry: {'{{industry}}'}<br />
+        Team size: {'{{team_size}}'}<br />
+        Notes: {'{{notes}}'}</p>
+      <h3>Source</h3>
+      <p>UTM source: {'{{utm_source}}'}<br />Landing: {'{{landing_url}}'}</p>
+      <p>Reply to the prospect directly from the confirmation thread if you need to reschedule.</p>
+      <p>Source file in the repo: <code>website/docs/demo-emails.md</code>.</p>
+    </div>
+  </section>
+</Base>

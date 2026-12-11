@@ -1,0 +1,146 @@
+---
+/**
+ * Active Scheduling hub — Figma 95vgcOmJbHpvSOiLvybtZj, desktop 1185:3917, mobile 1191:5547.
+ * Built: Hero (1185:3958), 13 topics (1185:4027) with the Desk schedule Blue Man (1199:5787 / mobile 1199:5815),
+ * hero Blue Man row on mobile (1199:5813), single-button Closing.
+ * "8 Pillars" (1185:3967 / mobile 1191:5580) + Desk planning Blue Man (1199:5786, desktop only) and
+ * Industry strip (1185:4015 / mobile 1191:5628): built exactly as Figma (István, Dec 7). The 4-col grid "Industries with a page" stays.
+ * Not built: "In action" stats (1185:4100: no sourced values, with it the Arms up Blue Man 1199:5817 on mobile).
+ */
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+import pillars from '../../data/pillars.json';
+import { breadcrumbSchema } from '../../lib/seo';
+
+const definition =
+  'Active Scheduling is a scheduling approach that checks three things before a shift is offered: who\'s certified, who\'s available, and who\'s already over overtime. Blue Roster combines demand-driven scheduling, a rules engine, certification tracking and real-time coverage in one platform.';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Active Scheduling', path: '/active-scheduling' },
+];
+/** Card order and titles from Figma "Topic cards" 1185:4032. */
+const order: [string, string][] = [
+  ['skills-certifications', 'Skills & Certifications'],
+  ['labor-compliance', 'Labor Compliance'],
+  ['coverage-gaps', 'Coverage Gaps'],
+  ['shift-swaps', 'Shift Swaps'],
+  ['time-off-requests', 'Time-Off Requests'],
+  ['demand-matching', 'Demand Matching'],
+  ['mobile-app', 'Mobile App'],
+  ['team-communication', 'Team Communication'],
+  ['overtime-costs', 'Overtime Costs'],
+  ['retention', 'Retention'],
+  ['schedule-builder', 'Schedule Builder'],
+  ['multi-site', 'Multi-Site'],
+  ['integrations', 'Integrations'],
+];
+/** Figma "Pillar cards" 1185:3972 — titles and bodies verbatim, no eyebrow, no link. */
+const eightPillars: [string, string][] = [
+  ['Demand Driven', 'Schedules built on actual demand patterns — matching workforce to workload across seasonal cycles, weekly shifts, and unexpected absences.'],
+  ['Rule Based', 'A customizable rules engine that enforces seniority, breaks, certifications, training requirements, and overtime policies automatically.'],
+  ['Real-Time View', 'Complete visibility into scheduled hours, supervisor assignments, task details, and live coverage gaps — instantly.'],
+  ['Collaborative', 'Employees request shift swaps with instant feedback. Supervisors resolve last-minute gaps. All decisions respect rules and cost.'],
+  ['Increased Predictability', 'Maximum advance notice into upcoming schedules. Employees see hours, supervisors, tasks, and changes as early as possible.'],
+  ['Increased Flexibility', 'Seamless shift-swap requests that maintain skill requirements and cost controls. Employees get work-life balance. Ops get compliance.'],
+  ['Tactical & Strategic Decisions', 'Supervisors get optimization recommendations for routine planning and crisis response — covering vacations, sick calls, or demand spikes.'],
+  ['Integrated Communication', 'A single hub where employees check schedules, request changes, and ask questions. Instant feedback from supervisors and schedulers.'],
+];
+/** Figma "Industry strip" 1185:4015 (style). */
+/** István, Dec 7: the 4 industries with pages first (linked, sitewide order), then the Figma-only ones as plain text. */
+const strip: { name: string; href?: string }[] = [
+  { name: 'Logistics', href: '/logistics' },
+  { name: 'Manufacturing', href: '/manufacturing' },
+  { name: 'Healthcare', href: '/healthcare' },
+  { name: 'Fire Departments', href: '/fire-departments' },
+  { name: 'Security' },
+  { name: 'Facilities' },
+  { name: 'Retail & Food Service' },
+];
+const topics = order.map(([slug, title]) => ({ ...pillars.find((p) => p.slug === slug)!, cardTitle: title }));
+---
+
+<Base
+  title="What Is Active Scheduling? | Blue Roster"
+  description="Active Scheduling checks who's certified, who's available, and who's already over overtime before a shift is offered."
+  pageType="hub"
+  crumbs={crumbs}
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <section class="hub-hero">
+    <div class="wrap hub-hero__grid">
+      <div class="hub-hero__copy">
+        <p class="eyebrow">Active Scheduling Platform</p>
+        <h1>Active Scheduling</h1>
+        <p class="hub-hero__lede">{definition}</p>
+        <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
+      </div>
+      <img class="hub-hero__img" src="/assets/img/hub-active-scheduling-1.webp" alt="A scheduler works at a two-monitor desk while two colleagues talk by the windows overlooking the production floor." width="596" height="333" fetchpriority="high" />
+      <div class="hub-blueman hub-blueman--hero" aria-hidden="true">
+        <img src="/assets/bluemen/desk-laptop.webp" alt="" width="189" height="170" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-eight">
+    <div class="wrap">
+      <div class="v5-head"><h2>8 Pillars of Active Scheduling</h2></div>
+      <div class="hub-topic-grid">
+        {eightPillars.map(([title, body]) => (
+          <article class="v5-card">
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+    <div class="hub-blueman hub-blueman--eight" aria-hidden="true">
+      <img src="/assets/bluemen/desk-planning.webp" alt="" width="153" height="160" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <div class="hub-strip">
+    <ul class="hub-strip__list" aria-label="Industries">
+      {strip.map((item, i) => (
+        <li>{item.href ? <a href={item.href}>{item.name}</a> : <span>{item.name}</span>}{i < strip.length - 1 && <span class="hub-strip__dot" aria-hidden="true">·</span>}</li>
+      ))}
+    </ul>
+  </div>
+
+  <section class="hub-topics">
+    <div class="wrap">
+      <div class="v5-head">
+        <p class="eyebrow">Active Scheduling</p>
+        <h2>Thirteen questions. One platform.</h2>
+      </div>
+      <div class="hub-topic-grid" id="pillars">
+        {topics.map((t) => (
+          <a class="v5-card v5-link-card" id={t.slug} href={`/active-scheduling/${t.slug}`}>
+            <p class="eyebrow">{t.group}</p>
+            <h3>{t.cardTitle}</h3>
+            <p>{t.blurb}</p>
+            <span class="learn-more">Learn more →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="hub-blueman hub-blueman--topics" aria-hidden="true">
+      <img src="/assets/bluemen/desk-schedule.webp" alt="" width="212" height="240" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Industries with a page</h2>
+      <div class="cards three industry-grid-4" style="margin-top: calc(var(--spacing) * 4)">
+        <a class="card" href="/logistics"><h3>Logistics</h3></a>
+        <a class="card" href="/manufacturing"><h3>Manufacturing</h3></a>
+        <a class="card" href="/healthcare"><h3>Healthcare</h3></a>
+        <a class="card" href="/fire-departments"><h3>Fire Departments</h3></a>
+      </div>
+    </div>
+  </section>
+
+  {/* "Active Scheduling in Action" stats (1185:4100): hidden, no sourced values (WIP-MISSING). */}
+
+  <Closing heading="See Active Scheduling on your own floor." body="Bring one messy week." eyebrow="GET STARTED" secondary={false} />
+</Base>

@@ -1,0 +1,18 @@
+---
+import { STRIP_STATS } from '../config';
+import StatNote from './StatNote.astro';
+---
+
+<section class="proof-strip" aria-label="Figures">
+  <div class="wrap">
+    <div class="proof-strip__row">
+      {STRIP_STATS.map((stat) => (
+        <p>
+          <span class="stat-value">{stat.value}</span>
+          <span class="stat-label">{stat.label}</span>
+        </p>
+      ))}
+    </div>
+    <StatNote />
+  </div>
+</section>

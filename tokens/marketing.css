@@ -27,6 +27,7 @@
   --mkt-blue-100: #c7ddfd; /* sourced */
   --mkt-blue-navy-tint: #063478; /* derived */
   --mkt-navy-900: #002458; /* sourced */
+  --mkt-hero-overlay: #04142e; /* approved · hero scrim */
   --mkt-navy-raised: #143565; /* derived */
   --mkt-navy-border: #324f78; /* derived */
   --mkt-neutral-white: #f9f9f9; /* sourced */
@@ -196,12 +197,12 @@
   --mkt-font-display-size: 48px;
   --mkt-font-display-line-height: 1.1;
   --mkt-font-display-letter-spacing: -1.5px;
-  --mkt-font-h1-weight: 900;
+  --mkt-font-h1-weight: 700;
   --mkt-font-h1-size: 36px;
-  --mkt-font-h1-line-height: 1.1;
-  --mkt-font-h1-letter-spacing: -1.5px;
-  --mkt-font-h2-weight: 600;
-  --mkt-font-h2-size: 28px;
+  --mkt-font-h1-line-height: 1.05;
+  --mkt-font-h1-letter-spacing: 0px;
+  --mkt-font-h2-weight: 700;
+  --mkt-font-h2-size: 40px;
   --mkt-font-h2-line-height: 1.2;
   --mkt-font-h2-letter-spacing: -1px;
   --mkt-font-h3-weight: 600;
@@ -239,10 +240,10 @@
     --mkt-font-display-line-height: 1.05;
     --mkt-font-display-letter-spacing: -2.5px;
     --mkt-font-h1-size: 44px;
-    --mkt-font-h1-line-height: 1.1;
-    --mkt-font-h1-letter-spacing: -2.5px;
-    --mkt-font-h2-size: 34px;
-    --mkt-font-h2-line-height: 1.15;
+    --mkt-font-h1-line-height: 1.05;
+    --mkt-font-h1-letter-spacing: 0px;
+    --mkt-font-h2-size: 40px;
+    --mkt-font-h2-line-height: 1.2;
     --mkt-font-h2-letter-spacing: -1.5px;
     --mkt-font-h3-size: 24px;
     --mkt-font-h3-line-height: 1.2;

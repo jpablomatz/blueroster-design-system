@@ -1,0 +1,1702 @@
+[
+  {
+    "slug": "coverage-gaps",
+    "name": "Coverage Gaps",
+    "title": "Shift Coverage Software | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "A call-out should not cost you a shift. Blue Roster finds certified, available people and fills open shifts in under 5 minutes.",
+    "h1": "Never Get Caught Short-Staffed",
+    "lede": "The moment someone calls out, Blue Roster knows who is certified, available, and under their hour limit — and offers the shift before the gap reaches your floor.",
+    "group": "Who's available?",
+    "blurb": "Open shifts filled before anyone notices.",
+    "image": "92f0db_ac128b3d62b043acac9b24171f2ae0fc~mv2.png",
+    "imageAlt": "A supervisor holding a tablet stands in a bright operations floor while colleagues work at desks behind him.",
+    "sections": [
+      {
+        "h2": "You texted 12 people to cover one shift. One replied.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A call-out at 5am becomes an hour of phone calls, a supervisor working the line instead of running it, and a temp at premium rates who needs orientation. The gap itself is rarely the expensive part. The scramble is — and the risk that whoever fills it is not actually certified for the role."
+          }
+        ]
+      },
+      {
+        "h2": "From call-out to covered, without the scramble",
+        "steps": [
+          {
+            "title": "Instant qualified pool",
+            "body": "The second a gap opens, the system filters your entire workforce to people certified for that role, available in that window, and under their hour cap. No list, no guessing, no calling the same three names."
+          },
+          {
+            "title": "Push, not phone calls",
+            "body": "The open shift goes to eligible employees as a notification they can accept from their phone. First qualified acceptance closes the gap and updates the schedule automatically."
+          },
+          {
+            "title": "Cost-aware ordering",
+            "body": "Blue Roster offers the shift in an order that respects seniority rules and avoids unnecessary overtime, so filling fast does not mean filling expensively."
+          },
+          {
+            "title": "Live coverage map",
+            "body": "A real-time view of every shift, department, and location shows where you are thin before it becomes urgent — including gaps forming days out."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when the system already knows",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "How fast can scheduling software fill an unplanned absence?",
+            "a": "Blue Roster identifies every certified, available employee the moment a gap is created and notifies them simultaneously rather than sequentially. Most operations see open shifts accepted in under five minutes."
+          },
+          {
+            "q": "How do you know who is actually qualified to cover a shift?",
+            "a": "Each role carries required certifications and skills; each employee record carries the credentials they hold and when those expire. The system only offers a shift to people who currently qualify, so an expired forklift or clinical certification silently removes eligibility instead of quietly creating risk."
+          },
+          {
+            "q": "Can I see coverage gaps before they become urgent?",
+            "a": "Yes. The real-time coverage view shows staffing against requirement for every shift, department, and location across the schedule horizon. Gaps forming several days out are visible early enough to solve calmly rather than at 5am."
+          },
+          {
+            "q": "What happens if nobody accepts the open shift?",
+            "a": "The system escalates according to your rules — widening to adjacent departments or locations, offering overtime where permitted, or routing to a supervisor with the full list of remaining options and their cost implications."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "stat",
+            "value": "Under 5 minutes",
+            "label": "to fill a shift"
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Faster than calling down a list"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "A call-out should not cost you a shift.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster fills gaps with qualified people in minutes, before they reach your floor. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How fast can scheduling software fill an unplanned absence?",
+        "a": "Blue Roster identifies every certified, available employee the moment a gap is created and notifies them simultaneously rather than sequentially. Most operations see open shifts accepted in under five minutes."
+      },
+      {
+        "q": "How do you know who is actually qualified to cover a shift?",
+        "a": "Each role carries required certifications and skills; each employee record carries the credentials they hold and when those expire. The system only offers a shift to people who currently qualify, so an expired forklift or clinical certification silently removes eligibility instead of quietly creating risk."
+      },
+      {
+        "q": "Can I see coverage gaps before they become urgent?",
+        "a": "Yes. The real-time coverage view shows staffing against requirement for every shift, department, and location across the schedule horizon. Gaps forming several days out are visible early enough to solve calmly rather than at 5am."
+      },
+      {
+        "q": "What happens if nobody accepts the open shift?",
+        "a": "The system escalates according to your rules — widening to adjacent departments or locations, offering overtime where permitted, or routing to a supervisor with the full list of remaining options and their cost implications."
+      }
+    ]
+  },
+  {
+    "slug": "demand-matching",
+    "name": "Demand Matching",
+    "title": "Demand Matching Software | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "Staff to the demand you actually have. Blue Roster builds schedules from demand instead of last week's template.",
+    "h1": "Match Staffing to Demand",
+    "lede": "Most schedules are copies of last week. Blue Roster builds them from your real demand signals — so you are not paying for idle hours at 2pm and short three people at 6pm.",
+    "group": "Who's available?",
+    "blurb": "Staff to the demand you actually have.",
+    "image": "92f0db_1e885eb2f0624c92b7172d3a21c4eaa6~mv2.png",
+    "imageAlt": "Workers move between production lines in a large, open plant with a wall display at the far end.",
+    "sections": [
+      {
+        "h2": "Last week’s schedule, copied into next week.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Demand moves — by hour, by day, by season. Schedules usually do not. The result is the same pattern every operation recognizes: overstaffed stretches nobody notices because nothing goes wrong, and understaffed peaks everybody notices because everything does. Both cost money. Only one of them is visible."
+          }
+        ]
+      },
+      {
+        "h2": "Schedules built from signal, not habit",
+        "steps": [
+          {
+            "title": "Demand as an input",
+            "body": "Production targets, patient census, order volume, appointment load — whatever drives your labor need becomes the basis of the schedule instead of an afterthought applied to a template."
+          },
+          {
+            "title": "Hour-level granularity",
+            "body": "Coverage is matched to demand within the shift, not just across it. Staffing rises for the 6pm peak and eases at 2pm, instead of holding a flat headcount all day."
+          },
+          {
+            "title": "Seasonal and cyclical patterns",
+            "body": "The system learns your recurring cycles — month-end, peak season, weekday versus weekend — and builds them into future schedules automatically, weeks before the surge arrives."
+          },
+          {
+            "title": "Rules applied on top",
+            "body": "Demand sets the target; your rules shape how it is met. Certifications, seniority, hour caps, and rest requirements are enforced in the same pass, not reconciled afterward."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when the schedule follows demand",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "What is demand-driven scheduling?",
+            "a": "Demand-driven scheduling builds the schedule from the work that actually needs doing, rather than replicating a previous week. Blue Roster takes your demand signals — production volume, patient census, order throughput, appointment load — and calculates required coverage hour by hour, then staffs against that target within your rules."
+          },
+          {
+            "q": "What data does Blue Roster need to forecast demand?",
+            "a": "Historical volume for the operation is enough to start, and accuracy improves as the system observes your actual cycles. Many operations also feed in forward-looking signals such as production plans or booked appointments, which sharpens the forecast for known peaks."
+          },
+          {
+            "q": "How is this different from other scheduling tools?",
+            "a": "Most scheduling platforms are excellent at recording and distributing a schedule someone has already decided. Demand matching decides the shape of the schedule itself. Blue Roster is one of the few platforms that combines demand-driven scheduling with a rules engine, certification tracking, and a real-time coverage map in a single system rather than across several."
+          },
+          {
+            "q": "Does demand matching mean unpredictable hours for employees?",
+            "a": "No — predictability is a design constraint, not a casualty. Demand patterns are usually stable enough to publish schedules well in advance, and the rules engine enforces minimum hours, rest periods, and advance-notice requirements alongside the demand target."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Reduction in overstaffed hours"
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Reduction in understaffed peaks"
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Typical annual labor savings"
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Forecast accuracy after 90 days"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "Stop scheduling from last week’s template.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster turns your demand signals into schedules that fit the work. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is demand-driven scheduling?",
+        "a": "Demand-driven scheduling builds the schedule from the work that actually needs doing, rather than replicating a previous week. Blue Roster takes your demand signals — production volume, patient census, order throughput, appointment load — and calculates required coverage hour by hour, then staffs against that target within your rules."
+      },
+      {
+        "q": "What data does Blue Roster need to forecast demand?",
+        "a": "Historical volume for the operation is enough to start, and accuracy improves as the system observes your actual cycles. Many operations also feed in forward-looking signals such as production plans or booked appointments, which sharpens the forecast for known peaks."
+      },
+      {
+        "q": "How is this different from other scheduling tools?",
+        "a": "Most scheduling platforms are excellent at recording and distributing a schedule someone has already decided. Demand matching decides the shape of the schedule itself. Blue Roster is one of the few platforms that combines demand-driven scheduling with a rules engine, certification tracking, and a real-time coverage map in a single system rather than across several."
+      },
+      {
+        "q": "Does demand matching mean unpredictable hours for employees?",
+        "a": "No — predictability is a design constraint, not a casualty. Demand patterns are usually stable enough to publish schedules well in advance, and the rules engine enforces minimum hours, rest periods, and advance-notice requirements alongside the demand target."
+      }
+    ]
+  },
+  {
+    "slug": "integrations",
+    "name": "Integrations",
+    "title": "Scheduling Integrations Software | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "Scheduling that connects to the systems you already run. Hours, roles, and records stay in sync with payroll, HRIS, and time clocks.",
+    "h1": "Payroll, HRIS and Time Clock Integrations",
+    "lede": "The schedule is only useful if it agrees with payroll, the HRIS, and the clock on the wall. Blue Roster connects to the systems you already run.",
+    "group": "Runs the whole operation",
+    "blurb": "Works with the tools you already run.",
+    "image": "92f0db_26a17546a4ca41f6919853b53b674c5e~mv2.png",
+    "imageAlt": "A manager stands at a desk with two monitors while a colleague works at a computer in the office behind him.",
+    "sections": [
+      {
+        "h2": "Four systems, four versions of the same person.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The HRIS knows they were hired in March. The time clock knows they badged in at 5:52. Payroll knows what they were paid. The schedule knows none of it, so someone re-keys the overlap every week — and every re-keying is a chance for the four systems to disagree about something that matters, like whether a certification is current or how many hours a person has already worked."
+          }
+        ]
+      },
+      {
+        "h2": "Connected to what you already run",
+        "steps": [
+          {
+            "title": "Payroll",
+            "body": "Scheduled and worked hours, overtime classification and premium time flow to payroll without a manual export, so the hours you scheduled and the hours you pay are the same figure."
+          },
+          {
+            "title": "HRIS",
+            "body": "Employee records, roles, employment status and departmental structure stay current from your system of record. A new hire or a departure does not need entering twice."
+          },
+          {
+            "title": "Time clocks",
+            "body": "Actual clock-in and clock-out data comes back into the schedule, so projected hours reflect what really happened rather than what was planned."
+          },
+          {
+            "title": "Open API",
+            "body": "Where a purpose-built connector does not exist, the API lets your team connect Blue Roster to the rest of the stack directly."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when the systems agree",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "What systems does Blue Roster integrate with?",
+            "a": "Blue Roster connects to payroll, HRIS and timekeeping systems, and exposes an API for anything else in your stack. The right answer for a specific system is worth confirming on a demo, since the integration path depends on what that system exposes."
+          },
+          {
+            "q": "Why does scheduling need to connect to payroll?",
+            "a": "Because otherwise the hours are entered twice and reconciled by hand. When scheduled hours, overtime classification and premium time flow through automatically, the hours you scheduled and the hours you pay stay the same number, and the weekly reconciliation stops being someone’s job."
+          },
+          {
+            "q": "Does Blue Roster read actual clock-in data?",
+            "a": "Yes, where a time clock integration is in place. This matters more than it sounds: projected weekly hours based on the plan can differ from reality by the time Thursday arrives, and overtime decisions made on planned hours alone are made on stale information."
+          },
+          {
+            "q": "How long does integration setup take?",
+            "a": "Most operations are running in about a day, including integrations with common systems. More unusual configurations take longer and are worth scoping on a call rather than estimating in the abstract."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Open connection to your stack"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "One version of the truth.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster fits the systems you already run, and what the integration would look like for your stack. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What systems does Blue Roster integrate with?",
+        "a": "Blue Roster connects to payroll, HRIS and timekeeping systems, and exposes an API for anything else in your stack. The right answer for a specific system is worth confirming on a demo, since the integration path depends on what that system exposes."
+      },
+      {
+        "q": "Why does scheduling need to connect to payroll?",
+        "a": "Because otherwise the hours are entered twice and reconciled by hand. When scheduled hours, overtime classification and premium time flow through automatically, the hours you scheduled and the hours you pay stay the same number, and the weekly reconciliation stops being someone’s job."
+      },
+      {
+        "q": "Does Blue Roster read actual clock-in data?",
+        "a": "Yes, where a time clock integration is in place. This matters more than it sounds: projected weekly hours based on the plan can differ from reality by the time Thursday arrives, and overtime decisions made on planned hours alone are made on stale information."
+      },
+      {
+        "q": "How long does integration setup take?",
+        "a": "Most operations are running in about a day, including integrations with common systems. More unusual configurations take longer and are worth scoping on a call rather than estimating in the abstract."
+      }
+    ]
+  },
+  {
+    "slug": "labor-compliance",
+    "name": "Labor Compliance",
+    "title": "Labor Compliance Software | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "Rules checked before the shift, not after the audit. Blue Roster enforces breaks, rest, and overtime limits as the schedule is built.",
+    "h1": "Stay Compliant, Automatically",
+    "lede": "Break rules, rest periods, advance notice and hour caps enforced while the schedule is built — not discovered in an audit six months later.",
+    "group": "Who's certified?",
+    "blurb": "Rules checked before the shift, not after the audit.",
+    "image": "92f0db_bbea9a442c384f5881a788455e7f2b5c~mv2.png",
+    "imageAlt": "A manager holding a folder of papers stands at a desk with a computer in a bright office.",
+    "sections": [
+      {
+        "h2": "Compliance is checked by whoever happens to remember the rule.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Predictive scheduling ordinances, break requirements, minimum rest between shifts, hour caps in a union agreement — the rules are knowable, but they live in a manager’s head and get applied under time pressure. One missed rest period is a small thing. A pattern of them, discovered later with no record of who approved what, is not."
+          }
+        ]
+      },
+      {
+        "h2": "Rules that enforce themselves",
+        "steps": [
+          {
+            "title": "Your rules, configured once",
+            "body": "Break requirements, minimum rest between shifts, daily and weekly hour caps, advance-notice windows and seniority provisions are entered once and applied to every schedule after that."
+          },
+          {
+            "title": "Enforced at the point of scheduling",
+            "body": "A shift that would breach a rule is blocked or flagged as the schedule is built. Compliance stops being a review step and becomes a property of the schedule itself."
+          },
+          {
+            "title": "Exceptions require a decision",
+            "body": "When an exception is genuinely necessary, it routes to a supervisor for explicit approval and is recorded with who approved it and when. Nothing gets waived silently."
+          },
+          {
+            "title": "An audit trail that already exists",
+            "body": "Every assignment, change, approval and credential check is logged as it happens. When someone asks for records, you retrieve them rather than reconstruct them."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when the rules are in the system",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "How does scheduling software help with labor law compliance?",
+            "a": "By moving the rules from human memory into the system that builds the schedule. Blue Roster holds your break requirements, rest periods, hour caps and advance-notice windows as configured rules and applies them to every assignment as it is made, so a non-compliant shift is prevented rather than detected later."
+          },
+          {
+            "q": "Does Blue Roster support predictive scheduling ordinances?",
+            "a": "Yes. Advance-notice requirements are configurable, and the system flags schedule changes made inside the notice window so you can see the exposure before publishing. Because every change is timestamped, you also have the record these ordinances typically require."
+          },
+          {
+            "q": "What happens when we genuinely need to break a rule?",
+            "a": "Operations have real emergencies, so the system does not simply refuse. Exceptions route to a supervisor for explicit approval and are logged with the approver, the timestamp and the reason. The distinction that matters in an audit is between a documented decision and an untracked one."
+          },
+          {
+            "q": "Can we prove compliance if we are audited?",
+            "a": "Every assignment, swap, approval and certification check is recorded as it happens, so records are retrieved rather than reconstructed. This is usually the difference between an audit that takes an afternoon and one that consumes a week of someone’s time."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Typical setup time"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "Walk into an audit and feel nothing.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster turns your labor rules into constraints the schedule cannot violate. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How does scheduling software help with labor law compliance?",
+        "a": "By moving the rules from human memory into the system that builds the schedule. Blue Roster holds your break requirements, rest periods, hour caps and advance-notice windows as configured rules and applies them to every assignment as it is made, so a non-compliant shift is prevented rather than detected later."
+      },
+      {
+        "q": "Does Blue Roster support predictive scheduling ordinances?",
+        "a": "Yes. Advance-notice requirements are configurable, and the system flags schedule changes made inside the notice window so you can see the exposure before publishing. Because every change is timestamped, you also have the record these ordinances typically require."
+      },
+      {
+        "q": "What happens when we genuinely need to break a rule?",
+        "a": "Operations have real emergencies, so the system does not simply refuse. Exceptions route to a supervisor for explicit approval and are logged with the approver, the timestamp and the reason. The distinction that matters in an audit is between a documented decision and an untracked one."
+      },
+      {
+        "q": "Can we prove compliance if we are audited?",
+        "a": "Every assignment, swap, approval and certification check is recorded as it happens, so records are retrieved rather than reconstructed. This is usually the difference between an audit that takes an afternoon and one that consumes a week of someone’s time."
+      }
+    ]
+  },
+  {
+    "slug": "mobile-app",
+    "name": "Mobile Access",
+    "title": "Shift Scheduling Mobile App | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "No download required. The schedule runs in any browser, phone included, for swaps, open shifts, and time off.",
+    "h1": "Scheduling in Their Pocket",
+    "lede": "Schedules, swaps, open shifts and time-off requests from any phone. Web-based, so there is nothing to download and nothing to keep updated.",
+    "group": "Who's available?",
+    "blurb": "The schedule lives in everyone's pocket.",
+    "image": "92f0db_6be722413c454c75909f9d0515127ac2~mv2.png",
+    "imageAlt": "Warehouse workers in high-visibility vests walk the aisles of a distribution center with a cart.",
+    "sections": [
+      {
+        "h2": "The schedule is on a wall your team is not standing at.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A printed grid in the break room works only for people already at the building. Everyone else texts a supervisor to ask what they are working, which turns a question anyone could answer into an interruption someone has to handle. And when the schedule changes, the printed version is wrong from the moment it changes — but it stays on the wall."
+          }
+        ]
+      },
+      {
+        "h2": "Built for people who are not at a desk",
+        "steps": [
+          {
+            "title": "Nothing to install",
+            "body": "Blue Roster runs in the browser on any phone, tablet or computer. Employees open a link and set a password once — no app store, no device policy, no rollout."
+          },
+          {
+            "title": "Their schedule, always current",
+            "body": "Shifts, hours, location and supervisor, updated the moment anything changes. The question of whether you are looking at the current version does not arise."
+          },
+          {
+            "title": "Act, not just look",
+            "body": "Accept an open shift, request a swap, submit time off, update availability — all from the phone, all validated against your rules before anything takes effect."
+          },
+          {
+            "title": "Notifications that matter",
+            "body": "Open shifts, approved requests and schedule changes reach people directly, instead of depending on a group text or a noticeboard."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when everyone has the schedule",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "Do employees need to download an app?",
+            "a": "No. Blue Roster is web-based and works from any device with a browser. Employees open a link, set a password once, and can view their schedule, accept open shifts, request time off and swap shifts. For a frontline workforce this removes the rollout problem entirely — there is no app store step, no device policy, and nothing to keep updated."
+          },
+          {
+            "q": "What can employees do from their phone?",
+            "a": "View their schedule with hours, location and supervisor; accept open shifts and overtime; request and track time off; update availability; and request or accept shift swaps. Every action is validated against your rules before it takes effect, so self-service does not become a coverage risk."
+          },
+          {
+            "q": "How do employees find out about schedule changes?",
+            "a": "Changes reach people through notifications rather than depending on someone checking a noticeboard or a group text reaching everyone. The schedule they see is the current one by construction, not a printed version that became wrong at some point."
+          },
+          {
+            "q": "Does it work for employees without a company device?",
+            "a": "Yes. Because it runs in a standard browser, it works on personal phones without requiring device management or a company-issued device — which is usually the practical requirement for a deskless workforce."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "stat",
+            "value": "78%",
+            "label": "of swaps without a supervisor"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "The schedule, where your team actually is.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster puts schedules, swaps and open shifts on every phone with nothing to install. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do employees need to download an app?",
+        "a": "No. Blue Roster is web-based and works from any device with a browser. Employees open a link, set a password once, and can view their schedule, accept open shifts, request time off and swap shifts. For a frontline workforce this removes the rollout problem entirely — there is no app store step, no device policy, and nothing to keep updated."
+      },
+      {
+        "q": "What can employees do from their phone?",
+        "a": "View their schedule with hours, location and supervisor; accept open shifts and overtime; request and track time off; update availability; and request or accept shift swaps. Every action is validated against your rules before it takes effect, so self-service does not become a coverage risk."
+      },
+      {
+        "q": "How do employees find out about schedule changes?",
+        "a": "Changes reach people through notifications rather than depending on someone checking a noticeboard or a group text reaching everyone. The schedule they see is the current one by construction, not a printed version that became wrong at some point."
+      },
+      {
+        "q": "Does it work for employees without a company device?",
+        "a": "Yes. Because it runs in a standard browser, it works on personal phones without requiring device management or a company-issued device — which is usually the practical requirement for a deskless workforce."
+      }
+    ]
+  },
+  {
+    "slug": "multi-site",
+    "name": "Multi-Site",
+    "title": "Multi-Site Scheduling Software | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "Every site, one view. Blue Roster shows coverage across locations without a separate schedule for each.",
+    "h1": "One View Across All Your Locations",
+    "lede": "Every site staffed, every gap visible, every certified person findable — without calling three managers to ask how their week looks.",
+    "group": "Runs the whole operation",
+    "blurb": "Every site, one view.",
+    "image": "92f0db_bd02bbd89dec44ddbb75760c0ef82743~mv2.png",
+    "imageAlt": "A manager holding a tablet looks out over a production floor from a mezzanine.",
+    "sections": [
+      {
+        "h2": "Three sites, three spreadsheets, no way to compare them.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Each location schedules itself, which works until it doesn’t. One site is short two certified operators while another has people under their hours twenty minutes away. Nobody sees both facts at once, so the short site pays a temp agency premium and the other absorbs the idle cost. The capacity existed. The visibility did not."
+          }
+        ]
+      },
+      {
+        "h2": "The whole operation, at once",
+        "steps": [
+          {
+            "title": "One coverage view",
+            "body": "Staffing against requirement for every site, department and shift in a single live picture. You see where you are thin without asking anyone."
+          },
+          {
+            "title": "Find capacity anywhere",
+            "body": "When a site is short, the search for a certified, available person can extend across locations rather than stopping at the site boundary."
+          },
+          {
+            "title": "Local rules, central visibility",
+            "body": "Each site keeps its own rules, agreements and requirements. What is shared is the view, not a forced standardization that ignores how the sites actually differ."
+          },
+          {
+            "title": "Compare like for like",
+            "body": "Because every site is scheduled in the same system, coverage, overtime and gap patterns can be read across locations instead of assembled from four different spreadsheets."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when you can see all of it",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "How does Blue Roster handle multiple locations?",
+            "a": "Every site is scheduled in the same system, so staffing against requirement is visible for all of them in one live view. Each location keeps its own rules and requirements; what becomes shared is visibility, not a forced uniformity that ignores real differences between sites."
+          },
+          {
+            "q": "Can employees be scheduled across more than one site?",
+            "a": "Yes, where your rules allow it. When a location is short, the search for a certified and available person can extend to nearby sites rather than stopping at the site boundary — which is often where the capacity to solve the problem already is."
+          },
+          {
+            "q": "Do all our locations have to follow the same rules?",
+            "a": "No. Rules are configured per site, which matters when locations sit under different agreements, jurisdictions or certification requirements. A single rule set imposed across genuinely different operations tends to be either too loose to protect anything or too tight to schedule around."
+          },
+          {
+            "q": "Can we compare performance across sites?",
+            "a": "Because every location is scheduled in the same system, coverage rates, overtime patterns and gap frequency are directly comparable rather than assembled from separate spreadsheets with different conventions."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "stat",
+            "value": "Under 5 minutes",
+            "label": "to fill a shift"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "Stop calling three managers to see one picture.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster puts every location in a single live coverage view. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How does Blue Roster handle multiple locations?",
+        "a": "Every site is scheduled in the same system, so staffing against requirement is visible for all of them in one live view. Each location keeps its own rules and requirements; what becomes shared is visibility, not a forced uniformity that ignores real differences between sites."
+      },
+      {
+        "q": "Can employees be scheduled across more than one site?",
+        "a": "Yes, where your rules allow it. When a location is short, the search for a certified and available person can extend to nearby sites rather than stopping at the site boundary — which is often where the capacity to solve the problem already is."
+      },
+      {
+        "q": "Do all our locations have to follow the same rules?",
+        "a": "No. Rules are configured per site, which matters when locations sit under different agreements, jurisdictions or certification requirements. A single rule set imposed across genuinely different operations tends to be either too loose to protect anything or too tight to schedule around."
+      },
+      {
+        "q": "Can we compare performance across sites?",
+        "a": "Because every location is scheduled in the same system, coverage rates, overtime patterns and gap frequency are directly comparable rather than assembled from separate spreadsheets with different conventions."
+      }
+    ]
+  },
+  {
+    "slug": "overtime-costs",
+    "name": "Overtime Control",
+    "title": "Overtime Cost Software | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "Overtime goes where your rules say it should. Blue Roster flags who is already over OT before the shift is offered.",
+    "h1": "Cut Overtime Costs Automatically",
+    "lede": "Overtime isn't a payroll problem. It's a scheduling problem. Blue Roster flags it before it happens and distributes hours fairly across your qualified team.",
+    "group": "Who's already over OT?",
+    "blurb": "Overtime goes where it should, not to whoever answers first.",
+    "image": "92f0db_4bec3ea9bf5f44dda982ddd9d84b5811~mv2.png",
+    "imageAlt": "A supervisor uses a wall-mounted touchscreen while two workers walk through the plant behind him.",
+    "sections": [
+      {
+        "h2": "You find out about overtime when it's already paid for.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Schedules get built in spreadsheets. Someone covers an extra shift. Another picks up a call-out. By Friday three people crossed 40 hours and nobody noticed until payroll ran. The cost is real — and so is the resentment when the same names always get the hours, and the same names never do."
+          }
+        ]
+      },
+      {
+        "h2": "Overtime becomes a decision, not a surprise",
+        "steps": [
+          {
+            "title": "Projected hours, live",
+            "body": "Every assignment updates the employee's projected weekly total as you build the schedule. You see who's approaching 40 hours before you commit the shift — not after payroll closes."
+          },
+          {
+            "title": "Threshold alerts",
+            "body": "Set weekly caps, daily limits, and department budgets. The system blocks or flags any assignment that would breach them, and routes exceptions to a supervisor for explicit approval."
+          },
+          {
+            "title": "Qualified alternates",
+            "body": "When someone would go into overtime, Blue Roster surfaces certified team members who still have regular hours available — so coverage never depends on paying premium rates by default."
+          },
+          {
+            "title": "Fair distribution",
+            "body": "Accumulated overtime is tracked per person and balanced across the period, respecting seniority rules where they apply. Everyone can see how hours were allocated."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when scheduling knows the rules",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "How does scheduling software reduce overtime costs?",
+            "a": "Most overtime is created at the scheduling stage, not the payroll stage. Blue Roster calculates projected weekly hours as the schedule is built, flags assignments that would push someone into overtime, and suggests qualified alternates with regular hours available. Overtime becomes deliberate rather than discovered."
+          },
+          {
+            "q": "Can I set overtime limits per employee or department?",
+            "a": "Yes. The rules engine supports weekly and daily hour caps, department-level overtime budgets, and per-employee thresholds. Rules are enforced when the schedule is created, and any exception requires supervisor approval that is logged for audit."
+          },
+          {
+            "q": "How does Blue Roster distribute overtime fairly?",
+            "a": "The system tracks accumulated overtime per employee and offers open shifts in an order that balances the distribution, respecting seniority rules where they apply. Employees can see how hours were allocated, which removes the perception that overtime goes to favorites."
+          },
+          {
+            "q": "How is Active Scheduling different from a shift calendar?",
+            "a": "Active Scheduling checks who's certified, who's available, and who's already over overtime before a shift is offered. A shift calendar only records who is already on the schedule."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Average reduction in unplanned overtime"
+          },
+          {
+            "type": "stat",
+            "value": "4.5 hours",
+            "label": "saved per week"
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Typical annual savings, 100-person site"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "Stop paying for overtime you didn't plan.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster builds schedules that respect your hour rules automatically. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How does scheduling software reduce overtime costs?",
+        "a": "Most overtime is created at the scheduling stage, not the payroll stage. Blue Roster calculates projected weekly hours as the schedule is built, flags assignments that would push someone into overtime, and suggests qualified alternates with regular hours available. Overtime becomes deliberate rather than discovered."
+      },
+      {
+        "q": "Can I set overtime limits per employee or department?",
+        "a": "Yes. The rules engine supports weekly and daily hour caps, department-level overtime budgets, and per-employee thresholds. Rules are enforced when the schedule is created, and any exception requires supervisor approval that is logged for audit."
+      },
+      {
+        "q": "How does Blue Roster distribute overtime fairly?",
+        "a": "The system tracks accumulated overtime per employee and offers open shifts in an order that balances the distribution, respecting seniority rules where they apply. Employees can see how hours were allocated, which removes the perception that overtime goes to favorites."
+      },
+      {
+        "q": "How is Active Scheduling different from a shift calendar?",
+        "a": "Active Scheduling checks who's certified, who's available, and who's already over overtime before a shift is offered. A shift calendar only records who is already on the schedule."
+      }
+    ]
+  },
+  {
+    "slug": "retention",
+    "name": "Retention",
+    "title": "Shift Retention Software | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "Fair schedules keep good people. Blue Roster spreads overtime by your rules instead of whoever answers first.",
+    "h1": "Boost Retention with Fair, Predictable Schedules",
+    "lede": "People rarely quit over the work. They quit over not knowing when they work, and over watching the same names get the good shifts.",
+    "group": "Who's already over OT?",
+    "blurb": "Fair schedules keep good people.",
+    "image": "92f0db_b4c8a1a8255a4a019131cbf486147a0f~mv2.png",
+    "imageAlt": "Two employees talk at a table in a bright break area next to the production floor.",
+    "sections": [
+      {
+        "h2": "The schedule is the job, as far as your team is concerned.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A schedule posted three days out means someone cannot arrange childcare, cannot commit to a class, cannot plan anything. And when overtime and desirable shifts appear to go to whoever the supervisor thought of first, the fairness question becomes corrosive whether or not it is accurate. Both of these are scheduling problems, and both show up later as turnover."
+          }
+        ]
+      },
+      {
+        "h2": "Fairness you can point at",
+        "steps": [
+          {
+            "title": "Publish further ahead",
+            "body": "Because the schedule is generated rather than assembled by hand, it can be produced and published weeks out instead of days. Predictability stops competing with manager time."
+          },
+          {
+            "title": "Hours allocated by rule",
+            "body": "Overtime and open shifts are offered in an order set by your rules — accumulated hours, seniority, cost — not by who came to mind first. The logic is the same for everyone."
+          },
+          {
+            "title": "Visible to the person affected",
+            "body": "Employees can see their upcoming shifts, their hours, and how open shifts were offered. Transparency does most of the work that arguing about fairness otherwise requires."
+          },
+          {
+            "title": "Real input without chaos",
+            "body": "Availability, time-off requests and shift swaps go through the system with rules already applied, so giving people flexibility does not cost you coverage or compliance."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when the schedule is predictable",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "How does scheduling affect employee turnover?",
+            "a": "Schedule unpredictability and perceived unfairness are among the most common reasons frontline employees leave, because both affect life outside work directly. Short-notice schedules make it impossible to plan around, and opaque allocation of overtime or desirable shifts erodes trust even when the allocation is reasonable."
+          },
+          {
+            "q": "How far in advance can we publish schedules?",
+            "a": "That depends on how far ahead your demand is knowable, but the usual constraint is manager time rather than information. Because Blue Roster generates the schedule instead of requiring it to be assembled manually, most operations can move from a few days of notice to two to four weeks."
+          },
+          {
+            "q": "How does Blue Roster make shift allocation fair?",
+            "a": "Open shifts and overtime are offered in an order defined by your rules — accumulated hours, seniority, cost, certification — and every offer is recorded. Fairness becomes a property of the process rather than a claim, and employees can see how the allocation was made."
+          },
+          {
+            "q": "Will giving employees more flexibility hurt coverage?",
+            "a": "Not when the flexibility runs through the rules. Availability, time-off requests and swaps are all validated against certification, hour and coverage requirements before they take effect, so an employee-initiated change cannot silently create a gap or a violation."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "stat",
+            "value": "78%",
+            "label": "of swaps without a supervisor"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "Turnover starts with the schedule.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster makes schedules predictable enough to plan a life around, and fair in a way you can demonstrate. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How does scheduling affect employee turnover?",
+        "a": "Schedule unpredictability and perceived unfairness are among the most common reasons frontline employees leave, because both affect life outside work directly. Short-notice schedules make it impossible to plan around, and opaque allocation of overtime or desirable shifts erodes trust even when the allocation is reasonable."
+      },
+      {
+        "q": "How far in advance can we publish schedules?",
+        "a": "That depends on how far ahead your demand is knowable, but the usual constraint is manager time rather than information. Because Blue Roster generates the schedule instead of requiring it to be assembled manually, most operations can move from a few days of notice to two to four weeks."
+      },
+      {
+        "q": "How does Blue Roster make shift allocation fair?",
+        "a": "Open shifts and overtime are offered in an order defined by your rules — accumulated hours, seniority, cost, certification — and every offer is recorded. Fairness becomes a property of the process rather than a claim, and employees can see how the allocation was made."
+      },
+      {
+        "q": "Will giving employees more flexibility hurt coverage?",
+        "a": "Not when the flexibility runs through the rules. Availability, time-off requests and swaps are all validated against certification, hour and coverage requirements before they take effect, so an employee-initiated change cannot silently create a gap or a violation."
+      }
+    ]
+  },
+  {
+    "slug": "schedule-builder",
+    "name": "Schedule Builder",
+    "title": "Schedule Builder Software | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "Build the week from demand, certifications, and overtime rules. Blue Roster keeps the schedule compliant as you adjust it.",
+    "h1": "Build Schedules in Minutes, Not Hours",
+    "lede": "Your managers should be running the operation, not rebuilding a spreadsheet every Thursday. Blue Roster generates the schedule; you review and adjust.",
+    "group": "Runs the whole operation",
+    "blurb": "Build the week in minutes, not afternoons.",
+    "image": "92f0db_acffd5c9920e4d53bd1e99950db5a1bf~mv2.png",
+    "imageAlt": "A scheduler works at a computer in an office with windows overlooking the production floor.",
+    "sections": [
+      {
+        "h2": "Four and a half hours a week, every week, forever.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The schedule gets built the same way it did five years ago: last week’s grid, copied, then patched. Someone changed availability. Two certifications lapsed. Three people already hit their hours. Every one of those is a manual check, and every missed check surfaces later as a gap, a violation, or an overtime line nobody approved."
+          }
+        ]
+      },
+      {
+        "h2": "From blank grid to working schedule",
+        "steps": [
+          {
+            "title": "Start from demand, not last week",
+            "body": "The system builds against the coverage you actually need for the period, so the first draft already reflects volume, not habit."
+          },
+          {
+            "title": "Rules applied as it builds",
+            "body": "Certifications, hour caps, rest periods, seniority and overtime limits are enforced while the schedule is generated, not caught in review afterward."
+          },
+          {
+            "title": "Adjust without breaking things",
+            "body": "Move a shift and the system revalidates instantly. If a change creates a violation or an overtime cost, you know before you publish."
+          },
+          {
+            "title": "Publish once, everywhere",
+            "body": "The moment it is published, every employee sees their shifts on any device. No printed grid, no version confusion, no group text."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when the first draft writes itself",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "How long does it take to build a schedule with Blue Roster?",
+            "a": "Most operations generate a full period schedule in a few minutes and spend the rest of the time reviewing and adjusting. The system produces the first draft against your demand targets and rules; managers refine the exceptions rather than assembling the whole grid by hand."
+          },
+          {
+            "q": "Can I still make manual changes to an automated schedule?",
+            "a": "Yes. The generated schedule is a starting point, not a locked output. You can move, add, or remove any shift. Each change is revalidated against your rules immediately, so you see straight away if it creates a certification gap, a rest violation, or unplanned overtime."
+          },
+          {
+            "q": "What does Blue Roster need in order to build a schedule?",
+            "a": "Your jobs, locations, roles, and rules, plus employee records with their skills, certifications, and availability. Setup is usually completed in about a day with help from the onboarding team, and the schedule quality improves as the system observes your actual demand patterns."
+          },
+          {
+            "q": "How is this different from a scheduling template or spreadsheet?",
+            "a": "A template stores a layout; it cannot tell you that someone’s forklift certification expired on Tuesday or that a swap pushed a person past forty hours. Blue Roster builds the schedule from demand and enforces your rules while it does, so the checks that consume manager hours happen automatically."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "stat",
+            "value": "4.5 hours",
+            "label": "saved per week"
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Of the schedule generated automatically"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Typical setup time"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "Get your Thursday afternoon back.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster builds a compliant, fully staffed schedule from your demand and your rules. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How long does it take to build a schedule with Blue Roster?",
+        "a": "Most operations generate a full period schedule in a few minutes and spend the rest of the time reviewing and adjusting. The system produces the first draft against your demand targets and rules; managers refine the exceptions rather than assembling the whole grid by hand."
+      },
+      {
+        "q": "Can I still make manual changes to an automated schedule?",
+        "a": "Yes. The generated schedule is a starting point, not a locked output. You can move, add, or remove any shift. Each change is revalidated against your rules immediately, so you see straight away if it creates a certification gap, a rest violation, or unplanned overtime."
+      },
+      {
+        "q": "What does Blue Roster need in order to build a schedule?",
+        "a": "Your jobs, locations, roles, and rules, plus employee records with their skills, certifications, and availability. Setup is usually completed in about a day with help from the onboarding team, and the schedule quality improves as the system observes your actual demand patterns."
+      },
+      {
+        "q": "How is this different from a scheduling template or spreadsheet?",
+        "a": "A template stores a layout; it cannot tell you that someone’s forklift certification expired on Tuesday or that a swap pushed a person past forty hours. Blue Roster builds the schedule from demand and enforces your rules while it does, so the checks that consume manager hours happen automatically."
+      }
+    ]
+  },
+  {
+    "slug": "shift-swaps",
+    "name": "Shift Swaps",
+    "title": "Shift Swap Software | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "Shift swaps that follow your rules. Blue Roster checks certification, availability, and overtime before a swap is approved.",
+    "h1": "Shift Swaps Without the Headache",
+    "lede": "Employees trade shifts in the app. The system checks certifications, hours, and cost before anything is approved — so flexibility never becomes a compliance problem.",
+    "group": "Who's available?",
+    "blurb": "Swaps that approve themselves when the rules allow.",
+    "image": "92f0db_42df71500389481b99690df3cd64418a~mv2.png",
+    "imageAlt": "Two coworkers look at a phone together on the plant floor while another worker walks past.",
+    "sections": [
+      {
+        "h2": "Every swap request lands in a supervisor’s text thread.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Someone needs Thursday off. They text five coworkers, one says yes, and the supervisor finds out at 6am when the wrong person shows up. Or nobody tells anyone. Manual swaps create double-bookings, uncertified coverage, and overtime nobody approved — and they consume the exact hours your supervisors should spend on the floor."
+          }
+        ]
+      },
+      {
+        "h2": "Flexibility your rules can live with",
+        "steps": [
+          {
+            "title": "Employee-initiated, in the app",
+            "body": "Team members post a shift or request a trade from their phone. Eligible coworkers see it immediately — no group texts, no phone tree, no supervisor as switchboard."
+          },
+          {
+            "title": "Automatic rule validation",
+            "body": "Before a swap can complete, the system verifies certifications for the role, weekly hour totals, rest requirements, and overtime cost. Ineligible trades never reach a supervisor."
+          },
+          {
+            "title": "Instant or reviewed approval",
+            "body": "Swaps that pass every rule can approve themselves. Anything that touches cost or an exception routes to the supervisor with the full context attached — no digging required."
+          },
+          {
+            "title": "One source of truth",
+            "body": "The moment a swap completes, the schedule updates everywhere: manager view, employee app, and coverage map. Nobody works from a stale version."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when the rules do the checking",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "How does automated shift swapping work?",
+            "a": "An employee posts a shift or requests a trade in the mobile app. Blue Roster identifies coworkers who are certified for the role, available, and would not exceed hour limits, then offers the shift to them. When someone accepts, the system validates every rule again before finalizing and updating the schedule for everyone."
+          },
+          {
+            "q": "Can employees swap shifts without manager approval?",
+            "a": "That is configurable. Many operations allow swaps to auto-approve when every rule passes — certification, hours, rest periods, and cost — and require supervisor review only for exceptions. Others route every swap for approval. Both paths keep a full audit trail."
+          },
+          {
+            "q": "How do you prevent uncertified employees from picking up shifts?",
+            "a": "Certifications are attached to each role and to each employee record with expiry dates. A shift requiring a specific certification is only ever offered to employees who currently hold it. An expired credential removes eligibility automatically, without anyone having to remember."
+          },
+          {
+            "q": "Does shift swapping create overtime?",
+            "a": "Not silently. Every proposed swap is evaluated against the accepting employee’s projected weekly hours. If the trade would push them into overtime, the system flags the cost and either blocks it or routes it for explicit approval, depending on your rules."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "stat",
+            "value": "Under 5 minutes",
+            "label": "to fill a shift"
+          },
+          {
+            "type": "stat",
+            "value": "78%",
+            "label": "of swaps without a supervisor"
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Fewer double-booking conflicts"
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "Swaps validated against certifications"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "Give your team flexibility. Keep your rules.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster turns shift swapping into a self-service process your supervisors never have to referee. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How does automated shift swapping work?",
+        "a": "An employee posts a shift or requests a trade in the mobile app. Blue Roster identifies coworkers who are certified for the role, available, and would not exceed hour limits, then offers the shift to them. When someone accepts, the system validates every rule again before finalizing and updating the schedule for everyone."
+      },
+      {
+        "q": "Can employees swap shifts without manager approval?",
+        "a": "That is configurable. Many operations allow swaps to auto-approve when every rule passes — certification, hours, rest periods, and cost — and require supervisor review only for exceptions. Others route every swap for approval. Both paths keep a full audit trail."
+      },
+      {
+        "q": "How do you prevent uncertified employees from picking up shifts?",
+        "a": "Certifications are attached to each role and to each employee record with expiry dates. A shift requiring a specific certification is only ever offered to employees who currently hold it. An expired credential removes eligibility automatically, without anyone having to remember."
+      },
+      {
+        "q": "Does shift swapping create overtime?",
+        "a": "Not silently. Every proposed swap is evaluated against the accepting employee’s projected weekly hours. If the trade would push them into overtime, the system flags the cost and either blocks it or routes it for explicit approval, depending on your rules."
+      }
+    ]
+  },
+  {
+    "slug": "skills-certifications",
+    "name": "Skills & Certifications",
+    "title": "Certification Tracking for Shift Work | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "Expired licenses never make the schedule. Blue Roster tracks skills and certifications and blocks assignments that are not qualified.",
+    "h1": "Schedule by Skill and Certification",
+    "lede": "Licenses, certifications and skills tracked with expiry dates and checked on every single assignment — so an expired credential removes eligibility before it becomes a problem.",
+    "group": "Who's certified?",
+    "blurb": "Expired licenses never make the schedule.",
+    "image": "92f0db_29bd219525cf4221ac5eda49cc2c541d~mv2.png",
+    "imageAlt": "A supervisor in a safety vest checks equipment with a technician on the shop floor.",
+    "sections": [
+      {
+        "h2": "The certification expired in March. The spreadsheet still says current.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "RN licenses, BLS, ACLS, forklift certifications, OSHA training, equipment sign-offs — all tracked somewhere, usually a spreadsheet someone updates when they remember. The gap between when a credential lapses and when anyone notices is where the real risk lives, because in that window the schedule keeps assigning that person to work they are no longer qualified to do."
+          }
+        ]
+      },
+      {
+        "h2": "Qualification as a property of the schedule",
+        "steps": [
+          {
+            "title": "Credentials with expiry dates",
+            "body": "Each employee record holds the licenses, certifications and skills they carry, and when each one lapses. The date is data, not a note someone has to act on."
+          },
+          {
+            "title": "Requirements attached to roles",
+            "body": "Each role carries what it requires. The match between person and shift is made against those requirements rather than against someone’s recollection of who can do what."
+          },
+          {
+            "title": "Expiry removes eligibility automatically",
+            "body": "When a credential lapses, that person simply stops being offered shifts requiring it. No reminder to miss, no window where the schedule assigns work that is no longer permitted."
+          },
+          {
+            "title": "Renewal visible before it bites",
+            "body": "Upcoming expirations are visible far enough ahead to arrange renewal, so credentials get renewed on a plan instead of discovered lapsed on a Tuesday."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when the system knows who is qualified",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "How does Blue Roster track certifications?",
+            "a": "Each employee record holds the certifications, licenses and skills that person carries, along with the expiry date for each. Each role carries the credentials it requires. Assignments are validated against both, so qualification is checked by the system rather than remembered by a person."
+          },
+          {
+            "q": "What happens when a certification expires?",
+            "a": "The person stops being eligible for shifts requiring that credential, automatically and on the date. This is the part a spreadsheet cannot do: the risk window is not the expiry itself but the days or weeks between lapsing and anyone noticing, and that window closes to zero."
+          },
+          {
+            "q": "Which certifications can be tracked?",
+            "a": "Any credential you define, including RN licenses, BLS, ACLS, OSHA training, forklift and equipment certifications, and internal sign-offs specific to your operation. The system does not distinguish between regulatory and internal requirements; both are rules about who may work a shift."
+          },
+          {
+            "q": "Can we produce a list of who is certified for what?",
+            "a": "Yes, in seconds, including the state of credentials on any given past shift. During an audit this is usually the difference between answering a question and reconstructing an answer."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "The right person, verified, on every shift.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster makes qualification a property of the schedule instead of a thing someone has to remember. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How does Blue Roster track certifications?",
+        "a": "Each employee record holds the certifications, licenses and skills that person carries, along with the expiry date for each. Each role carries the credentials it requires. Assignments are validated against both, so qualification is checked by the system rather than remembered by a person."
+      },
+      {
+        "q": "What happens when a certification expires?",
+        "a": "The person stops being eligible for shifts requiring that credential, automatically and on the date. This is the part a spreadsheet cannot do: the risk window is not the expiry itself but the days or weeks between lapsing and anyone noticing, and that window closes to zero."
+      },
+      {
+        "q": "Which certifications can be tracked?",
+        "a": "Any credential you define, including RN licenses, BLS, ACLS, OSHA training, forklift and equipment certifications, and internal sign-offs specific to your operation. The system does not distinguish between regulatory and internal requirements; both are rules about who may work a shift."
+      },
+      {
+        "q": "Can we produce a list of who is certified for what?",
+        "a": "Yes, in seconds, including the state of credentials on any given past shift. During an audit this is usually the difference between answering a question and reconstructing an answer."
+      }
+    ]
+  },
+  {
+    "slug": "team-communication",
+    "name": "Communication",
+    "title": "Team Scheduling Communication | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "The right message to the right people. Blue Roster replaces the group text with a message tied to the shift.",
+    "h1": "Keep Everyone in the Loop",
+    "lede": "Schedule changes, shift notes and requests in one place, attached to the shift they concern — instead of scattered across group texts nobody can search.",
+    "group": "Who's available?",
+    "blurb": "The right message to the right people. No group texts.",
+    "image": "92f0db_2640ab2f8bb64dd18363cafa14128348~mv2.png",
+    "imageAlt": "Two workers in coveralls talk on an open manufacturing floor.",
+    "sections": [
+      {
+        "h2": "The information exists. It is in someone’s text messages.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A handover note goes out by group text. A schedule change gets a phone call. A question about Thursday sits in a supervisor’s voicemail. Every one of these worked for the person who sent it, and none of them are findable by the person who needs them at 5am on Thursday — including the supervisor who sent them."
+          }
+        ]
+      },
+      {
+        "h2": "Communication attached to the work",
+        "steps": [
+          {
+            "title": "Notes on the shift itself",
+            "body": "Instructions, handover notes and context live on the shift they concern, so the person working it finds them without needing to have been on the right text thread."
+          },
+          {
+            "title": "Changes announce themselves",
+            "body": "When a shift moves or a request is approved, the people affected are notified. The supervisor stops being the distribution mechanism for their own decisions."
+          },
+          {
+            "title": "Questions in one channel",
+            "body": "Schedule questions come through the system rather than three different apps, so they get answered once and the answer stays attached to the thing it was about."
+          },
+          {
+            "title": "A record that persists",
+            "body": "Because communication sits with the schedule, the history is still there when someone asks what was agreed — including after the person who agreed it has moved on."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when it is all in one place",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "How does Blue Roster handle communication about schedules?",
+            "a": "Notes, instructions and questions live on the shift they concern rather than in a separate messaging app. Schedule changes and approvals notify the people affected automatically, so information reaches its audience without a supervisor manually distributing it."
+          },
+          {
+            "q": "Why not just use a group chat for schedule changes?",
+            "a": "Group chat works for broadcasting and fails at retrieval. The person who needs the handover note at 5am on Thursday needs it attached to Thursday’s shift, not buried in a thread from three weeks ago — and often needs to have been added to the right thread in the first place."
+          },
+          {
+            "q": "Do supervisors have to tell everyone when something changes?",
+            "a": "No. When a shift moves, a swap is approved, or an open shift is filled, the people affected are notified by the system. This removes a genuine daily cost, since manually notifying people is both time-consuming and the step most likely to be skipped when things are busy."
+          },
+          {
+            "q": "Is there a record of what was communicated?",
+            "a": "Yes. Because communication sits with the schedule rather than in personal message threads, the history remains available afterwards — including when the people involved have changed roles or left."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "stat",
+            "value": "4.5 hours",
+            "label": "saved per week"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "One place, instead of six.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster keeps schedule communication attached to the shifts it concerns. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How does Blue Roster handle communication about schedules?",
+        "a": "Notes, instructions and questions live on the shift they concern rather than in a separate messaging app. Schedule changes and approvals notify the people affected automatically, so information reaches its audience without a supervisor manually distributing it."
+      },
+      {
+        "q": "Why not just use a group chat for schedule changes?",
+        "a": "Group chat works for broadcasting and fails at retrieval. The person who needs the handover note at 5am on Thursday needs it attached to Thursday’s shift, not buried in a thread from three weeks ago — and often needs to have been added to the right thread in the first place."
+      },
+      {
+        "q": "Do supervisors have to tell everyone when something changes?",
+        "a": "No. When a shift moves, a swap is approved, or an open shift is filled, the people affected are notified by the system. This removes a genuine daily cost, since manually notifying people is both time-consuming and the step most likely to be skipped when things are busy."
+      },
+      {
+        "q": "Is there a record of what was communicated?",
+        "a": "Yes. Because communication sits with the schedule rather than in personal message threads, the history remains available afterwards — including when the people involved have changed roles or left."
+      }
+    ]
+  },
+  {
+    "slug": "time-off-requests",
+    "name": "Time Off",
+    "title": "Time Off Request Software | Blue Roster",
+    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
+    "meta": "Time off, approved without breaking coverage. Blue Roster checks the rules before a request is accepted.",
+    "h1": "Time Off Requests, Simplified",
+    "lede": "Requests come in through the app, get checked against coverage and balances automatically, and land on the schedule the moment they are approved.",
+    "group": "Who's available?",
+    "blurb": "Time off, approved without breaking coverage.",
+    "image": "92f0db_2de32e3479e34aa2a1db956ac4b3c56a~mv2.png",
+    "imageAlt": "An employee holding a tablet stands in a bright office while a coworker walks past.",
+    "sections": [
+      {
+        "h2": "The request was approved. The schedule never heard about it.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Someone asks for a Friday in an email. It gets a yes in a hallway. Three weeks later the schedule has them working, because the approval lived in an inbox and never reached the grid. Meanwhile nobody could tell, at the moment of saying yes, whether that Friday was already thin — so the answer was a guess either way."
+          }
+        ]
+      },
+      {
+        "h2": "One path from request to schedule",
+        "steps": [
+          {
+            "title": "Requested in the app",
+            "body": "Employees submit from their phone and see the status change. No forms, no email chains, no asking a supervisor whether the request was ever received."
+          },
+          {
+            "title": "Coverage checked before you answer",
+            "body": "When the request arrives, you can see what that day looks like — who else is off, where coverage would sit, whether the certifications on shift still hold. The answer stops being a guess."
+          },
+          {
+            "title": "Approval writes to the schedule",
+            "body": "An approved request is reflected on the schedule immediately and is accounted for the next time it is generated. The approval and the grid cannot drift apart."
+          },
+          {
+            "title": "Balances tracked automatically",
+            "body": "Accrued and used time is maintained as requests are approved, so both the employee and the manager are working from the same number."
+          }
+        ],
+        "faqs": [],
+        "blocks": []
+      },
+      {
+        "h2": "What changes when requests reach the schedule",
+        "steps": [],
+        "faqs": [
+          {
+            "q": "How does Blue Roster handle time-off requests?",
+            "a": "Employees submit requests from the mobile app and track the status there. The request reaches the manager with the coverage picture for those dates attached, and once approved it is written to the schedule immediately and accounted for in future schedule generation."
+          },
+          {
+            "q": "Can I see the coverage impact before approving a request?",
+            "a": "Yes, and this is the part that changes the decision. When the request opens, you see who else is already off, how coverage sits for those shifts, and whether required certifications would still be present. The approval becomes an informed decision rather than a hopeful one."
+          },
+          {
+            "q": "Does the system track PTO balances?",
+            "a": "Accrued and used balances are maintained as requests are approved, and both employee and manager see the same figure. This removes the common friction of someone believing they have days available that payroll has already counted."
+          },
+          {
+            "q": "What stops an approved request from being forgotten?",
+            "a": "The approval and the schedule are the same system rather than two systems that need reconciling. An approved day off is a fact the schedule knows about, so the failure mode of an approval sitting in an inbox while the grid schedules the person anyway cannot occur."
+          }
+        ],
+        "blocks": [
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "todo",
+            "text": "[Pendiente: stat sin fuente]"
+          },
+          {
+            "type": "stat",
+            "value": "4.5 hours",
+            "label": "saved per week"
+          },
+          {
+            "type": "p",
+            "text": "See how demand, rules, certifications, and real-time visibility work together."
+          }
+        ]
+      },
+      {
+        "h2": "Say yes without crossing your fingers.",
+        "steps": [],
+        "faqs": [],
+        "blocks": [
+          {
+            "type": "p",
+            "text": "See how Blue Roster puts coverage in front of you at the moment you approve, and writes the answer straight to the schedule. [Pendiente: duración de la demo]."
+          },
+          {
+            "type": "p",
+            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How does Blue Roster handle time-off requests?",
+        "a": "Employees submit requests from the mobile app and track the status there. The request reaches the manager with the coverage picture for those dates attached, and once approved it is written to the schedule immediately and accounted for in future schedule generation."
+      },
+      {
+        "q": "Can I see the coverage impact before approving a request?",
+        "a": "Yes, and this is the part that changes the decision. When the request opens, you see who else is already off, how coverage sits for those shifts, and whether required certifications would still be present. The approval becomes an informed decision rather than a hopeful one."
+      },
+      {
+        "q": "Does the system track PTO balances?",
+        "a": "Accrued and used balances are maintained as requests are approved, and both employee and manager see the same figure. This removes the common friction of someone believing they have days available that payroll has already counted."
+      },
+      {
+        "q": "What stops an approved request from being forgotten?",
+        "a": "The approval and the schedule are the same system rather than two systems that need reconciling. An approved day off is a fact the schedule knows about, so the failure mode of an approval sitting in an inbox while the grid schedules the person anyway cannot occur."
+      }
+    ]
+  }
+]

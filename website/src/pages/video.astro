@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { breadcrumbSchema } from '../lib/seo';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Video', path: '/video' },
+];
+---
+
+<Base
+  title="Someone calls in sick at 6am. | Blue Roster"
+  description="Watch what happens next."
+  pageType="video"
+  crumbs={crumbs}
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <section class="video-page">
+    <div class="wrap">
+      <p class="eyebrow">Active Scheduling</p>
+      <h1>Someone calls in sick at 6am.</h1>
+      <p class="video-sub">Watch what happens next.</p>
+      <button class="video-player" type="button" data-video="phase-1-placeholder" aria-label="Play">
+        <span class="material-icons-outlined" aria-hidden="true">play_circle</span>
+      </button>
+      <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="video">Book a demo</a>
+    </div>
+  </section>
+</Base>

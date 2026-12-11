@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+
+/** Google Calendar appointment schedule (Matz). Public booking link + its embed URL. */
+const bookingUrl = 'https://calendar.app.google/iRtBaZKaVUpLR4Kj9';
+const embedSrc =
+  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2quf9nJIg6FT4npb7is6PWllwy5VJCGsDQbi0GdQTO7XIVsoeUny7XjB-MOMb_KflC0_1aNGhM?gv=true';
+---
+
+<Base
+  title="Book a Blue Roster Demo"
+  description="Book a 20-minute Blue Roster demo. Pick a time that works for you."
+  pageType="demo"
+  noindex={true}
+>
+  <section class="page-hero demo-stage">
+    <div class="wrap stack">
+      <h1>See Active Scheduling on your own schedule.</h1>
+      <p class="lede">Who's certified. Who's available. Who's already over OT. We'll show you how Blue Roster answers all three, for your operation.</p>
+    </div>
+  </section>
+
+  <section class="demo-stage">
+    <div class="wrap demo-embed-wrap">
+      <div class="card demo-card demo-embed stack">
+        <h2>Pick a time that works.</h2>
+        {/* Google Calendar appointment schedule "Blue Roster demo" (20 min, Google Meet). Booking happens inside Google; demo_booked is not fired. */}
+        <iframe
+          class="demo-embed-frame"
+          src={embedSrc}
+          title="Book a Blue Roster demo (Google Calendar booking page)"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+        <p class="demo-embed-fallback">Calendar not loading? <a href={bookingUrl} target="_blank" rel="noopener">Open the booking page</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

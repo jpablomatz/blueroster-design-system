@@ -1,0 +1,214 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProofStrip from '../components/ProofStrip.astro';
+import Closing from '../components/Closing.astro';
+import BlueMan from '../components/BlueMan.astro';
+import pillars from '../data/pillars.json';
+import { homeFaqs } from '../data/faq';
+import { CREDIBILITY_LINE, HOME_HERO, STRIP_STATS } from '../config';
+import { faqSchema, organizationSchema, softwareSchema, websiteSchema } from '../lib/seo';
+
+const groups = ["Who's certified?", "Who's available?", "Who's already over OT?", 'Runs the whole operation'];
+const chips = {
+  certified: pillars.filter((p) => p.group === "Who's certified?").map((p) => p.h1),
+  available: pillars.filter((p) => p.group === "Who's available?").map((p) => p.h1),
+  ot: pillars.filter((p) => p.group === "Who's already over OT?").map((p) => p.h1),
+};
+const proofOrder = ['Under 5 minutes', '4.5 h', '78%'];
+const proofStats = proofOrder.map((value) => STRIP_STATS.find((s) => s.value === value)!);
+const shots = [
+  { src: '/assets/product/mockup-gantt-light.webp', alt: 'Production schedule on a desktop screen.' },
+  { src: '/assets/product/mockup-phone-overtime.webp', alt: 'Overtime on a phone.', phone: true },
+  { src: '/assets/product/mockup-rosters-light.webp', alt: 'Rosters on a desktop screen.' },
+];
+const steps = [
+  { n: '1', title: 'A gap opens.', body: 'A call-out, a demand spike, a swap request.' },
+  { n: '2', title: 'Blue Roster finds the fit.', body: 'Only people with valid certifications, who are available and within your OT rules.' },
+  { n: '3', title: 'The shift gets filled.', body: 'They accept in the browser, and the schedule updates for everyone.' },
+];
+const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSchema(homeFaqs)];
+---
+
+<Base
+  title="Active Scheduling Software for Shift Work | Blue Roster"
+  description="Blue Roster checks who's certified, who's available and who's already over OT. For logistics, manufacturing, healthcare and fire departments."
+  pageType="home"
+  jsonLd={jsonLd}
+>
+  <Hero {...HOME_HERO} />
+  <ProofStrip />
+
+  <section class="quiz-entry-band">
+    <div class="wrap">
+      <div class="quiz-band">
+        <div>
+          <h2>Find your fastest path to a full schedule.</h2>
+          <p>Three quick questions. Takes under a minute.</p>
+        </div>
+        <div class="quiz-band__actions">
+          <a href="/active-scheduling" data-quiz-skip="home">Skip the quiz, show me everything →</a>
+          <a class="mkt-button" href="/start" data-cta="find_fit" data-location="home_band" data-quiz-start="home_band">Start</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-problem">
+    <div class="wrap v5-row">
+      <BlueMan pose="desk-stressed" width={284} height={300} widthMobile={189} heightMobile={200} />
+      <div class="v5-head is-left">
+        <p class="eyebrow">The problem</p>
+        <h2>Scheduling used to be a guessing game.</h2>
+        <p class="lede">A call-out. A spreadsheet that's already out of date. A group text nobody answers. The hard part was never building the schedule. It's knowing, right now, who can actually take the shift.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-ice v5-what">
+    <div class="wrap">
+      <div class="v5-row">
+        <div class="v5-head">
+          <p class="eyebrow">What Active Scheduling is</p>
+          <h2>Schedules that think before you do.</h2>
+          <p class="lede">Traditional scheduling tells you who's on the calendar. Active Scheduling tells you who can work it: certified, available, and within overtime rules.</p>
+        </div>
+        <BlueMan pose="standing-thinking" width={136} height={340} hideMobile />
+      </div>
+      <div class="v5-cards">
+        <article class="v5-card">
+          <h3>Who's certified</h3>
+          <p>Licenses and skills checked before the shift is offered.</p>
+          <p class="v5-chips">{chips.certified.join(' · ')}</p>
+        </article>
+        <article class="v5-card">
+          <h3>Who's available</h3>
+          <p>The open shift goes to people who can actually take it.</p>
+          <p class="v5-chips">{chips.available.join(' · ')}</p>
+        </article>
+        <article class="v5-card">
+          <h3>Who's already over OT</h3>
+          <p>Overtime follows your rules, not whoever answers first.</p>
+          <p class="v5-chips">{chips.ot.join(' · ')}</p>
+        </article>
+      </div>
+      <div class="mock-stage v5-mocks">
+        <img class="mock-desk" src="/assets/product/mockup-rosters-light.webp" alt="Rosters on a desktop screen." width="840" height="525" />
+        <img class="mock-phone" src="/assets/product/mockup-phone-overtime.webp" alt="Overtime on a phone." width="204" height="442" />
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-how">
+    <div class="wrap">
+      <div class="v5-row">
+        <BlueMan pose="standing-tablet" side="start" width={188} height={340} widthMobile={133} heightMobile={240} />
+        <div class="v5-head">
+          <h2>From call-out to covered, in three steps.</h2>
+        </div>
+      </div>
+      <div class="v5-steps">
+        {steps.map((step, i) => (
+          <div class="v5-step-col">
+            <img class:list={['v5-shot', { 'is-phone': shots[i].phone }]} src={shots[i].src} alt={shots[i].alt} width="384" height="265" />
+            <article class="v5-step">
+              <p class="v5-step-no">{step.n}</p>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-proof">
+    <div class="wrap v5-proof-grid">
+      <div class="v5-stat-col">
+        {proofStats.map((stat) => (
+          <article class="v5-stat">
+            <span class="stat-value">{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </article>
+        ))}
+      </div>
+      <div class="v5-proof-main">
+        <BlueMan pose="workers-handshake" width={372} height={352} hideMobile />
+        <div class="v5-head">
+          <h2>Less chasing. More covered shifts.</h2>
+          {CREDIBILITY_LINE && <p class="lede">{CREDIBILITY_LINE}</p>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v5-pillars">
+    <div class="wrap">
+      <div class="v5-row">
+        <BlueMan pose="holding-laptop" side="start" width={190} height={320} hideMobile />
+        <div class="v5-head">
+          <h2>Every question your schedule has to answer.</h2>
+          <p class="lede">Pick a question. See how Blue Roster answers it.</p>
+        </div>
+      </div>
+      {groups.map((group) => (
+        <div class="v5-group">
+          <h3 class="v5-group-label">{group}</h3>
+          <div class="v5-cards">
+            {pillars.filter((p) => p.group === group).map((p) => (
+              <a class="v5-card v5-link-card v5-pillar" href={`/active-scheduling/${p.slug}`}>
+                <h4>{p.h1}</h4>
+                <p>{p.blurb}</p>
+                <span class="learn-more" aria-hidden="true">Learn more →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p class="v5-explore"><a href="/active-scheduling">Explore Active Scheduling →</a></p>
+    </div>
+  </section>
+
+  <section class="band-ice v5-industries">
+    <div class="wrap">
+      <div class="v5-row">
+        <div class="v5-head">
+          <p class="eyebrow">Industries</p>
+          <h2>Different floors. Same question.</h2>
+          <p class="lede">Who can take this shift?</p>
+        </div>
+        <BlueMan pose="coveralls" width={159} height={340} widthMobile={103} heightMobile={220} />
+      </div>
+      <div>
+        <div class="v5-cards industry-grid-4">
+          <a class="v5-card v5-link-card" href="/logistics"><p class="eyebrow">Logistics</p><h3>Logistics</h3><p>Peak season, certified on the equipment.</p><span class="learn-more" aria-hidden="true">Learn more →</span></a>
+          <a class="v5-card v5-link-card" href="/manufacturing"><p class="eyebrow">Manufacturing</p><h3>Manufacturing</h3><p>The line needs someone certified on it.</p><span class="learn-more" aria-hidden="true">Learn more →</span></a>
+          <a class="v5-card v5-link-card" href="/healthcare"><p class="eyebrow">Healthcare</p><h3>Healthcare</h3><p>Credentialed coverage, every shift.</p><span class="learn-more" aria-hidden="true">Learn more →</span></a>
+          <a class="v5-card v5-link-card" href="/fire-departments"><p class="eyebrow">Fire Departments</p><h3>Fire Departments</h3><p>Minimum staffing at every station.</p><span class="learn-more" aria-hidden="true">Learn more →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Still have questions? Good.</h2>
+      </div>
+      <div class="v5-faq">
+        {homeFaqs.map((item) => (
+          <article class="faq-open">
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </article>
+        ))}
+        <p class="v5-faq-more"><a href="/faq">See all questions →</a></p>
+      </div>
+      <BlueMan class="bust-crop" pose="bust-plain" width={434} height={380} widthMobile={251} heightMobile={220} />
+    </div>
+  </section>
+
+  <Closing heading="See Active Scheduling on your own floor." body="Bring your messiest week. We'll show you how it handles it." eyebrow="CONTACT · DEMO" />
+</Base>
+
