@@ -561,7 +561,7 @@ details.faq p { margin-top: calc(var(--spacing) * 2); color: var(--br-neutral-da
   width: calc(100% + var(--spacing) * 10);
   max-width: none;
   margin-inline: calc(var(--spacing) * -5);
-  height: 2140px;
+  height: 2180px;
   border: 0;
   background: var(--mkt-neutral-pure-white);
 }
@@ -572,8 +572,8 @@ details.faq p { margin-top: calc(var(--spacing) * 2); color: var(--br-neutral-da
   .demo-embed-wrap { width: 100%; }
   .demo-embed { border-radius: 0; border-inline: 0; }
 }
-@media (min-width: 768px) { .demo-embed-frame { height: 1680px; } }
-@media (min-width: 1100px) { .demo-embed-frame { height: 1620px; } }
+@media (min-width: 768px) { .demo-embed-frame { height: 1720px; } }
+@media (min-width: 1100px) { .demo-embed-frame { height: 1660px; } }
 .demo-embed-fallback { margin: 0; font-size: var(--text-sm); }
 .calendar-dow { display: grid; place-items: center; min-height: calc(var(--spacing) * 8); font-size: var(--text-sm); font-weight: var(--font-weight-semibold); color: var(--br-text-label); }
 section.statement {
