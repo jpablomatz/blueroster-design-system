@@ -74,8 +74,6 @@ function consent(): void {
   const { gtmId, linkedInPartnerId } = config();
   const empty = !gtmId && !linkedInPartnerId;
   banner.hidden = false;
-  const note = banner.querySelector('[data-consent-empty]');
-  if (note) note.toggleAttribute('hidden', !empty);
   if (localStorage.getItem('br-consent')) {
     banner.hidden = true;
     loadTags();
