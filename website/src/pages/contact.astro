@@ -22,7 +22,6 @@ const crumbs = [
         <p class="eyebrow">Contact</p>
         <h1>Let's talk shifts.</h1>
         <p class="lede">Tell us how your operation runs. We'll get back to you within one business day.</p>
-        <p class="todo"></p>
         <p><a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a><br />{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</p>
       </div>
       <form class="card stack contact-form" data-form="contact" action="#" method="post" novalidate>
@@ -57,41 +56,16 @@ const crumbs = [
         </label>
         <AttributionFields />
         <button class="mkt-button" type="submit" data-cta="talk_to_us" data-location="contact">Send message</button>
-        <p>We'll only use your details to reply to you. <a href="/privacy">Privacy</a> is still a placeholder.</p>
-        <p class="todo">PROPOSAL · fields composed as mkt-text-field, mkt-select, mkt-text-field, mkt-button. The contact frame noted an mkt-field rebuild; this handoff maps them to Legacy br-* components. mkt-text-field exists in the design-system inventory.</p>
-        <p class="todo">Form endpoint is empty. A valid submit does not leave this browser. contact_submit fires with placeholder=true.</p>
-      </form>
-    </div>
-  </section>
-
-  <section class="form-states">
-    <div class="wrap">
-      <h2>Form states</h2>
-      <p class="lede">Reference for the mobile spec frame (field errors, success, fail). Not a step in the page flow. The live form above uses the same error and fail copy.</p>
-      <div class="state-grid" style="margin-top: calc(var(--spacing) * 4)">
-        <article class="card">
-          <p class="eyebrow">Field errors</p>
-          <label class="mkt-field">Full name *
-            <input class="mkt-text-field" aria-invalid="true" value="" readonly />
-            <span class="mkt-error">Please enter your name.</span>
-          </label>
-          <label class="mkt-field">Work email *
-            <input class="mkt-text-field" aria-invalid="true" value="jane@" readonly />
-            <span class="mkt-error">Please enter a valid work email.</span>
-          </label>
-        </article>
-        <article class="mkt-result-card" data-form-success>
-          <p class="eyebrow">Success</p>
+        <div class="contact-state" data-form-fail role="alert" hidden>
+          <h3>Something went wrong. Please try again.</h3>
+        </div>
+        <div class="contact-state" data-form-success role="status" hidden>
           <h3>Got it. We'll be in touch soon.</h3>
           <p>Want to see it in action?</p>
           <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="contact">Book a demo</a>
-        </article>
-        <article class="mkt-result-card is-fail" data-form-fail>
-          <p class="eyebrow">Fail</p>
-          <h3>Something went wrong. Try again, or email us at.</h3>
-          <p>Nothing was sent. The contact endpoint is empty.</p>
-        </article>
-      </div>
+        </div>
+        <p>We'll only use your details to reply to you. <a href="/privacy">Privacy policy</a></p>
+      </form>
     </div>
   </section>
 </Base>

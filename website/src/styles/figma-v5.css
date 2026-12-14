@@ -1151,3 +1151,10 @@ html.nav-open { overflow: hidden; } /* html only: overflow on body too would tur
 .about-hero .mkt-button { background: var(--mkt-neutral-white); color: var(--mkt-action-primary); }
 .about-hero .mkt-button:hover { filter: none; text-decoration: underline; text-underline-offset: 3px; }
 .about-hero .mkt-button:focus-visible { outline: 2px solid var(--mkt-neutral-pure-white); outline-offset: 2px; filter: none; }
+
+/* Contact: live success / fail messages (hidden until the form shows them). Fail is red-bordered. */
+.contact-state { background: var(--mkt-neutral-pure-white); border: 1px solid var(--br-neutral-light); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.contact-state[hidden] { display: none; }
+.contact-state[data-form-fail] { border-color: #b42318; }
+.contact-state h3 { font-size: 18px; font-weight: var(--font-weight-semibold); line-height: 1.4; margin: 0; }
+.contact-state p { margin: 0; }
