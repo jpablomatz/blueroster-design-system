@@ -1,6 +1,6 @@
 # Blue Roster semantic tokens (br/*)
 
-Generated from Figma variables (s2d). CSS var = `--` + name with `/` → `-`.
+Generated from Figma variables (s2d). **Site-level override (Matz, 2026-12-14):** the primary-dark rows show #1d4ed8; the published Styleguide Primary/Dark is still #064DB7. CSS var = `--` + name with `/` → `-`.
 
 | Variable | Type | Light | Dark |
 |---|---|---|---|
@@ -35,8 +35,8 @@ Generated from Figma variables (s2d). CSS var = `--` + name with `/` → `-`.
 | `br/overlay-2` | color | #00000080 | #000000a6 |
 | `br/overlay-3` | color | #00000059 | #000000cc |
 | `br/primary` | color | #1e75f6 | #6ea3ff |
-| `br/primary-dark` | color | #064db7 | #4e81da |
-| `br/primary-dark-sass-rgb` | color | #064db7 | #4e81da |
+| `br/primary-dark` | color | #1d4ed8 | #4e81da |
+| `br/primary-dark-sass-rgb` | color | #1d4ed8 | #4e81da |
 | `br/primary-darkest` | color | #002458 | #345287 |
 | `br/primary-light` | color | #8ebafa | #8ebafa |
 | `br/primary-lightest` | color | #c7ddfd | #c7ddfd |
@@ -97,7 +97,7 @@ Generated from Figma variables (s2d). CSS var = `--` + name with `/` → `-`.
 | `br/illustration-secondary-light` | color | #ffb891 | #f98a2f |
 | `br/illustration-secondary` | color | #f66c1e | #ffa75e |
 | `br/illustration-secondary-dark` | color | #da5003 | #ffb87d |
-| `br/illustration-primary-dark` | color | #064db7 | #8ebafa |
+| `br/illustration-primary-dark` | color | #1d4ed8 | #8ebafa |
 | `br/event-shift` | color | @br/primary | @br/primary |
 | `br/event-task` | color | @br/primary-light | @br/primary-light |
 | `br/event-overtime` | color | @br/semantic1 | @br/semantic1 |

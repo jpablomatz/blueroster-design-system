@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import BlueMan from '../components/BlueMan.astro';
+---
+
+<Base
+  title="Coming soon | Blue Roster"
+  description="This Blue Roster page is in progress. Explore Active Scheduling while we finish it."
+  pageType="wip"
+  noindex={true}
+>
+  <div class="wip-tape" aria-hidden="true"></div>
+  <section class="wip-hero">
+    <div class="wrap wip-row">
+      <div class="wip-copy">
+        <p class="eyebrow">Work in progress</p>
+        <h1>This page is still on shift.</h1>
+        <p class="lede" data-wip-which>We're finishing it right now. Check back soon.</p>
+        <p class="wip-line">In the meantime, the rest of the site is open for business.</p>
+        <div class="row">
+          <a class="mkt-button" href="/" data-cta="back_home" data-location="wip">Back to home</a>
+          <a class="mkt-button wip-talk" href="/contact" data-cta="talk_to_us" data-location="wip">Talk to us</a>
+        </div>
+      </div>
+      <BlueMan pose="waving" width={171} height={400} widthMobile={119} heightMobile={280} />
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var name = new URLSearchParams(location.search).get('page');
+      var el = document.querySelector('[data-wip-which]');
+      if (!name || !el) return;
+      var safe = name.replace(/[<>&]/g, '');
+      el.textContent = safe + ' is still on shift. We are finishing that page right now.';
+      document.title = safe + ' · Coming soon | Blue Roster';
+    })();
+  </script>
+</Base>

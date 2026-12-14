@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import AttributionFields from '../components/AttributionFields.astro';
+import { SITE } from '../config';
+import { breadcrumbSchema } from '../lib/seo';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Contact', path: '/contact' },
+];
+---
+
+<Base
+  title="Contact Blue Roster"
+  description="Tell us how your operation runs. Logistics, manufacturing, healthcare, fire departments, and other shift teams."
+  pageType="contact"
+  crumbs={crumbs}
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <section class="page-hero contact-hero">
+    <div class="wrap contact-layout">
+      <div class="stack">
+        <p class="eyebrow">Contact</p>
+        <h1>Let's talk shifts.</h1>
+        <p class="lede">Tell us how your operation runs. We'll get back to you within one business day.</p>
+        <p><a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a><br />{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</p>
+      </div>
+      <form class="card stack contact-form" data-form="contact" action="#" method="post" novalidate>
+        <div class="form-grid two">
+          <label class="mkt-field">Full name *
+            <input class="mkt-text-field" name="name" autocomplete="name" placeholder="Jane Smith" required />
+            <span class="mkt-error" data-error-for="name" hidden>Please enter your name.</span>
+          </label>
+          <label class="mkt-field">Work email *
+            <input class="mkt-text-field" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required />
+            <span class="mkt-error" data-error-for="email" hidden>Please enter a valid work email.</span>
+          </label>
+          <label class="mkt-field">Company
+            <input class="mkt-text-field" name="company" autocomplete="organization" placeholder="Acme Manufacturing" />
+          </label>
+          <label class="mkt-field">Job title
+            <input class="mkt-text-field" name="role" autocomplete="organization-title" placeholder="Operations Manager" />
+          </label>
+        </div>
+        <label class="mkt-field">Industry
+          <select class="mkt-select" name="industry">
+            <option value="">Select one (Logistics, Manufacturing, Healthcare, Fire Departments, Other)</option>
+            <option>Logistics</option>
+            <option>Manufacturing</option>
+            <option>Healthcare</option>
+            <option>Fire Departments</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="mkt-field">How can we help?
+          <textarea class="mkt-text-field" name="message" placeholder="Tell us about your team, your shifts, or your biggest scheduling headache."></textarea>
+        </label>
+        <AttributionFields />
+        <button class="mkt-button" type="submit" data-cta="talk_to_us" data-location="contact">Send message</button>
+        <div class="contact-state" data-form-fail role="alert" hidden>
+          <h3>Something went wrong. Please try again.</h3>
+        </div>
+        <div class="contact-state" data-form-success role="status" hidden>
+          <h3>Got it. We'll be in touch soon.</h3>
+          <p>Want to see it in action?</p>
+          <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="contact">Book a demo</a>
+        </div>
+        <p>We'll only use your details to reply to you. <a href="/privacy">Privacy policy</a></p>
+      </form>
+    </div>
+  </section>
+</Base>

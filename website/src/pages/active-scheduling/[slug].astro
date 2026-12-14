@@ -1,0 +1,139 @@
+---
+/**
+ * Pillar page · Template — Figma 95vgcOmJbHpvSOiLvybtZj, component 1182:1268 (instances 1184:1422 … 1184:3793).
+ * Hero → Problem → Steps → (Stats: hidden, no sourced values) → FAQ (open list) → industry links → one Closing.
+ * Cross-link card (1182:1405) is left out: no per-page copy in pillars.json (logged in WIP-MISSING).
+ * Mobile: no Figma pillar frame; the desktop template stacks.
+ * Product UI (6 pillars): real, unedited screenshots under the steps, placed like the Home
+ * "Mockups" block (Figma 1287:163: +48 below the cards, desk 840 / phone 204). Existing .product-frame CSS.
+ */
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+import pillars from '../../data/pillars.json';
+import { breadcrumbSchema, faqSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return pillars.map((pillar) => ({ params: { slug: pillar.slug }, props: { pillar } }));
+}
+
+/** Real product UI per pillar (public/assets/cards). frame: desktop = admin web app, phone = employee app. */
+const productUi: Record<string, { src: string; alt: string; frame: 'desktop' | 'phone' | 'card'; w: number; h: number }> = {
+  'coverage-gaps': { src: '/assets/cards/pillar-coverage-gaps-action-center.webp', frame: 'desktop', w: 2880, h: 1800,
+    alt: 'Blue Roster admin app, Action Center: a timeline of the day with a sick call, an overtime opportunity, a shift swap offer and a time off request, each with its status.' },
+  'demand-matching': { src: '/assets/cards/pillar-demand-matching-workload-engine.webp', frame: 'desktop', w: 2880, h: 1800,
+    alt: 'Blue Roster admin app, Workload engine: shifts for a weld cell laid out by person and hour, with an overtime block in green and a vacation in red.' },
+  'schedule-builder': { src: '/assets/cards/pillar-schedule-builder-rosters.webp', frame: 'desktop', w: 2880, h: 1800,
+    alt: 'Blue Roster admin app, Rosters: a table of rotations such as 4-on/4-off, DuPont and 2-2-3 with assignments, people assigned and status.' },
+  'mobile-app': { src: '/assets/cards/pillar-mobile-app-my-schedule-week.webp', frame: 'phone', w: 780, h: 1688,
+    alt: 'Blue Roster employee app, My Schedule week view: shifts and tasks listed day by day on a phone.' },
+  'time-off-requests': { src: '/assets/cards/pillar-time-off-requests-time-off-request.webp', frame: 'phone', w: 780, h: 1688,
+    alt: 'Blue Roster employee app, Time Off: remaining balances and a form to request time off by type and date.' },
+  'overtime-costs': { src: '/assets/cards/pillar-overtime-costs-overtime-card.webp', frame: 'card', w: 716, h: 570,
+    alt: 'Blue Roster employee app overtime card: a Thursday 2 to 10 pm shift for a Welder II on Line 3, the skills it needs and a Request button.' },
+};
+const { pillar } = Astro.props;
+const ui = productUi[pillar.slug];
+/** Steps 2×2 left + screenshot right: only the pages Matz asked for (2026-12-07). Figma Time Off (1184:3793) keeps 4 columns. */
+const split = ['mobile-app', 'overtime-costs'].includes(pillar.slug);
+const path = `/active-scheduling/${pillar.slug}`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Active Scheduling', path: '/active-scheduling' },
+  { name: pillar.name, path },
+];
+const jsonLd = [breadcrumbSchema(crumbs)];
+if (pillar.faqs.length) jsonLd.push(faqSchema(pillar.faqs));
+
+/** Never show "[Pendiente: …]" on a public page. */
+const clean = (text = '') => text.replace(/\s*\[Pendiente[^\]]*\]\.?/g, '').trim();
+
+const [problem, how, results, closing] = pillar.sections;
+const faqs = results?.faqs?.length ? results.faqs : pillar.faqs;
+const heroImage = `/assets/img/${pillar.image.replace(/\.png$/, '.webp')}`;
+const closingBody = clean(closing?.blocks?.[0]?.text) || 'Bring one messy week. We\'ll show you how Blue Roster handles it.';
+---
+
+<Base title={pillar.title} description={pillar.meta} pageType="pillar" crumbs={crumbs} jsonLd={jsonLd}>
+  <section class="pillar-hero">
+    <div class="wrap pillar-hero__grid">
+      <div class="pillar-hero__copy">
+        <p class="pillar-crumbs"><a href="/active-scheduling">Active Scheduling</a> <span class="pillar-crumbs__sep" aria-hidden="true">/</span> <span aria-current="page">{pillar.name}</span></p>
+        <p class="eyebrow">{pillar.name}</p>
+        <h1 id={pillar.slug}>{pillar.h1}</h1>
+        <p class="pillar-hero__lede">{pillar.lede}</p>
+        <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
+      </div>
+      <img class="pillar-hero__img" src={heroImage} alt={pillar.imageAlt} width="596" height="333" fetchpriority="high" />
+    </div>
+  </section>
+
+  {problem && (
+    <section class="pillar-problem">
+      <div class="wrap pillar-problem__grid">
+        <div>
+          <p class="eyebrow">The problem</p>
+          <h2>{problem.h2}</h2>
+        </div>
+        <div class="pillar-problem__body">
+          {problem.blocks?.filter((b) => b.type === 'p' && clean(b.text)).map((b) => <p>{clean(b.text)}</p>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {how?.steps?.length > 0 && (
+    <section class:list={['pillar-steps', split && 'is-split']}>
+      <div class="wrap">
+        <div class="v5-head"><h2>{how.h2}</h2></div>
+        <div class="pillar-steps__body">
+        <div class="v5-steps is-four">
+          {how.steps.map((step, i) => (
+            <article class="v5-step">
+              <p class="v5-step-no">0{i + 1}</p>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </article>
+          ))}
+        </div>
+        {ui && (
+          <div class="pillar-mock">
+            <figure class:list={['product-frame', ui.frame === 'desktop' ? 'desktop' : 'phone', `is-${ui.frame}`]}>
+              <img src={ui.src} alt={ui.alt} width={ui.w} height={ui.h} loading="lazy" decoding="async" />
+            </figure>
+          </div>
+        )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* Stats (1182:1348): hidden. No pillar stat has a citable source yet (WIP-MISSING). */}
+
+  {faqs?.length > 0 && (
+    <section class="pillar-faq">
+      <div class="wrap v5-faq">
+        <h2>Answering {pillar.name.toLowerCase()} questions</h2>
+        {faqs.map((item) => (
+          <article class="faq-open" data-faq={item.q}>
+            <h3>{item.q}</h3>
+            <p>{clean(item.a)}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="pillar-links">
+    <div class="wrap">
+      <h2>Running a floor like yours?</h2>
+      <div class="row" style="margin-top: calc(var(--spacing) * 3)">
+        <a href="/logistics">Running a DC? See Logistics →</a>
+        <a href="/manufacturing">Running a plant? See Manufacturing →</a>
+        <a href="/healthcare">Running a unit? See Healthcare →</a>
+        <a href="/fire-departments">Running a station? See Fire Departments →</a>
+      </div>
+    </div>
+  </section>
+
+  <Closing heading={closing?.h2 || 'See it on your own schedule.'} body={closingBody} eyebrow="GET STARTED" secondary={false} />
+</Base>
