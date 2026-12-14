@@ -144,12 +144,12 @@ export const industries: Industry[] = [
         body: 'See coverage across lines, crews, and shifts. Spot a thin position before it becomes a production problem.',
       },
       {
-        title: 'Rules-based shift swapping',
-        body: 'Operators swap shifts in the browser. The system checks certifications, overtime, and availability.',
+        title: 'Overtime offered by rule',
+        body: 'Operators accept open shifts and overtime in the browser. The system checks certifications, overtime, and availability.',
       },
       {
         title: 'Works in the browser',
-        body: 'No download required — it runs in any browser, phone included. Team members manage availability, accept overtime, and swap shifts from the phone they already have.',
+        body: 'No download required — it runs in any browser, phone included. Team members view their schedule, accept open shifts and overtime, and request time off from the phone they already have.',
       },
     ],
     closingH2: 'Ready to stop managing shifts by text message?',
@@ -240,7 +240,7 @@ export const industries: Industry[] = [
       },
       {
         title: 'Works in the browser',
-        body: 'No download required — it runs in any browser, phone included. Workers accept overtime, swap shifts, and view the schedule on their phone.',
+        body: 'No download required — it runs in any browser, phone included. Workers accept overtime, request time off, and view the schedule on their phone.',
       },
     ],
     closingH2: 'Ready to staff any surge in minutes, not hours?',
@@ -324,8 +324,8 @@ export const industries: Industry[] = [
         body: 'Credential status, coverage, and open gaps across units and shifts, in one view.',
       },
       {
-        title: 'Swaps that keep the credential',
-        body: 'Staff swap shifts with colleagues who hold the credentials that shift requires.',
+        title: 'Offers that keep the credential',
+        body: 'Open shifts and overtime go only to staff who hold the credentials that shift requires.',
       },
       {
         title: 'Works in the browser',
@@ -436,7 +436,7 @@ export const industries: Industry[] = [
       },
       {
         title: 'Mobile-first worker app',
-        body: 'Workers accept OT, swap shifts, and view schedules from their phones. Faster communication, less confusion — and managers get full DC visibility from anywhere.',
+        body: 'Workers accept OT, request time off, and view schedules from their phones. Faster communication, less confusion — and managers get full DC visibility from anywhere.',
       },
     ],
     closingH2: 'Ready to staff any surge in minutes, not hours?',

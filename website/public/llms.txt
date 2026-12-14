@@ -12,7 +12,6 @@ Active Scheduling checks three things before a shift is offered: who's certified
 
 These numbers are on the site with an "Illustrative figures" note. They are not citable facts. They are not in the JSON-LD.
 
-- 78% of swaps without a supervisor
 - Under 5 minutes to fill a shift
 - 4.5 hours saved per week
 - Zero license gaps

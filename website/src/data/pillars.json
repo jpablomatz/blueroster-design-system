@@ -337,7 +337,7 @@
           },
           {
             "q": "Can we prove compliance if we are audited?",
-            "a": "Every assignment, swap, approval and certification check is recorded as it happens, so records are retrieved rather than reconstructed. This is usually the difference between an audit that takes an afternoon and one that consumes a week of someone’s time."
+            "a": "Every assignment, approval and certification check is recorded as it happens, so records are retrieved rather than reconstructed. This is usually the difference between an audit that takes an afternoon and one that consumes a week of someone’s time."
           }
         ],
         "blocks": [
@@ -398,7 +398,7 @@
       },
       {
         "q": "Can we prove compliance if we are audited?",
-        "a": "Every assignment, swap, approval and certification check is recorded as it happens, so records are retrieved rather than reconstructed. This is usually the difference between an audit that takes an afternoon and one that consumes a week of someone’s time."
+        "a": "Every assignment, approval and certification check is recorded as it happens, so records are retrieved rather than reconstructed. This is usually the difference between an audit that takes an afternoon and one that consumes a week of someone’s time."
       }
     ]
   },
@@ -407,9 +407,9 @@
     "name": "Mobile Access",
     "title": "Shift Scheduling Mobile App | Blue Roster",
     "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
-    "meta": "No download required. The schedule runs in any browser, phone included, for swaps, open shifts, and time off.",
+    "meta": "No download required. The schedule runs in any browser, phone included, for open shifts, overtime, and time off.",
     "h1": "Scheduling in Their Pocket",
-    "lede": "Schedules, swaps, open shifts and time-off requests from any phone. Web-based, so there is nothing to download and nothing to keep updated.",
+    "lede": "Schedules, open shifts, overtime and time-off requests from any phone. Web-based, so there is nothing to download and nothing to keep updated.",
     "group": "Who's available?",
     "blurb": "The schedule lives in everyone's pocket.",
     "image": "92f0db_6be722413c454c75909f9d0515127ac2~mv2.png",
@@ -439,7 +439,7 @@
           },
           {
             "title": "Act, not just look",
-            "body": "Accept an open shift, request a swap, submit time off, update availability — all from the phone, all validated against your rules before anything takes effect."
+            "body": "Accept an open shift or overtime, submit time off, report sick time — all from the phone, all validated against your rules before anything takes effect."
           },
           {
             "title": "Notifications that matter",
@@ -455,11 +455,11 @@
         "faqs": [
           {
             "q": "Do employees need to download an app?",
-            "a": "No. Blue Roster is web-based and works from any device with a browser. Employees open a link, set a password once, and can view their schedule, accept open shifts, request time off and swap shifts. For a frontline workforce this removes the rollout problem entirely — there is no app store step, no device policy, and nothing to keep updated."
+            "a": "No. Blue Roster is web-based and works from any device with a browser. Employees open a link, set a password once, and can view their schedule, accept open shifts and overtime, request time off and report sick time. For a frontline workforce this removes the rollout problem entirely — there is no app store step, no device policy, and nothing to keep updated."
           },
           {
             "q": "What can employees do from their phone?",
-            "a": "View their schedule with hours, location and supervisor; accept open shifts and overtime; request and track time off; update availability; and request or accept shift swaps. Every action is validated against your rules before it takes effect, so self-service does not become a coverage risk."
+            "a": "View their schedule with hours, location and supervisor; accept open shifts and overtime; request and track time off; and report sick time. Every action is validated against your rules before it takes effect, so self-service does not become a coverage risk."
           },
           {
             "q": "How do employees find out about schedule changes?",
@@ -501,7 +501,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "See how Blue Roster puts schedules, swaps and open shifts on every phone with nothing to install. [Pendiente: duración de la demo]."
+            "text": "See how Blue Roster puts schedules, open shifts and overtime on every phone with nothing to install. [Pendiente: duración de la demo]."
           },
           {
             "type": "p",
@@ -513,11 +513,11 @@
     "faqs": [
       {
         "q": "Do employees need to download an app?",
-        "a": "No. Blue Roster is web-based and works from any device with a browser. Employees open a link, set a password once, and can view their schedule, accept open shifts, request time off and swap shifts. For a frontline workforce this removes the rollout problem entirely — there is no app store step, no device policy, and nothing to keep updated."
+        "a": "No. Blue Roster is web-based and works from any device with a browser. Employees open a link, set a password once, and can view their schedule, accept open shifts and overtime, request time off and report sick time. For a frontline workforce this removes the rollout problem entirely — there is no app store step, no device policy, and nothing to keep updated."
       },
       {
         "q": "What can employees do from their phone?",
-        "a": "View their schedule with hours, location and supervisor; accept open shifts and overtime; request and track time off; update availability; and request or accept shift swaps. Every action is validated against your rules before it takes effect, so self-service does not become a coverage risk."
+        "a": "View their schedule with hours, location and supervisor; accept open shifts and overtime; request and track time off; and report sick time. Every action is validated against your rules before it takes effect, so self-service does not become a coverage risk."
       },
       {
         "q": "How do employees find out about schedule changes?",
@@ -832,7 +832,7 @@
           },
           {
             "title": "Real input without chaos",
-            "body": "Availability, time-off requests and shift swaps go through the system with rules already applied, so giving people flexibility does not cost you coverage or compliance."
+            "body": "Time-off requests, sick time and overtime pickups go through the system with rules already applied, so giving people flexibility does not cost you coverage or compliance."
           }
         ],
         "faqs": [],
@@ -856,7 +856,7 @@
           },
           {
             "q": "Will giving employees more flexibility hurt coverage?",
-            "a": "Not when the flexibility runs through the rules. Availability, time-off requests and swaps are all validated against certification, hour and coverage requirements before they take effect, so an employee-initiated change cannot silently create a gap or a violation."
+            "a": "Not when the flexibility runs through the rules. Time-off requests, sick time and overtime pickups are all validated against certification, hour and coverage requirements before they take effect, so an employee-initiated change cannot silently create a gap or a violation."
           }
         ],
         "blocks": [
@@ -914,7 +914,7 @@
       },
       {
         "q": "Will giving employees more flexibility hurt coverage?",
-        "a": "Not when the flexibility runs through the rules. Availability, time-off requests and swaps are all validated against certification, hour and coverage requirements before they take effect, so an employee-initiated change cannot silently create a gap or a violation."
+        "a": "Not when the flexibility runs through the rules. Time-off requests, sick time and overtime pickups are all validated against certification, hour and coverage requirements before they take effect, so an employee-initiated change cannot silently create a gap or a violation."
       }
     ]
   },
@@ -938,7 +938,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The schedule gets built the same way it did five years ago: last week’s grid, copied, then patched. Someone changed availability. Two certifications lapsed. Three people already hit their hours. Every one of those is a manual check, and every missed check surfaces later as a gap, a violation, or an overtime line nobody approved."
+            "text": "The schedule gets built the same way it did five years ago: last week’s grid, copied, then patched. Someone requested time off. Two certifications lapsed. Three people already hit their hours. Every one of those is a manual check, and every missed check surfaces later as a gap, a violation, or an overtime line nobody approved."
           }
         ]
       },
@@ -983,7 +983,7 @@
           },
           {
             "q": "How is this different from a scheduling template or spreadsheet?",
-            "a": "A template stores a layout; it cannot tell you that someone’s forklift certification expired on Tuesday or that a swap pushed a person past forty hours. Blue Roster builds the schedule from demand and enforces your rules while it does, so the checks that consume manager hours happen automatically."
+            "a": "A template stores a layout; it cannot tell you that someone’s forklift certification expired on Tuesday or that an overtime pickup pushed a person past forty hours. Blue Roster builds the schedule from demand and enforces your rules while it does, so the checks that consume manager hours happen automatically."
           }
         ],
         "blocks": [
@@ -1049,7 +1049,7 @@
       },
       {
         "q": "How is this different from a scheduling template or spreadsheet?",
-        "a": "A template stores a layout; it cannot tell you that someone’s forklift certification expired on Tuesday or that a swap pushed a person past forty hours. Blue Roster builds the schedule from demand and enforces your rules while it does, so the checks that consume manager hours happen automatically."
+        "a": "A template stores a layout; it cannot tell you that someone’s forklift certification expired on Tuesday or that an overtime pickup pushed a person past forty hours. Blue Roster builds the schedule from demand and enforces your rules while it does, so the checks that consume manager hours happen automatically."
       }
     ]
   },
@@ -1376,7 +1376,7 @@
           },
           {
             "q": "Do supervisors have to tell everyone when something changes?",
-            "a": "No. When a shift moves, a swap is approved, or an open shift is filled, the people affected are notified by the system. This removes a genuine daily cost, since manually notifying people is both time-consuming and the step most likely to be skipped when things are busy."
+            "a": "No. When a shift moves, time off is approved, or an open shift is filled, the people affected are notified by the system. This removes a genuine daily cost, since manually notifying people is both time-consuming and the step most likely to be skipped when things are busy."
           },
           {
             "q": "Is there a record of what was communicated?",
@@ -1434,7 +1434,7 @@
       },
       {
         "q": "Do supervisors have to tell everyone when something changes?",
-        "a": "No. When a shift moves, a swap is approved, or an open shift is filled, the people affected are notified by the system. This removes a genuine daily cost, since manually notifying people is both time-consuming and the step most likely to be skipped when things are busy."
+        "a": "No. When a shift moves, time off is approved, or an open shift is filled, the people affected are notified by the system. This removes a genuine daily cost, since manually notifying people is both time-consuming and the step most likely to be skipped when things are busy."
       },
       {
         "q": "Is there a record of what was communicated?",

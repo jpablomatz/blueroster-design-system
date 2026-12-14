@@ -1,9 +1,10 @@
 ---
 /**
- * About. Structure: Alex Grey about-help/ABOUT-structure.md (agreed flow: Origin, Why it exists, How it works, Book a demo)
- * + about-v1-desktop.png. Copy: Hemmingway copy-new/about-v1-hemmingway.md (H1 option A; Coleman Consulting Group
- * version approved by Matz Dec 14, 2026; "founded 2019" approved).
- * No stats, testimonials, integrations, prices, or customer logos. No Coleman logo.
+ * About. Frames: Alex Grey about-help/about-v1-desktop.png + about-v1-mobile.png (Figma 95vgcOmJbHpvSOiLvybtZj, 1364:3661 / 1386:3741).
+ * Copy: Hemmingway copy-new/about-v1-hemmingway.md v1.1, "FIGMA PASTE" block (H1 option A; Coleman Consulting Group named, text only;
+ * Founded 2019; decided by Matz Dec 14, 2026). Swaps and availability are not on this page.
+ * Not built (hidden layers / debug tags in the frame): Pendiente tags, diagram legend, "Decision back to the employee" row, "Audit day" quote,
+ * integrations box, team names.
  */
 import Base from '../layouts/Base.astro';
 import BlueMan from '../components/BlueMan.astro';
@@ -17,17 +18,20 @@ const crumbs = [
 const title = 'About Blue Roster | Active Scheduling for Shift-Based Teams';
 const description =
   'Blue Roster is an Active Scheduling platform built by shift scheduling consultants with 40+ years in the field. Two apps, one live schedule.';
-const steps = [
-  { n: '1', title: 'Publish.', body: 'Supervisors publish the schedule. Employees see it, and see what changes.' },
-  { n: '2', title: 'Offer.', body: 'An open shift or overtime opportunity goes out. Employees respond from their phones.' },
-  { n: '3', title: 'Request.', body: 'Time-off and swap requests are checked against your rules. What passes can approve itself; exceptions go to a supervisor with the context attached.' },
-  { n: '4', title: 'Update.', body: 'The moment something changes, it changes everywhere: the manager view and the employee app.' },
+
+type Dir = 'admin' | 'employee' | 'both';
+const steps: { n: string; title: string; body: string; arrows: Dir[] }[] = [
+  { n: '1', title: 'Publish', body: 'Supervisors publish the schedule. Employees see it.', arrows: ['admin'] },
+  { n: '2', title: 'Offer', body: 'Open shifts and overtime go out to the right people.', arrows: ['admin', 'employee'] },
+  { n: '3', title: 'Request', body: 'Time off, sick time and overtime go in from the Employee App and are checked against your rules. Exceptions go to a supervisor.', arrows: ['employee'] },
+  { n: '4', title: 'Update', body: 'The change shows up in both apps right away.', arrows: ['both'] },
 ];
-const roles = [
-  { name: 'Employees', body: 'Transparency, flexibility, predictability.' },
-  { name: 'Schedulers', body: 'Less time scheduling and reassigning people.' },
-  { name: 'Supervisors', body: 'A real-time view of staffing, with manual approvals or fully automated ones.' },
-  { name: 'Managers', body: 'Labor efficiency and supervisor performance at a glance.' },
+const labels = (dir: Dir): [string, string] => (dir === 'employee' ? ['Employee App', 'Admin App'] : ['Admin App', 'Employee App']);
+const capabilities = [
+  { icon: 'feature-calendar', title: 'Demand-based scheduling', body: 'The schedule follows the work.' },
+  { icon: 'feature-bolt', title: 'A rules engine', body: 'Fairness, rest and overtime rules applied the same way every time.' },
+  { icon: 'feature-verified', title: 'Certification control', body: 'Expired licenses never make the schedule.' },
+  { icon: 'feature-map', title: 'Real-time coverage', body: 'You see the gap and the fix in the same place.' },
 ];
 ---
 
@@ -38,124 +42,144 @@ const roles = [
   crumbs={crumbs}
   jsonLd={[breadcrumbSchema(crumbs), aboutPageSchema(title, description)]}
 >
-  <section class="hub-hero about-hero">
-    <div class="wrap v5-row">
-      <div class="v5-head is-left about-hero__copy">
-        <p class="eyebrow">About Blue Roster</p>
-        <h1>Built by shift scheduling consultants. Made for the people who run the shifts.</h1>
-        <p class="lede">Blue Roster is an Active Scheduling platform for shift-based operations, built by shift scheduling consultants with 40+ years in the field.</p>
-        <div class="row">
-          <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
-          <a class="mkt-button mkt-button--text" href="/start" data-cta="find_fit" data-location="about_hero">Find your fit in 3 questions →</a>
-        </div>
-      </div>
-      <BlueMan pose="calm-supervisor" width={137} height={265} widthMobile={103} heightMobile={200} />
+  <section class="about-hero">
+    <div class="wrap">
+      <p class="about-crumbs"><a href="/">Home</a> / About</p>
+      <p class="about-eyebrow">ABOUT BLUE ROSTER</p>
+      <h1>Built by shift scheduling consultants. Made for the people who run the shifts.</h1>
+      <p class="about-hero__lede">Blue Roster is an Active Scheduling platform for shift-based operations, built by shift scheduling consultants with 40+ years in the field.</p>
+      <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
     </div>
   </section>
 
   <section class="band-ice about-origin">
     <div class="wrap about-origin__grid">
-      <div class="v5-head is-left">
-        <p class="eyebrow">Origin</p>
+      <div class="about-center">
         <h2>It started in the field.</h2>
-        <p class="lede">Blue Roster didn't begin as a software idea. It emerged from Coleman Consulting Group, a firm of shift scheduling consultants working inside real 24/7 operations: plants, warehouses, care facilities, around the clock. The team needed a better way to help the companies it advised, so it built a tool.</p>
-        <p class="lede">The consultants wanted their work to go beyond the engagement: something companies use every day, for better production and better-rested employees. That tool became Blue Roster, founded in 2019. Today it's a platform of its own, one that lives in the day-to-day of the schedule: who's on, who's certified, who's available, and who's already over OT.</p>
+        <p>Blue Roster came out of Coleman Consulting Group, a firm of shift scheduling consultants working inside 24/7 operations. The team wanted an easier way to help the companies it advised. So it built a tool.</p>
+        <p>That tool became Blue Roster. Today it's a platform of its own, built for the day-to-day of the schedule.</p>
       </div>
-      <p class="v5-card about-credibility">Built by the shift scheduling consultants at Coleman Consulting Group, with 40+ years in the field.</p>
+      <BlueMan pose="coveralls" width={126} height={271} widthMobile={103} heightMobile={220} />
     </div>
   </section>
 
   <section class="about-why">
-    <div class="wrap">
-      <div class="v5-row">
-        <BlueMan pose="desk-stressed" width={253} height={238} widthMobile={189} heightMobile={178} />
-        <div class="v5-head is-left">
-          <p class="eyebrow">Why it exists</p>
-          <h2>A schedule is a plan. Operations run on what happens when the plan breaks.</h2>
-          <p class="lede">Someone calls in sick at 6 a.m. A certification lapses. A crew is already at overtime. What happens next decides the whole day.</p>
-          <p class="lede">Most scheduling tools show you the gap. Blue Roster fills it. It already knows who's certified, who's rested and who's available, and it offers the shift to the right person.</p>
-        </div>
-      </div>
+    <div class="wrap about-center">
+      <h2>Why the consultants built it</h2>
+      <p>The consultants wanted the companies they advised to put their advice to work more easily. So they turned it into something people use every day.</p>
+      <p>The goal is simple. Companies produce better. Their employees rest better.</p>
+      <ul class="about-core">
+        <li>Who's certified.</li>
+        <li>Who's available.</li>
+        <li>Who's already over OT.</li>
+      </ul>
+      <a class="about-link" href="/about#how">See how it works →</a>
     </div>
   </section>
 
-  <section class="band-navy about-core">
+  <section class="band-ice about-how" id="how">
     <div class="wrap">
-      <p>Who's certified.</p>
-      <p>Who's available.</p>
-      <p>Who's already over OT.</p>
-      <a class="about-core__link" href="/about#how">See how it works →</a>
-    </div>
-  </section>
-
-  <section class="about-how" id="how">
-    <div class="wrap">
-      <div class="v5-head">
-        <p class="eyebrow">How it works</p>
+      <div class="about-center">
         <h2>Two apps. One live schedule.</h2>
-        <p class="lede">Blue Roster centralizes your workforce information so you can manage schedules and adjust them in real time as demand changes. It's split into two applications, each built for the people who use it.</p>
+        <p>Blue Roster centralizes your workforce information so you can manage schedules and adjust them in real time as demand changes.</p>
       </div>
-      <div class="v5-cards about-apps">
-        <article class="v5-card">
-          <p class="eyebrow">Admin / Supervisor App</p>
-          <h3>Where the schedule gets built and managed.</h3>
-          <ul class="about-list">
-            <li>Set up people, roles, skills, positions and work patterns.</li>
-            <li>Plan workloads and see coverage ahead of time.</li>
-            <li>Watch today's coverage in the Action Center: open positions show up as gaps, ready to assign or to offer as overtime.</li>
-          </ul>
+      <div class="about-apps">
+        <article class="about-app">
+          <span class="about-tile"><span class="material-icons-outlined" aria-hidden="true">smartphone</span></span>
+          <h3>Employee App</h3>
+          <p>Where the schedule reaches the floor.</p>
+          <p>See your schedule and get updates when it changes.</p>
+          <p>Take open shifts and overtime, request time off, report sick time.</p>
         </article>
-        <article class="v5-card">
-          <p class="eyebrow">Employee App</p>
-          <h3>Where the schedule reaches the floor.</h3>
-          <ul class="about-list">
-            <li>See your schedule and get updates when it changes.</li>
-            <li>Accept open shifts and overtime, request time off, swap shifts.</li>
-            <li>Keep your availability current.</li>
-          </ul>
+        <article class="about-app">
+          <span class="about-tile"><span class="material-icons-outlined" aria-hidden="true">laptop</span></span>
+          <h3>Admin App</h3>
+          <p>Where the schedule gets built and managed.</p>
+          <p>Set up people, roles, skills, positions and work patterns.</p>
+          <p>Plan workloads and see coverage ahead of time.</p>
+          <p>Watch today's coverage in the Action Center and fill gaps fast.</p>
         </article>
       </div>
-      <div class="v5-head about-sub"><h3>How the two apps talk</h3></div>
-      <div class="v5-steps is-four">
-        {steps.map((step) => (
-          <article class="v5-step">
-            <p class="v5-step-no">{step.n}</p>
-            <h3>{step.title}</h3>
-            <p>{step.body}</p>
-          </article>
-        ))}
-      </div>
-      <div class="v5-head about-sub"><h3>Who it's for</h3></div>
-      <div class="v5-cards industry-grid-4 about-roles">
-        {roles.map((role) => (
-          <article class="v5-card">
-            <h3>{role.name}</h3>
-            <p>{role.body}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+      <p class="about-note">No app to download. Add it to your home screen.</p>
 
-  <section class="band-ice about-video" id="video">
-    <div class="wrap">
-      <div class="v5-head">
-        <p class="eyebrow">Watch</p>
-        <h2>Meet Bob. He has an open shift.</h2>
-        <p class="lede">See how Blue Roster checks who's certified, who's available and who's already over OT.</p>
+      <div class="about-diagram">
+        <h3>How the two apps talk</h3>
+        <div class="dg">
+          <div class="dg-node dg-node--admin">
+            <span class="material-icons-outlined" aria-hidden="true">laptop</span>
+            <strong>Admin App</strong>
+            <span>Schedule · Action Center · Approvals</span>
+          </div>
+          <ol class="dg-steps">
+            {steps.map((step) => (
+              <li class="dg-step">
+                <span class="dg-no" aria-hidden="true">{step.n}</span>
+                <h4>{step.title}</h4>
+                <p>{step.body}</p>
+                {step.arrows.map((dir) => {
+                  const [a, b] = labels(dir);
+                  return (
+                    <div class={'dg-arrow dg-arrow--' + dir} aria-hidden="true">
+                      <span class="dg-lab">{a}</span>
+                      <span class="dg-line"></span>
+                      <span class="dg-lab">{b}</span>
+                    </div>
+                  );
+                })}
+              </li>
+            ))}
+          </ol>
+          <div class="dg-node dg-node--employee">
+            <span class="material-icons-outlined" aria-hidden="true">smartphone</span>
+            <strong>Employee App</strong>
+            <span>My schedule · Open shifts &amp; OT · Requests</span>
+          </div>
+        </div>
+        <p class="dg-roles">Employees · Schedulers · Supervisors · Managers</p>
       </div>
-      <figure class="about-video__frame">
-        <video controls playsinline preload="metadata" poster="/assets/video/bob-video4-poster.webp" width="1280" height="720">
-          <source src="/assets/video/bob-video4.mp4" type="video/mp4" />
-          Your browser can't play this video. <a href="/assets/video/bob-video4.mp4">Download the video</a>.
-        </video>
+
+      <figure class="about-video" id="video">
+        <div class="about-video__frame">
+          <video controls playsinline preload="metadata" poster="/assets/video/bob-video4-poster.webp" width="1280" height="720">
+            <source src="/assets/video/bob-video4.mp4" type="video/mp4" />
+            Your browser can't play this video. <a href="/assets/video/bob-video4.mp4">Download the video</a>.
+          </video>
+        </div>
+        <figcaption>Meet Bob. One open shift, and Blue Roster already knows who's certified, who's available and who's already over OT.</figcaption>
+        <details class="faq about-video__transcript">
+          <summary>Read the video text</summary>
+          <p>Hey, Bob. You've got an open shift. Who's certified… who's available… who's already over OT? Bob runs Demand Matching. It checks all three. At once. Shifts filled in minutes, not hours. Bob's the hero of the whole company.</p>
+        </details>
       </figure>
-      <details class="faq about-video__transcript">
-        <summary>Read the video text</summary>
-        <p>Hey, Bob. You've got an open shift. Who's certified… who's available… who's already over OT? Bob runs Demand Matching. It checks all three. At once. Shifts filled in minutes, not hours. Bob's the hero of the whole company.</p>
-      </details>
     </div>
   </section>
 
-  <Closing heading="See it on your own shifts." body="Book a demo and we'll walk through how Blue Roster handles your certifications, your availability and your overtime." />
+  <section class="about-active">
+    <div class="wrap">
+      <div class="about-center">
+        <h2>Passive tools show you the gap. Active Scheduling closes it.</h2>
+        <p>Blue Roster brings four things together that usually live in separate tools:</p>
+      </div>
+      <div class="v5-cards industry-grid-4">
+        {capabilities.map((c) => (
+          <article class="v5-card about-cap">
+            <span class="about-tile"><img src={'/assets/icons/' + c.icon + '.svg'} alt="" width="24" height="24" /></span>
+            <h3>{c.title}</h3>
+            <p>{c.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-ice about-cred">
+    <div class="wrap about-center">
+      <h2>Experience you can schedule around.</h2>
+      <p>Blue Roster comes out of Coleman Consulting Group, a firm of shift scheduling consultants with 40+ years in the field.</p>
+      <p class="about-founded">Founded 2019.</p>
+      <p>Built for operations that can't afford gaps: manufacturing, logistics, healthcare and fire departments.</p>
+    </div>
+  </section>
+
+  <Closing eyebrow="GET STARTED" heading="See it on your own shifts." body="Book a demo and we'll walk through how Blue Roster handles your certifications, your coverage and your overtime." secondary={false} />
 </Base>

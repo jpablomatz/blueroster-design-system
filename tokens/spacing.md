@@ -1,6 +1,6 @@
 # Spacing, layout and misc tokens
 
-Generated from Figma variables (s2d). CSS var = `--` + name with `/` → `-`.
+Generated from Figma variables (s2d). **Site-level override (Matz, 2026-12-14):** the primary-dark rows show #1d4ed8; the published Styleguide Primary/Dark is still #064DB7. CSS var = `--` + name with `/` → `-`.
 
 | Variable | Type | Light | Dark |
 |---|---|---|---|

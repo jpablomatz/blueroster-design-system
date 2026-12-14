@@ -8,7 +8,8 @@
  *  2. H2 Semi Bold 600; Black only for display and H1; H3/H4 Semi Bold.
  *  3. No Dark pages. Second mode = "Navy band": wrap content placed on Navy #002458 sections in
  *     [data-mkt-band="navy"] (or .mkt-band-navy). Light is the default on :root.
- *  4. Manufacturing buttons use #1d4ed8 (--mkt-vertical-mfg-accent-strong); #1E75F6 stays the accent for non-text.
+ *  4. Manufacturing buttons use the blue/700 value (--mkt-vertical-mfg-accent-strong); #1E75F6 stays the accent for non-text.
+ *     Site-level override (Matz, Dec 14, 2026): blue/700 is #1d4ed8 on the website. It is not the published Styleguide Primary/Dark value.
  *  5. Primary buttons inside a Navy band are White #F9F9F9 with Navy #002458 text (14.32:1):
  *     --mkt-action-primary / --mkt-action-on-primary (and Mfg accent-strong in Navy band).
  * Every block holds resolved values (no var() chains), so a Navy band nested in a Light page re-resolves correctly.
@@ -22,7 +23,7 @@
 :root {
   /* primitives (mode-independent) */
   --mkt-blue-500: #1e75f6; /* sourced */
-  --mkt-blue-700: #1d4ed8; /* sourced */
+  --mkt-blue-700: #1d4ed8; /* site-level override, Matz Dec 14, 2026 (not the Styleguide value) */
   --mkt-blue-200: #8ebafa; /* sourced */
   --mkt-blue-100: #c7ddfd; /* sourced */
   --mkt-blue-navy-tint: #063478; /* derived */

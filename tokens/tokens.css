@@ -34,6 +34,7 @@
   --br-overlay-2: #00000080;
   --br-overlay-3: #00000059;
   --br-primary: #1e75f6;
+  /* Site-level override (Matz, Dec 14, 2026): #1d4ed8 on the primary-dark tokens below. Not the published Styleguide Primary/Dark value. */
   --br-primary-dark: #1d4ed8;
   --br-primary-dark-sass-rgb: #1d4ed8;
   --br-primary-darkest: #002458;

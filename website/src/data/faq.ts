@@ -17,11 +17,11 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'What does a scheduling rules engine do?',
-    a: 'A scheduling rules engine applies your certifications, availability, seniority, and overtime limits before a shift is offered, swapped, or accepted.',
+    a: 'A scheduling rules engine applies your certifications, availability, seniority, and overtime limits before a shift is offered or accepted.',
   },
   {
     q: 'Do my employees need to download an app?',
-    a: 'No download required — it runs in any browser, phone included. Employees open a link, set a password once, and can view their schedule, accept overtime, request time off, and swap shifts.',
+    a: 'No download required — it runs in any browser, phone included. Employees open a link, set a password once, and can view their schedule, accept open shifts and overtime, request time off, and report sick time.',
   },
   {
     q: 'How long does setup take?',

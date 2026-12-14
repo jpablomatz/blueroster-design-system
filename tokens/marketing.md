@@ -1,5 +1,7 @@
 # Marketing foundations (`mkt`) · v0.5
 
+> **Site-level color override (Matz, 2026-12-14).** On the website, blue/700, action/primary and br/primary-dark are #1d4ed8. The published Styleguide Primary/Dark is still #064DB7 (Alex, 2026-12-14); #1d4ed8 is not a Styleguide variable. Values below that show #1d4ed8 follow this override; contrast ratios were recalculated for it.
+
 Status: five decisions approved by István (art direction) on 2026-10-18 and the orange accent decided by Matz on 2026-10-19; the remaining proposals are still open. This is the marketing layer for the questionnaire landing and other blueroster.com pages. It sits **next to** the product kit and never inside it: `tokens.css` (s2d), `br/*` variables and `br-*` components are untouched.
 
 - Figma: *Design System Legacy* → page **Marketing · Foundations** ([561:21](https://www.figma.com/design/k05NWBKMjsvo5hEugQc2Tq/Design-System-Legacy?node-id=561-21)), docs board [566:80](https://www.figma.com/design/k05NWBKMjsvo5hEugQc2Tq/Design-System-Legacy?node-id=566-80)
@@ -94,10 +96,10 @@ Site reference (Wix theme, at the 1802 design width): font_0 Inter Black 100 · 
 | Token | Light page | Navy band |
 |---|---|---|
 | `vertical/mfg/accent` | `#1E75F6` (sourced, `blue/500`) | `#1E75F6` (sourced, `blue/500`) |
-| `vertical/mfg/accent-strong` | `#1d4ed8` (sourced, `blue/700`) | `#F9F9F9` (sourced, `neutral/white`) |
+| `vertical/mfg/accent-strong` | `#1d4ed8` (site override, `blue/700`) | `#F9F9F9` (sourced, `neutral/white`) |
 | `vertical/mfg/on-accent` | `#F9F9F9` (sourced, `neutral/white`) | `#002458` (sourced, `navy/900`) |
 | `vertical/mfg/tint` | `#C7DDFD` (sourced, `blue/100`) | `#063478` (derived, `blue/navy-tint`) |
-| `vertical/mfg/text` | `#1d4ed8` (sourced, `blue/700`) | `#8EBAFA` (sourced, `blue/200`) |
+| `vertical/mfg/text` | `#1d4ed8` (site override, `blue/700`) | `#8EBAFA` (sourced, `blue/200`) |
 | `vertical/health/accent` | `#14B8A6` (sourced, `teal/500`) | `#14B8A6` (sourced, `teal/500`) |
 | `vertical/health/accent-strong` | `#13726E` (derived, `teal/700`) | `#14B8A6` (sourced, `teal/500`) |
 | `vertical/health/on-accent` | `#F9F9F9` (sourced, `neutral/white`) | `#002458` (sourced, `navy/900`) |
@@ -126,7 +128,7 @@ Site reference (Wix theme, at the 1802 design width): font_0 Inter Black 100 · 
 | `text/muted` | `#535353` (sourced) | `#8EBAFA` (sourced) |
 | `text/on-inverse` | `#F9F9F9` (sourced) | `#002458` (sourced) |
 | `border/default` | `#D1D5DB` (sourced) | `#324F78` (derived) |
-| `action/primary` | `#1d4ed8` (sourced) | `#F9F9F9` (sourced) |
+| `action/primary` | `#1d4ed8` (site override, Matz 2026-12-14) | `#F9F9F9` (sourced) |
 | `action/on-primary` | `#F9F9F9` (sourced) | `#002458` (sourced) |
 | `accent/secondary` | `#F66C1E` (sourced, `orange/500`) | `#F66C1E` (sourced, `orange/500`) |
 | `accent/on-secondary` | `#002458` (sourced, `navy/900`) | `#002458` (sourced, `navy/900`) |
@@ -145,7 +147,7 @@ Use `action/primary` for the main CTA button on any page or band. Inside a Navy 
 | Primitive | Hex | Status | Source / formula |
 |---|---|---|---|
 | `blue/500` | `#1E75F6` | sourced | context.md Brand Blue; blueroster.com theme color_18. Mfg accent and non-text elements (Approved by István 2026-10-18) |
-| `blue/700` | `#1d4ed8` | sourced | blueroster.com theme color_19; Legacy br/primary-dark. Mfg / primary buttons on the Light page and accent text (Approved by István 2026-10-18) |
+| `blue/700` | `#1d4ed8` | site override | Site-level override decided by Matz on 2026-12-14. The published Styleguide Primary/Dark (blueroster.com theme color_19, Legacy br/primary-dark) is still `#064DB7`; `#1d4ed8` is not a Styleguide variable. Mfg / primary buttons on the Light page and accent text (approved by István 2026-10-18 with `#064DB7`) |
 | `blue/200` | `#8EBAFA` | sourced | blueroster.com CSS; Legacy br/primary-light |
 | `blue/100` | `#C7DDFD` | sourced | context.md Blue Light; blueroster.com color_16 |
 | `blue/navy-tint` | `#063478` | derived | mix 20% #1E75F6 into #002458 |
@@ -200,7 +202,7 @@ Use `action/primary` for the main CTA button on any page or band. Inside a Navy 
 | `accent/secondary` | `#F66C1E` | `#F66C1E` | vs `#F9F9F9` 2.82:1 ⚠️ · vs `#002458` 5.08:1 |
 | `accent/on-secondary` | `#002458` | `#002458` | Navy on orange 5.08:1 ✅ · white on orange 2.97:1 ❌ |
 
-- Source: Matz's Styleguide (Figma `DAuBM7JWL76akz6WcfnbZ4`, node 1:2), "Secondary/Default" `#F66C1E`, ramp `#903502` → `#FFCDB1`. The Styleguide also confirms `#1d4ed8` as Primary/Dark.
+- Source: Matz's Styleguide (Figma `DAuBM7JWL76akz6WcfnbZ4`, node 1:2), "Secondary/Default" `#F66C1E`, ramp `#903502` → `#FFCDB1`. The Styleguide's Primary/Dark is `#064DB7`; the website uses `#1d4ed8` as a site-level override (Matz, 2026-12-14).
 - Use for highlights, badges and illustration accessories (e.g. the blue men vest). It is below 3:1 on the page bg, so never the only signal for meaning, and **never a button**.
 - Any text on orange is Navy (`accent/on-secondary`), **never white**. For orange-colored text use `orange/900` `#903502` (7.4:1 on `#F9F9F9`).
 - `#FF6B35` (Blue men character sheet v1.0) is not in the Styleguide and is dropped.

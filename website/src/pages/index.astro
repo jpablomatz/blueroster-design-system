@@ -15,7 +15,7 @@ const chips = {
   available: pillars.filter((p) => p.group === "Who's available?").map((p) => p.h1),
   ot: pillars.filter((p) => p.group === "Who's already over OT?").map((p) => p.h1),
 };
-const proofOrder = ['Under 5 minutes', '4.5 h', '78%'];
+const proofOrder = ['Under 5 minutes', '4.5 h'];
 const proofStats = proofOrder.map((value) => STRIP_STATS.find((s) => s.value === value)!);
 const shots = [
   { src: '/assets/product/mockup-gantt-light.webp', alt: 'Production schedule on a desktop screen.' },

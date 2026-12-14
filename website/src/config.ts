@@ -104,9 +104,8 @@ export const SITE = {
   },
 } as const;
 
-/** The proof strip is these three only. One "Illustrative figures" note sits under the strip. */
+/** The proof strip is these two only (swaps stat removed by István via Hemmingway, Dec 14, 2026). One "Illustrative figures" note sits under the strip. */
 export const STRIP_STATS = [
-  { value: '78%', label: 'of swaps without a supervisor' },
   { value: 'Under 5 minutes', label: 'to fill a shift' },
   { value: '4.5 h', label: 'saved every week' },
 ] as const;

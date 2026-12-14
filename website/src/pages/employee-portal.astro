@@ -1,29 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
 
-/** Placeholder (Matz, Dec 14): the real employee portal link is not defined yet. Reuses the existing "desk laptop" Bob pose. */
+/** Placeholder screen. Frames: Alex Grey about-help/employee-portal-v1-desktop.png / -mobile.png (1389:3848 / 1389:3943). Copy: Hemmingway about-v1 v1.1 section 8.
+ * Pose: existing "desk laptop" Bob (decided in round 2). The frame draws the coveralls pose standing. */
 ---
 
 <Base
-  title="Employee portal | Blue Roster"
-  description="Placeholder page for the Blue Roster employee portal."
+  title="Find your company's portal link | Blue Roster"
+  description="Each company sets up its own employee portal. Use the link your company shared with you."
   pageType="portal"
   noindex={true}
 >
-  <section class="page-hero portal-hero">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">Employee portal</p>
-        <h1>The employee portal goes here.</h1>
-        <p class="lede">This page is a placeholder while the portal link is set up.</p>
-        <div class="row">
-          <a class="mkt-button" href="/" data-cta="back_home" data-location="portal">Back to home</a>
-          <a class="mkt-button mkt-button--text" href="/help" data-cta="help_center" data-location="portal">Help center</a>
-        </div>
-      </div>
-      <div class="hub-blueman portal-bob" aria-hidden="true">
+  <section class="band-ice portal-hero">
+    <div class="wrap portal-stack">
+      <div class="portal-bob" aria-hidden="true">
         <img src="/assets/bluemen/desk-laptop.webp" alt="" width="513" height="462" decoding="async" />
       </div>
+      <h1>Find your company's portal link</h1>
+      <p class="lede">Each company sets up its own employee portal. Use the link your company shared with you.</p>
+      <a class="mkt-button portal-back" href="/" data-cta="back_home" data-location="portal">← Back to Blue Roster</a>
     </div>
   </section>
 </Base>
