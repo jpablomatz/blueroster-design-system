@@ -1091,7 +1091,8 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 .portal-stack > * { margin: 0; }
 .portal-stack h1 { font-size: 36px; line-height: 1.15; }
 .portal-stack .lede { font-size: 18px; line-height: 1.5; }
-.portal-bob img { width: 200px; height: auto; display: block; }
+.portal-bob img { width: auto; height: 280px; display: block; }
+@media (max-width: 767px) { .portal-bob img { height: 220px; } }
 a.portal-back { background: var(--mkt-neutral-pure-white); color: var(--br-primary-dark); border-radius: 8px; padding: 12px 22px; min-height: 0; font-size: 15px; filter: none; }
 a.portal-back:hover, a.portal-back:focus-visible { background: var(--mkt-neutral-pure-white); color: var(--br-primary-dark); filter: brightness(0.97); }
 @media (min-width: 768px) {
