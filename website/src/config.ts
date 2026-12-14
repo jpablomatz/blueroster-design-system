@@ -61,7 +61,7 @@ export const HOME_HERO = {
   cardAlt: 'Blue Roster employee app: Overtime opportunities screen.',
 };
 
-/** Confirmed (István, D-cred). Do not name the consulting firm. */
+/** Confirmed (István, D-cred). Home and pillars do not name the consulting firm; only /about names Coleman Consulting Group (Matz, Dec 14, 2026). */
 export const CREDIBILITY_LINE =
   'Built by shift scheduling consultants with 40+ years in the field.';
 

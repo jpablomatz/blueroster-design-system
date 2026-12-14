@@ -29,6 +29,8 @@ These numbers are on the site with an "Illustrative figures" note. They are not 
 - Fire Departments: https://blueroster.com/fire-departments
 - FAQ: https://blueroster.com/faq
 - Contact: https://blueroster.com/contact
+- About: https://blueroster.com/about
+- Help: https://blueroster.com/help
 - Why Blue Roster: https://blueroster.com/why-blue-roster
 - Video: https://blueroster.com/video
 

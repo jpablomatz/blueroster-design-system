@@ -43,7 +43,7 @@
   },
   {
     "from": "/active-scheduling/integrations.html",
-    "to": "/active-scheduling/integrations",
+    "to": "/active-scheduling",
     "code": 301,
     "notes": "Wix .html alias"
   },

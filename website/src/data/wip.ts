@@ -6,7 +6,6 @@ export const wipPages: Record<string, string> = {
   cookies: 'Cookies',
   accessibility: 'Accessibility',
   security: 'Security',
-  help: 'Help',
   careers: 'Careers',
   blog: 'Blog',
   'help/categories/administrator-features': 'Administrator features',

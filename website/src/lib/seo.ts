@@ -117,3 +117,34 @@ export function faqSchema(items: FaqItem[]) {
   assertCleanSchema(node);
   return node;
 }
+
+export function aboutPageSchema(name: string, description: string) {
+  const node = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name,
+    description,
+    url: abs('/about'),
+    about: {
+      '@type': 'Organization',
+      name: SITE.legalName,
+      url: SITE.url,
+      foundingDate: '2019',
+    },
+  };
+  assertCleanSchema(node);
+  return node;
+}
+
+export function helpPageSchema(name: string, description: string) {
+  const node = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name,
+    description,
+    url: abs('/help'),
+    isPartOf: { '@type': 'WebSite', name: SITE.legalName, url: SITE.url },
+  };
+  assertCleanSchema(node);
+  return node;
+}

@@ -34,8 +34,8 @@
   --br-overlay-2: #00000080;
   --br-overlay-3: #00000059;
   --br-primary: #1e75f6;
-  --br-primary-dark: #064db7;
-  --br-primary-dark-sass-rgb: #064db7;
+  --br-primary-dark: #1d4ed8;
+  --br-primary-dark-sass-rgb: #1d4ed8;
   --br-primary-darkest: #002458;
   --br-primary-light: #8ebafa;
   --br-primary-lightest: #c7ddfd;
@@ -92,7 +92,7 @@
   --day-neutral: #535353;
   --day-neutral-white: #f9f9f9;
   --day-primary: #1e75f6;
-  --day-primary-dark: #064db7;
+  --day-primary-dark: #1d4ed8;
   --day-primary-darkest: #002458;
   --day-primary-light: #8ebafa;
   --day-primary-lightest: #c7ddfd;
@@ -766,7 +766,7 @@
   --br-illustration-secondary-light: #ffb891;
   --br-illustration-secondary: #f66c1e;
   --br-illustration-secondary-dark: #da5003;
-  --br-illustration-primary-dark: #064db7;
+  --br-illustration-primary-dark: #1d4ed8;
   --br-event-shift: var(--br-primary);
   --br-event-task: var(--br-primary-light);
   --br-event-overtime: var(--br-semantic1);

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+
+/** Placeholder (Matz, Dec 14): the real employee portal link is not defined yet. Reuses the existing "desk laptop" Bob pose. */
+---
+
+<Base
+  title="Employee portal | Blue Roster"
+  description="Placeholder page for the Blue Roster employee portal."
+  pageType="portal"
+  noindex={true}
+>
+  <section class="page-hero portal-hero">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="eyebrow">Employee portal</p>
+        <h1>The employee portal goes here.</h1>
+        <p class="lede">This page is a placeholder while the portal link is set up.</p>
+        <div class="row">
+          <a class="mkt-button" href="/" data-cta="back_home" data-location="portal">Back to home</a>
+          <a class="mkt-button mkt-button--text" href="/help" data-cta="help_center" data-location="portal">Help center</a>
+        </div>
+      </div>
+      <div class="hub-blueman portal-bob" aria-hidden="true">
+        <img src="/assets/bluemen/desk-laptop.webp" alt="" width="513" height="462" decoding="async" />
+      </div>
+    </div>
+  </section>
+</Base>

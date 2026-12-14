@@ -1,7 +1,7 @@
 ---
 /**
  * Active Scheduling hub — Figma 95vgcOmJbHpvSOiLvybtZj, desktop 1185:3917, mobile 1191:5547.
- * Built: Hero (1185:3958), 13 topics (1185:4027) with the Desk schedule Blue Man (1199:5787 / mobile 1199:5815),
+ * Built: Hero (1185:3958), 12 topics (1185:4027) with the Desk schedule Blue Man (1199:5787 / mobile 1199:5815),
  * hero Blue Man row on mobile (1199:5813), single-button Closing.
  * "8 Pillars" (1185:3967 / mobile 1191:5580) + Desk planning Blue Man (1199:5786, desktop only) and
  * Industry strip (1185:4015 / mobile 1191:5628): built exactly as Figma (István, Dec 7). The 4-col grid "Industries with a page" stays.
@@ -32,7 +32,6 @@ const order: [string, string][] = [
   ['retention', 'Retention'],
   ['schedule-builder', 'Schedule Builder'],
   ['multi-site', 'Multi-Site'],
-  ['integrations', 'Integrations'],
 ];
 /** Figma "Pillar cards" 1185:3972 — titles and bodies verbatim, no eyebrow, no link. */
 const eightPillars: [string, string][] = [
@@ -110,7 +109,7 @@ const topics = order.map(([slug, title]) => ({ ...pillars.find((p) => p.slug ===
     <div class="wrap">
       <div class="v5-head">
         <p class="eyebrow">Active Scheduling</p>
-        <h2>Thirteen questions. One platform.</h2>
+        <h2>Twelve questions. One platform.</h2>
       </div>
       <div class="hub-topic-grid" id="pillars">
         {topics.map((t) => (

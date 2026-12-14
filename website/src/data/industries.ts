@@ -218,7 +218,7 @@ export const industries: Industry[] = [
     features: [
       {
         title: 'Demand-driven surge scheduling',
-        body: 'Connect volume to the schedule. Adjust staffing from inbound volume, order velocity, and seasonal patterns before the gap is on the floor.',
+        body: 'Match the schedule to volume. Adjust staffing from inbound volume, order velocity, and seasonal patterns before the gap is on the floor.',
       },
       {
         id: 'skills-certifications',
@@ -415,7 +415,7 @@ export const industries: Industry[] = [
     features: [
       {
         title: 'Demand-driven surge scheduling',
-        body: 'Connect volume forecasts to your schedule. Blue Roster automatically adjusts staffing levels based on inbound volume, order velocity, and seasonal patterns — before gaps appear.',
+        body: 'Match staffing to your volume plan. Blue Roster adjusts staffing levels around inbound volume, order velocity, and seasonal patterns — before gaps appear.',
       },
       {
         id: 'skills-certifications',
