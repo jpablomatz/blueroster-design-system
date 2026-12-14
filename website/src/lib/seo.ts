@@ -118,13 +118,13 @@ export function faqSchema(items: FaqItem[]) {
   return node;
 }
 
-export function aboutPageSchema(name: string, description: string) {
+export function aboutPageSchema(name: string, description: string, path = '/why-blue-roster') {
   const node = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     name,
     description,
-    url: abs('/about'),
+    url: abs(path),
     about: {
       '@type': 'Organization',
       name: SITE.legalName,

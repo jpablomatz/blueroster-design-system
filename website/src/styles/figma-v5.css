@@ -1124,7 +1124,7 @@ a.portal-back:hover, a.portal-back:focus-visible { background: var(--mkt-neutral
 .about-crumbs a { text-decoration: none; }
 .about-center .about-core { align-self: stretch; justify-content: center; align-items: center; }
 .about-tile img { width: 40px; height: 40px; }
-body[data-page-type="about"] .closing-copy .row { justify-content: center; }
+body[data-page-type="why"] .closing-copy .row { justify-content: center; }
 @media (min-width: 768px) { .about-core li { white-space: nowrap; } }
 .portal-hero { background: var(--mkt-blue-100); }
 
@@ -1158,3 +1158,8 @@ html.nav-open { overflow: hidden; } /* html only: overflow on body too would tur
 .contact-state[data-form-fail] { border-color: #b42318; }
 .contact-state h3 { font-size: 18px; font-weight: var(--font-weight-semibold); line-height: 1.4; margin: 0; }
 .contact-state p { margin: 0; }
+
+/* Why Blue Roster (About merged in, Dec 14, 2026): subtitle under the H1, anchor offsets under the sticky header. */
+.about-hero__sub { font-size: 22px; line-height: 1.3; font-weight: var(--font-weight-semibold); color: var(--mkt-neutral-pure-white); max-width: 36rem; }
+#story, #how { scroll-margin-top: 16px; } /* html already has scroll-padding-top: header height */
+@media (min-width: 768px) { .about-hero__sub { font-size: 28px; } }

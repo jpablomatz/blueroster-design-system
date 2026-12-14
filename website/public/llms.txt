@@ -28,9 +28,8 @@ These numbers are on the site with an "Illustrative figures" note. They are not 
 - Fire Departments: https://blueroster.com/fire-departments
 - FAQ: https://blueroster.com/faq
 - Contact: https://blueroster.com/contact
-- About: https://blueroster.com/about
 - Help: https://blueroster.com/help
-- Why Blue Roster: https://blueroster.com/why-blue-roster
+- Why Blue Roster (who built it, the two apps and how they work): https://blueroster.com/why-blue-roster
 - Video: https://blueroster.com/video
 
 ## Contact
@@ -45,4 +44,4 @@ These numbers are on the site with an "Illustrative figures" note. They are not 
 - There are no testimonials.
 - Demo length is [Pendiente].
 - Questionnaire, early access, demo form, and legal pages are noindex.
-- /blank redirects to /why-blue-roster.
+- /blank redirects to /why-blue-roster. /about redirects to /why-blue-roster#story.

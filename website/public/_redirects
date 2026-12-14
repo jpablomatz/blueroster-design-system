@@ -1,3 +1,6 @@
 # Shift-swaps pillar removed (no swaps in the live app). Cloudflare Pages applies this file.
 /active-scheduling/shift-swaps /active-scheduling/overtime-costs 301
 /active-scheduling/shift-swaps.html /active-scheduling/overtime-costs 301
+# About merged into Why Blue Roster (Matz, Dec 14, 2026)
+/about /why-blue-roster/#story 301
+/about/ /why-blue-roster/#story 301
