@@ -85,9 +85,9 @@
   },
   {
     "from": "/active-scheduling/shift-swaps.html",
-    "to": "/active-scheduling/shift-swaps",
+    "to": "/active-scheduling/overtime-costs",
     "code": 301,
-    "notes": "Wix .html alias"
+    "notes": "Wix .html alias; shift-swaps pillar removed Dec 14, 2026 (no swaps in the live app)"
   },
   {
     "from": "/active-scheduling/skills-certifications.html",
@@ -328,5 +328,11 @@
     "to": "/projects",
     "code": 301,
     "notes": "Wix .html alias"
+  },
+  {
+    "from": "/active-scheduling/shift-swaps",
+    "to": "/active-scheduling/overtime-costs",
+    "code": 301,
+    "notes": "Shift-swaps pillar removed Dec 14, 2026 (no swaps in the live app)"
   }
 ]

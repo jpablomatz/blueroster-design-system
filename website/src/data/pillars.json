@@ -484,11 +484,6 @@
             "text": "[Pendiente: stat sin fuente]"
           },
           {
-            "type": "stat",
-            "value": "78%",
-            "label": "of swaps without a supervisor"
-          },
-          {
             "type": "p",
             "text": "See how demand, rules, certifications, and real-time visibility work together."
           }
@@ -869,11 +864,6 @@
             "text": "[Pendiente: stat sin fuente]"
           },
           {
-            "type": "stat",
-            "value": "78%",
-            "label": "of swaps without a supervisor"
-          },
-          {
             "type": "todo",
             "text": "[Pendiente: stat sin fuente]"
           },
@@ -1050,142 +1040,6 @@
       {
         "q": "How is this different from a scheduling template or spreadsheet?",
         "a": "A template stores a layout; it cannot tell you that someone’s forklift certification expired on Tuesday or that an overtime pickup pushed a person past forty hours. Blue Roster builds the schedule from demand and enforces your rules while it does, so the checks that consume manager hours happen automatically."
-      }
-    ]
-  },
-  {
-    "slug": "shift-swaps",
-    "name": "Shift Swaps",
-    "title": "Shift Swap Software | Blue Roster",
-    "titleNote": "PROPOSAL — exact pillar keyword titles are pending keyword research (Neil B2).",
-    "meta": "Shift swaps that follow your rules. Blue Roster checks certification, availability, and overtime before a swap is approved.",
-    "h1": "Shift Swaps Without the Headache",
-    "lede": "Employees trade shifts in the app. The system checks certifications, hours, and cost before anything is approved — so flexibility never becomes a compliance problem.",
-    "group": "Who's available?",
-    "blurb": "Swaps that approve themselves when the rules allow.",
-    "image": "92f0db_42df71500389481b99690df3cd64418a~mv2.png",
-    "imageAlt": "Two coworkers look at a phone together on the plant floor while another worker walks past.",
-    "sections": [
-      {
-        "h2": "Every swap request lands in a supervisor’s text thread.",
-        "steps": [],
-        "faqs": [],
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Someone needs Thursday off. They text five coworkers, one says yes, and the supervisor finds out at 6am when the wrong person shows up. Or nobody tells anyone. Manual swaps create double-bookings, uncertified coverage, and overtime nobody approved — and they consume the exact hours your supervisors should spend on the floor."
-          }
-        ]
-      },
-      {
-        "h2": "Flexibility your rules can live with",
-        "steps": [
-          {
-            "title": "Employee-initiated, in the app",
-            "body": "Team members post a shift or request a trade from their phone. Eligible coworkers see it immediately — no group texts, no phone tree, no supervisor as switchboard."
-          },
-          {
-            "title": "Automatic rule validation",
-            "body": "Before a swap can complete, the system verifies certifications for the role, weekly hour totals, rest requirements, and overtime cost. Ineligible trades never reach a supervisor."
-          },
-          {
-            "title": "Instant or reviewed approval",
-            "body": "Swaps that pass every rule can approve themselves. Anything that touches cost or an exception routes to the supervisor with the full context attached — no digging required."
-          },
-          {
-            "title": "One source of truth",
-            "body": "The moment a swap completes, the schedule updates everywhere: manager view, employee app, and coverage map. Nobody works from a stale version."
-          }
-        ],
-        "faqs": [],
-        "blocks": []
-      },
-      {
-        "h2": "What changes when the rules do the checking",
-        "steps": [],
-        "faqs": [
-          {
-            "q": "How does automated shift swapping work?",
-            "a": "An employee posts a shift or requests a trade in the mobile app. Blue Roster identifies coworkers who are certified for the role, available, and would not exceed hour limits, then offers the shift to them. When someone accepts, the system validates every rule again before finalizing and updating the schedule for everyone."
-          },
-          {
-            "q": "Can employees swap shifts without manager approval?",
-            "a": "That is configurable. Many operations allow swaps to auto-approve when every rule passes — certification, hours, rest periods, and cost — and require supervisor review only for exceptions. Others route every swap for approval. Both paths keep a full audit trail."
-          },
-          {
-            "q": "How do you prevent uncertified employees from picking up shifts?",
-            "a": "Certifications are attached to each role and to each employee record with expiry dates. A shift requiring a specific certification is only ever offered to employees who currently hold it. An expired credential removes eligibility automatically, without anyone having to remember."
-          },
-          {
-            "q": "Does shift swapping create overtime?",
-            "a": "Not silently. Every proposed swap is evaluated against the accepting employee’s projected weekly hours. If the trade would push them into overtime, the system flags the cost and either blocks it or routes it for explicit approval, depending on your rules."
-          }
-        ],
-        "blocks": [
-          {
-            "type": "stat",
-            "value": "Under 5 minutes",
-            "label": "to fill a shift"
-          },
-          {
-            "type": "stat",
-            "value": "78%",
-            "label": "of swaps without a supervisor"
-          },
-          {
-            "type": "p",
-            "text": "[Pendiente: stat sin fuente]"
-          },
-          {
-            "type": "p",
-            "text": "Fewer double-booking conflicts"
-          },
-          {
-            "type": "p",
-            "text": "[Pendiente: stat sin fuente]"
-          },
-          {
-            "type": "p",
-            "text": "Swaps validated against certifications"
-          },
-          {
-            "type": "p",
-            "text": "See how demand, rules, certifications, and real-time visibility work together."
-          }
-        ]
-      },
-      {
-        "h2": "Give your team flexibility. Keep your rules.",
-        "steps": [],
-        "faqs": [],
-        "blocks": [
-          {
-            "type": "p",
-            "text": "See how Blue Roster turns shift swapping into a self-service process your supervisors never have to referee. [Pendiente: duración de la demo]."
-          },
-          {
-            "type": "p",
-            "text": "[Pendiente: \"Setup in 1 day\" sin fuente]"
-          }
-        ]
-      }
-    ],
-    "faqs": [
-      {
-        "q": "How does automated shift swapping work?",
-        "a": "An employee posts a shift or requests a trade in the mobile app. Blue Roster identifies coworkers who are certified for the role, available, and would not exceed hour limits, then offers the shift to them. When someone accepts, the system validates every rule again before finalizing and updating the schedule for everyone."
-      },
-      {
-        "q": "Can employees swap shifts without manager approval?",
-        "a": "That is configurable. Many operations allow swaps to auto-approve when every rule passes — certification, hours, rest periods, and cost — and require supervisor review only for exceptions. Others route every swap for approval. Both paths keep a full audit trail."
-      },
-      {
-        "q": "How do you prevent uncertified employees from picking up shifts?",
-        "a": "Certifications are attached to each role and to each employee record with expiry dates. A shift requiring a specific certification is only ever offered to employees who currently hold it. An expired credential removes eligibility automatically, without anyone having to remember."
-      },
-      {
-        "q": "Does shift swapping create overtime?",
-        "a": "Not silently. Every proposed swap is evaluated against the accepting employee’s projected weekly hours. If the trade would push them into overtime, the system flags the cost and either blocks it or routes it for explicit approval, depending on your rules."
       }
     ]
   },

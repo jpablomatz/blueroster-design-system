@@ -72,7 +72,12 @@
     },
     {
       "source": "/active-scheduling/shift-swaps.html",
-      "destination": "/active-scheduling/shift-swaps",
+      "destination": "/active-scheduling/overtime-costs",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/shift-swaps",
+      "destination": "/active-scheduling/overtime-costs",
       "permanent": true
     },
     {

@@ -1126,3 +1126,25 @@ a.portal-back:hover, a.portal-back:focus-visible { background: var(--mkt-neutral
 body[data-page-type="about"] .closing-copy .row { justify-content: center; }
 @media (min-width: 768px) { .about-core li { white-space: nowrap; } }
 .portal-hero { background: var(--mkt-blue-100); }
+
+/* ── Mobile menu: fixed panel under the sticky header, works from any scroll position (Matz, Dec 14, 2026) ──
+   Before: .nav-mobile sat in normal flow after the header, so it opened at the top of the page. */
+.nav-mobile {
+  position: fixed;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 49;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 0;
+}
+.nav-mobile[hidden] { display: none !important; }
+html.nav-open { overflow: hidden; } /* html only: overflow on body too would turn body into the scroll container and break the sticky header */
+@media (min-width: 1200px) { .nav-mobile { display: none !important; } }
+
+/* About hero button · István's spec (Dec 14, 2026): white on navy, same pattern as .band-navy (~17:1). */
+.about-hero .mkt-button { background: var(--mkt-neutral-pure-white); color: var(--mkt-navy-900); }
+.about-hero .mkt-button:focus-visible { outline: 2px solid var(--mkt-neutral-pure-white); outline-offset: 2px; }

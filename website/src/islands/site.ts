@@ -12,17 +12,21 @@ function mobileNav(): void {
   const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const panel = document.querySelector<HTMLElement>('[data-nav-panel]');
   if (!toggle || !panel) return;
-  toggle.addEventListener('click', () => {
-    const open = panel.hasAttribute('hidden');
+  const icon = toggle.querySelector<HTMLElement>('.material-icons-outlined');
+  /** One place for open/close: panel, aria, icon and the body scroll lock (html.nav-open). */
+  const set = (open: boolean) => {
     panel.toggleAttribute('hidden', !open);
     toggle.setAttribute('aria-expanded', String(open));
-  });
+    document.documentElement.classList.toggle('nav-open', open);
+    if (icon) icon.textContent = open ? 'close' : 'menu';
+  };
+  toggle.addEventListener('click', () => set(panel.hasAttribute('hidden')));
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || panel.hasAttribute('hidden')) return;
-    panel.setAttribute('hidden', '');
-    toggle.setAttribute('aria-expanded', 'false');
+    set(false);
     toggle.focus();
   });
+  window.matchMedia('(min-width: 1200px)').addEventListener('change', (e) => { if (e.matches) set(false); });
 }
 
 /** Header dropdowns (desktop + mobile nav): button[aria-expanded] + panel[hidden]. Esc closes, outside click closes. */
