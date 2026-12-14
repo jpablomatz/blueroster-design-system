@@ -1147,5 +1147,7 @@ html.nav-open { overflow: hidden; } /* html only: overflow on body too would tur
 @media (min-width: 1200px) { .nav-mobile { display: none !important; } }
 
 /* About hero button · István's spec (Dec 14, 2026): white on navy, same pattern as .band-navy (~17:1). */
-.about-hero .mkt-button { background: var(--mkt-neutral-pure-white); color: var(--mkt-navy-900); }
-.about-hero .mkt-button:focus-visible { outline: 2px solid var(--mkt-neutral-pure-white); outline-offset: 2px; }
+/* Final spec (István, Dec 14, 2026): Neutral/White #F9F9F9 background, #1D4ED8 text; hover = underline only, no filter. */
+.about-hero .mkt-button { background: var(--mkt-neutral-white); color: var(--mkt-action-primary); }
+.about-hero .mkt-button:hover { filter: none; text-decoration: underline; text-underline-offset: 3px; }
+.about-hero .mkt-button:focus-visible { outline: 2px solid var(--mkt-neutral-pure-white); outline-offset: 2px; filter: none; }
