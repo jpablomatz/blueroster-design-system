@@ -529,7 +529,8 @@ section.v5-how { background: var(--mkt-neutral-pure-white); padding-block: 128px
 
 /* Home · 4 Proof 1287:188: stats 282 left, gap 64, Blue Man centered over head (+48) */
 section.v5-proof { background: var(--mkt-neutral-pure-white); padding-block: 128px; }
-.v5-proof-grid { display: grid; grid-template-columns: 282px 1fr; gap: 64px; align-items: start; }
+/* Stat column removed (Marco Q13, Dec 22, 2026): single centered column. */
+.v5-proof-grid { display: grid; grid-template-columns: 1fr; gap: 64px; align-items: start; }
 .v5-stat-col { display: flex; flex-direction: column; gap: 24px; }
 .v5-proof-main { display: flex; flex-direction: column; align-items: center; gap: 48px; }
 
@@ -1024,6 +1025,8 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 .about-crumbs, .about-crumbs a { font-size: 14px; color: rgb(255 255 255 / 0.85); }
 .about-eyebrow { font-size: 13px; font-weight: var(--font-weight-semibold); letter-spacing: 0.12em; color: rgb(255 255 255 / 0.9); }
 .about-hero__lede { font-size: 18px; line-height: 1.4; color: rgb(255 255 255 / 0.92); max-width: 36rem; }
+/* Official Coleman logo: white lettering on transparent, so it sits on the dark hero only (Marco Q2). */
+.about-coleman-logo { display: block; width: 200px; height: auto; margin-top: 12px; }
 .about-origin, .about-why, .about-how, .about-active, .about-cred, .help-body, .help-more { padding-block: 64px; }
 .about-center { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; max-width: 46rem; margin-inline: auto; }
 .about-center > * { margin: 0; }

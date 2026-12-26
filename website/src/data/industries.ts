@@ -77,7 +77,6 @@ export const industries: Industry[] = [
       "Manual scheduling isn't just inefficient — in manufacturing, it's a safety risk, a compliance liability, and a direct hit to output.",
     painH2: 'Three ways reactive scheduling hurts your operation.',
     problemCards: [
-      { value: '4.5 h', title: 'Saved every week', body: 'That time belongs on the production floor.' },
       {
         id: 'overtime-costs',
         title: 'Overtime costs out of control',
@@ -105,7 +104,7 @@ export const industries: Industry[] = [
         body: 'When a certified operator calls in sick, Blue Roster looks for someone certified, available, and under overtime — before the line feels it.',
       },
     ],
-    howH2: 'From gap to covered in under 5 minutes.',
+    howH2: 'From gap to covered.',
     howSub: "Blue Roster's Active Scheduling engine handles the process — certifications, availability, and overtime — every time.",
     steps: [
       {
@@ -160,7 +159,7 @@ export const industries: Industry[] = [
   {
     slug: 'logistics',
     title: 'Warehouse & Logistics Shift Scheduling | Blue Roster',
-    meta: 'Peak season staffing without the group text. Blue Roster fills certified warehouse shifts in under 5 minutes.',
+    meta: 'Peak season staffing without the group text. Blue Roster fills certified warehouse shifts.',
     eyebrow: 'Blue Roster for Logistics',
     h1: "Peak season hits hard when your schedule isn't ready.",
     sub: 'Blue Roster keeps the DC staffed for peak season and daily surges — with people certified for the equipment.',
@@ -196,7 +195,7 @@ export const industries: Industry[] = [
                 body: 'Unpredictable scheduling and uneven overtime are hard on a warehouse crew. Blue Roster offers overtime by your rules.',
       },
     ],
-    howH2: 'From gap to covered in under 5 minutes.',
+    howH2: 'From gap to covered.',
     howSub: 'The same three checks — certified, available, under overtime — applied to the dock, the aisle, and the surge.',
     steps: [
       {
@@ -286,7 +285,7 @@ export const industries: Industry[] = [
                 body: 'The person who answers is not always the person who should take the hours. Blue Roster flags who is already over overtime before you make the call.',
       },
     ],
-    howH2: 'From gap to covered in under 5 minutes.',
+    howH2: 'From gap to covered.',
     howSub: 'Credential, availability, overtime. Then the offer.',
     steps: [
       {

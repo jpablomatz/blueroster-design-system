@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import ProofStrip from '../components/ProofStrip.astro';
 import Closing from '../components/Closing.astro';
 import BlueMan from '../components/BlueMan.astro';
 import pillars from '../data/pillars.json';
 import { homeFaqs } from '../data/faq';
-import { CREDIBILITY_LINE, HOME_HERO, STRIP_STATS } from '../config';
+import { CREDIBILITY_LINE, HOME_HERO } from '../config';
 import { faqSchema, organizationSchema, softwareSchema, websiteSchema } from '../lib/seo';
 
 const groups = ["Who's certified?", "Who's available?", "Who's already over OT?", 'Runs the whole operation'];
@@ -15,8 +14,6 @@ const chips = {
   available: pillars.filter((p) => p.group === "Who's available?").map((p) => p.h1),
   ot: pillars.filter((p) => p.group === "Who's already over OT?").map((p) => p.h1),
 };
-const proofOrder = ['Under 5 minutes', '4.5 h'];
-const proofStats = proofOrder.map((value) => STRIP_STATS.find((s) => s.value === value)!);
 const shots = [
   { src: '/assets/product/mockup-gantt-light.webp', alt: 'Production schedule on a desktop screen.' },
   { src: '/assets/product/mockup-phone-overtime.webp', alt: 'Overtime on a phone.', phone: true },
@@ -37,7 +34,6 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
   jsonLd={jsonLd}
 >
   <Hero {...HOME_HERO} />
-  <ProofStrip />
 
   <section class="quiz-entry-band">
     <div class="wrap">
@@ -124,14 +120,6 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
 
   <section class="v5-proof">
     <div class="wrap v5-proof-grid">
-      <div class="v5-stat-col">
-        {proofStats.map((stat) => (
-          <article class="v5-stat">
-            <span class="stat-value">{stat.value}</span>
-            <span class="stat-label">{stat.label}</span>
-          </article>
-        ))}
-      </div>
       <div class="v5-proof-main">
         <BlueMan pose="workers-handshake" width={372} height={352} hideMobile />
         <div class="v5-head">

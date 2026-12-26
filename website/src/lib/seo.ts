@@ -32,7 +32,6 @@ export function organizationSchema() {
     url: SITE.url,
     logo: abs('/brand/logo-full.svg'),
     telephone: SITE.phoneTel,
-    email: SITE.email,
     address: {
       '@type': 'PostalAddress',
       streetAddress: SITE.address.street,

@@ -4,7 +4,8 @@
  * Order: hero, Passive vs Active + 4 pieces, Two apps + diagram + Bob video, story (#story: origin, why the consultants built it, experience), closing.
  * Frames: Alex Grey about-help/about-v1-*.png (Figma 95vgcOmJbHpvSOiLvybtZj, 1364:3661 / 1386:3741).
  * Copy: Hemmingway copy-new/about-v1-hemmingway.md v1.1 "FIGMA PASTE" block plus the merge tweaks of Dec 14, 2026 (eyebrow, subtitle, 4-pieces H2).
- * Coleman Consulting Group named (text only); Founded 2019. Swaps and availability are not on this page.
+ * Coleman Consulting Group, LLC named with Marco's Q1 sentence; official Coleman logo (header asset of coleman-consulting.com) in the dark hero; Founded 2019.
+ * Q4 (Marco, Dec 22, 2026): origin section uses his paragraph verbatim. Q9: English captions track from the video's own on-screen text. Swaps and availability are not on this page.
  * Not built (hidden layers / debug tags in the frame): Pendiente tags, diagram legend, "Decision back to the employee" row, "Audit day" quote,
  * integrations box, team names.
  */
@@ -51,6 +52,7 @@ const capabilities = [
       <h1>Built by shift scheduling consultants. Made for the people who run the shifts.</h1>
       <p class="about-hero__sub">Passive tools show you the gap. Active Scheduling closes it.</p>
       <p class="about-hero__lede">Blue Roster is an Active Scheduling platform for shift-based operations, built by consultants with 40+ years in shift scheduling.</p>
+      <img class="about-coleman-logo" src="/brand/coleman-consulting-group-logo.png" alt="Coleman Consulting Group" width="1280" height="400" />
       <a class="mkt-button mkt-button--l" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
     </div>
   </section>
@@ -138,6 +140,7 @@ const capabilities = [
         <div class="about-video__frame">
           <video controls playsinline preload="metadata" poster="/assets/video/bob-video4-poster.webp" width="1280" height="720">
             <source src="/assets/video/bob-video4.mp4" type="video/mp4" />
+            <track kind="captions" srclang="en" label="English" src="/assets/video/bob-video4.en.vtt" />
             Your browser can't play this video. <a href="/assets/video/bob-video4.mp4">Download the video</a>.
           </video>
         </div>
@@ -155,8 +158,7 @@ const capabilities = [
     <div class="wrap about-origin__grid">
       <div class="about-center">
         <h2>It started in the field.</h2>
-        <p>Blue Roster came out of Coleman Consulting Group, a firm of shift scheduling consultants working inside 24/7 operations. The team wanted an easier way to help the companies it advised. So it built a tool.</p>
-        <p>That tool became Blue Roster. Today it's a platform of its own, built for the day-to-day of the schedule.</p>
+        <p>Coleman Consulting Group has spent 40+ years helping employers align capital, schedules, and people so the model stops leaking money and the change sticks. Most 24-hour and multi-shift operations run a workforce model that looks fine on paper but quietly costs them overtime, turnover, missed service, and idle capacity. Blue Roster was built to carry that scheduling expertise into a tool companies can use every day, matching staffing to demand and keeping the right certified people on every shift, so companies produce better and their employees rest better.</p>
       </div>
       <BlueMan pose="coveralls" width={126} height={271} widthMobile={103} heightMobile={220} />
     </div>
@@ -179,7 +181,7 @@ const capabilities = [
   <section class="about-cred">
     <div class="wrap about-center">
       <h2>Experience you can schedule around.</h2>
-      <p>Blue Roster comes out of Coleman Consulting Group, a firm of shift scheduling consultants with 40+ years of experience.</p>
+      <p>Blue Roster was developed by Coleman Consulting Group, LLC, shift schedule consultants for 24/7 operations with 40+ years of experience.</p>
       <p class="about-founded">Founded 2019.</p>
       <p>Built for operations that can't afford gaps: manufacturing, logistics, healthcare and fire departments.</p>
     </div>

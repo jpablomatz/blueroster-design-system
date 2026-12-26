@@ -50,7 +50,7 @@ export const HOME_HEADLINES = {
  */
 export const HOME_HERO = {
   h1: HOME_HEADLINES[HOME_H1].h1,
-  sub: 'Blue Roster finds who can cover it: certified, available, not already over OT. In\u00A0under\u00A05\u00A0minutes.',
+  sub: 'Blue Roster finds who can cover it: certified, available, not already over OT.',
   photo: {
     imageSrc: '/assets/img/hero-home-mezz-s5903-enhanced-REFERENCE_PROPOSAL.webp',
     imageSrcMobile: '/assets/img/hero-home-mezz-s5903-enhanced-REFERENCE_PROPOSAL-mobile.webp',
@@ -103,12 +103,6 @@ export const SITE = {
     instagram: 'https://www.instagram.com/bluerostersoftware/',
   },
 } as const;
-
-/** The proof strip is these two only (swaps stat removed by István via Hemmingway, Dec 14, 2026). One "Illustrative figures" note sits under the strip. */
-export const STRIP_STATS = [
-  { value: 'Under 5 minutes', label: 'to fill a shift' },
-  { value: '4.5 h', label: 'saved every week' },
-] as const;
 
 /** Outside the 3-stat strip. Exact string. Not in JSON-LD. */
 export const EXAMPLE_544 = 'Example: 544 lost hours = 68 shifts';
