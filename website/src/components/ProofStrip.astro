@@ -1,18 +1,20 @@
 ---
-import { STRIP_STATS } from '../config';
-import StatNote from './StatNote.astro';
+import { HOME_HEADLINES } from '../config';
+
+/* Approved brand message (István, Dec 26, 2026). Replaces the removed stats strip; no figures. */
+const phrases = HOME_HEADLINES.A.h1.split(/(?<=\.)\s+/);
+const icons = ['verified', 'calendar', 'bolt'];
 ---
 
-<section class="proof-strip" aria-label="Figures">
+<section class="proof-strip" aria-label="Active Scheduling">
   <div class="wrap">
     <div class="proof-strip__row">
-      {STRIP_STATS.map((stat) => (
+      {phrases.map((phrase, i) => (
         <p>
-          <span class="stat-value">{stat.value}</span>
-          <span class="stat-label">{stat.label}</span>
+          <img class="feature-icon" src={'/assets/icons/feature-' + icons[i] + '.svg'} alt="" width="48" height="48" />
+          <span class="proof-strip__text">{phrase}</span>
         </p>
       ))}
     </div>
-    <StatNote />
   </div>
 </section>

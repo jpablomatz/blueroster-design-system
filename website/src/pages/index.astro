@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import ProofStrip from '../components/ProofStrip.astro';
 import Closing from '../components/Closing.astro';
 import BlueMan from '../components/BlueMan.astro';
 import pillars from '../data/pillars.json';
@@ -34,6 +35,7 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
   jsonLd={jsonLd}
 >
   <Hero {...HOME_HERO} />
+  <ProofStrip />
 
   <section class="quiz-entry-band">
     <div class="wrap">

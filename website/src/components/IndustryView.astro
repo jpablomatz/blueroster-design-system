@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from './Hero.astro';
+import ProofStrip from './ProofStrip.astro';
 import Closing from './Closing.astro';
 import BlueMan from './BlueMan.astro';
 import type { Industry } from '../data/industries';
@@ -64,9 +65,11 @@ const desk = {
     </div>
   </div>
 
+  <ProofStrip />
+
   <section class="v5-cost" data-copy-status={copyStatus}>
-    <BlueMan class="v5-cost-bust" pose={bust.pose} width={bust.w} height={bust.h} widthMobile={bust.mw} heightMobile={bust.mh} hideMobile />
     <div class="wrap">
+      <BlueMan class="v5-cost-bust" pose={bust.pose} width={bust.w} height={bust.h} widthMobile={bust.mw} heightMobile={bust.mh} hideMobile />
       <div class="v5-head">
         <p class="eyebrow">{page.problemEyebrow}</p>
         <h2>{page.problemH2}</h2>
