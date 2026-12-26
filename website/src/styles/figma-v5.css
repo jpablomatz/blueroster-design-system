@@ -286,15 +286,7 @@ a.header-cta.mkt-button {
 .faq-open { padding: 16px 0; border-top: 1px solid var(--mkt-neutral-gray-300); }
 .faq-open h3 { font-size: 18px; margin-bottom: 8px; }
 .questions { position: relative; overflow: hidden; }
-.questions .bust-crop {
-  position: absolute;
-  left: -230px;
-  bottom: 0;
-  margin: 0;
-}
-@media (max-width: 767px) {
-  .questions .bust-crop { left: -40px; }
-}
+.questions .bust-crop { display: none; }
 
 .ticker-strip { background: var(--band-mist); min-height: 60px; display: flex; align-items: center; }
 .ticker-strip ul {
@@ -745,8 +737,6 @@ section.questions { background: var(--mkt-neutral-pure-white); }
   .v5-statement-stat .stat-value { font-size: 32px; line-height: 1.1; }
   .v5-statement-stat .stat-label { font-size: 15px; }
 
-  /* FAQ mobile: bust sits under the list instead of over the text */
-  .questions .bust-crop { position: static; margin: 32px 0 -64px -60px; }
   /* FAQ mobile */
   .v5-faq .faq-open { padding-block: 20px; }
 
@@ -968,14 +958,7 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 /* Hub · 8 Pillars (1185:3967 / 1191:5580): white, py128 (mobile 72), head 760, cards 282 gap 24 (mobile 350, gap 10) */
 .hub-eight { background: var(--mkt-neutral-pure-white, #fff); padding-block: 72px; position: relative; }
 .hub-eight .v5-head { max-width: 760px; margin-inline: auto; }
-.hub-blueman--eight { display: none; }
-@media (min-width: 1024px) { .hub-eight { padding-block: 128px; } }
-/* Desk planning Blue Man (1199:5786): 153×160, x93, bottom of the section; desktop only (not in mobile frame) */
-@media (min-width: 1280px) {
-  .hub-eight { padding-bottom: 201px; } /* Figma: cards end 678 → section end 879 (room for the Blue Man) */
-  .hub-blueman--eight { display: block; position: absolute; left: max(93px, calc(50% - 627px)); bottom: 0; }
-  .hub-blueman--eight img { width: 153px; height: auto; display: block; }
-}
+@media (min-width: 1024px) { .hub-eight { padding-block: 128px 48px; } }
 /* Hub · Industry strip (1185:4015 / 1191:5628): #F9F9F9, rules #D1D5DB, 15px Medium #535353, dots #8EBAFA */
 .hub-strip { background: var(--mkt-surface-page); border-block: 1px solid var(--br-neutral-light); padding: 16px 20px; }
 .hub-strip__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; font-size: 14px; line-height: 1.4; }
@@ -1220,3 +1203,12 @@ html.nav-open { overflow: hidden; } /* html only: overflow on body too would tur
 
 /* Let the existing three-item list wrap on tablet instead of overflowing. */
 @media (min-width: 768px) { .about-core { flex-wrap: wrap; row-gap: 8px; } }
+
+/* Home FAQ: full Blue Man inside the container, left of the questions (same layout as industry cost sections). */
+@media (min-width: 1024px) {
+  .questions > .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 64px; align-items: center; }
+  .questions .section-head { grid-column: 2; grid-row: 1; max-width: none; margin-inline: 0; text-align: left; }
+  .questions .v5-faq { grid-column: 2; grid-row: 2; max-width: none; margin-inline: 0; }
+  .questions .bust-crop { display: flex; position: static; grid-column: 1; grid-row: 1 / span 2; width: 100%; max-width: var(--bm-w); height: auto; margin: 0; justify-self: start; animation: none; transform: none; }
+  .questions .bust-crop img { width: 100%; height: auto; object-fit: contain; }
+}

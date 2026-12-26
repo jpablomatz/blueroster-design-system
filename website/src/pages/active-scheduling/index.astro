@@ -3,7 +3,7 @@
  * Active Scheduling hub — Figma 95vgcOmJbHpvSOiLvybtZj, desktop 1185:3917, mobile 1191:5547.
  * Built: Hero (1185:3958), 12 topics (1185:4027) with the Desk schedule Blue Man (1199:5787 / mobile 1199:5815),
  * hero Blue Man row on mobile (1199:5813), single-button Closing.
- * "8 Pillars" (1185:3967 / mobile 1191:5580) + Desk planning Blue Man (1199:5786, desktop only) and
+ * "8 Pillars" (1185:3967 / mobile 1191:5580; Desk planning Blue Man removed per István, Dec 26, 2026) and
  * Industry strip (1185:4015 / mobile 1191:5628): built exactly as Figma (István, Dec 7). The 4-col grid "Industries with a page" stays.
  * Not built: "In action" stats (1185:4100: no sourced values, with it the Arms up Blue Man 1199:5817 on mobile).
  */
@@ -91,9 +91,6 @@ const topics = order.map(([slug, title]) => ({ ...pillars.find((p) => p.slug ===
           </article>
         ))}
       </div>
-    </div>
-    <div class="hub-blueman hub-blueman--eight" aria-hidden="true">
-      <img src="/assets/bluemen/desk-planning.webp" alt="" width="153" height="160" loading="lazy" decoding="async" />
     </div>
   </section>
 
