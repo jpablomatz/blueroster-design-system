@@ -12,12 +12,13 @@ const industryName = page.name ?? page.slug[0].toUpperCase() + page.slug.slice(1
 const pagePath = page.path ?? `/${page.slug}`;
 const crumbs = [
   { name: 'Home', path: '/' },
-  { name: 'Industries', path: '/industries' },
+  /* /industries is a Work-in-progress page: point the crumb at the Home industries section instead. */
+  { name: 'Industries', path: '/#industries' },
   { name: industryName, path: pagePath },
 ];
 const heroCrumbs = [
   { href: '/', label: 'Home' },
-  { href: '/industries', label: 'Industries' },
+  { href: '/#industries', label: 'Industries' },
   { label: industryName, current: true },
 ];
 const copyStatus = page.copyPending ? 'pending-hemmingway' : undefined;

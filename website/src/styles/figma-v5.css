@@ -551,7 +551,9 @@ section.v5-industries { padding-block: 128px; }
 section.v5-cost { position: relative; overflow: hidden; background: var(--mkt-neutral-pure-white); padding-block: 128px; }
 .v5-cost .v5-head { max-width: 760px; margin-inline: auto; }
 .v5-stat-row { display: flex; justify-content: center; gap: 24px; margin-top: 48px; align-items: flex-start; }
+/* Desktop: anchored to the bottom edge (47px below it, as in Figma) so the bust keeps the same crop now that the stat row is gone (Marco Q13). Below 1200px the section is taller and the original top offset already shows the bust. */
 .v5-cost-bust { position: absolute; left: calc(var(--bm-w) * -0.475); top: 361px; margin: 0; }
+@media (min-width: 1200px) { .v5-cost-bust { top: auto; bottom: -47px; } }
 /* Industry · Where it breaks down 1254:278: #EAF2FE, py 128; br/problem-card 1180:629 gap 12 */
 section.v5-where { padding-block: 128px; }
 .v5-problem-card { gap: 12px; }
@@ -924,6 +926,8 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 }
 /* Desktop: Desk schedule Blue Man in the band's bottom-right corner (1199:5787: 212×240, x1175, bottom 0) */
 @media (min-width: 1280px) {
+  /* 12 cards now fill the last row (Shift Swaps restored): leave room below the grid for the 240px illustration. */
+  .hub-topics { padding-bottom: 264px; }
   .hub-blueman--topics { position: absolute; right: max(53px, calc(50% - 667px)); bottom: 0; margin: 0; }
   .hub-blueman--topics img { width: 212px; }
 }
@@ -1092,6 +1096,9 @@ a.header-cta.mkt-button { width: auto; min-width: 124px; flex: none; white-space
 .portal-hero { padding-block: 64px 80px; min-height: 480px; display: grid; align-items: center; }
 .portal-stack { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; max-width: 40rem; }
 .portal-stack > * { margin: 0; }
+.portal-hero { grid-template-columns: minmax(0, 1fr); }
+.portal-stack { min-width: 0; }
+.portal-stack .portal-addresses { max-width: 100%; overflow-wrap: anywhere; }
 .portal-stack h1 { font-size: 36px; line-height: 1.15; }
 .portal-stack .lede { font-size: 18px; line-height: 1.5; }
 .portal-bob img { width: auto; height: 280px; display: block; }
