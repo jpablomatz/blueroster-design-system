@@ -1,4 +1,4 @@
-import { captureAttribution, hasGlobalPrivacyControl, loadTags, track, trackCta } from './analytics';
+import { captureAttribution, config, hasGlobalPrivacyControl, loadTags, track, trackCta } from './analytics';
 
 function headerShadow(): void {
   const header = document.querySelector('[data-header]');
