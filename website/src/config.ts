@@ -72,10 +72,12 @@ export const ANALYTICS = {
   linkedInPartnerId: '',
 } as const;
 
-/** Placeholder form endpoints. Empty = the browser does not POST anywhere. */
+/** FormSubmit delivers submissions by email. No secrets are required.
+ * After activation, replace the plain address with the random alias FormSubmit provides. */
+export const FORM_ACTION = 'https://formsubmit.co/jpmartinez@blueroster.com';
 export const FORM_ENDPOINTS = {
-  contact: '',
-  demo: '',
+  contact: 'https://formsubmit.co/ajax/jpmartinez@blueroster.com',
+  demo: 'https://formsubmit.co/ajax/jpmartinez@blueroster.com',
   waitlist: '',
 } as const;
 

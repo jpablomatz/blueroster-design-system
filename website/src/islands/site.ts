@@ -131,16 +131,10 @@ function scrollDepth(): void {
 }
 
 function video(): void {
-  const button = document.querySelector<HTMLButtonElement>('[data-video]');
-  if (!button) return;
-  button.addEventListener('click', () => {
-    const id = button.dataset.video || 'home-cut';
-    track('video_play', { video_id: id });
-    button.disabled = true;
-    const note = document.createElement('p');
-    note.className = 'todo';
-    note.textContent = 'PLACEHOLDER · Video file is not in this handoff. video_complete is not fired.';
-    button.after(note);
+  document.querySelectorAll<HTMLVideoElement>('video[data-video-id]').forEach((player) => {
+    player.addEventListener('play', () => {
+      track('video_play', { video_id: player.dataset.videoId || '' });
+    }, { once: true });
   });
 }
 
@@ -149,45 +143,108 @@ function isEmail(value: string): boolean {
 }
 
 function contactForm(): void {
-  const form = document.querySelector<HTMLFormElement>('[data-form="contact"]');
-  if (!form) return;
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const name = form.querySelector<HTMLInputElement>('[name="name"]');
-    const email = form.querySelector<HTMLInputElement>('[name="email"]');
-    let invalid = false;
-    const setError = (input: HTMLInputElement | null, message: string) => {
-      if (!input) return;
-      const slot = form.querySelector<HTMLElement>(`[data-error-for="${input.name}"]`);
-      const bad = message.length > 0;
-      input.setAttribute('aria-invalid', String(bad));
-      if (slot) {
-        slot.hidden = !bad;
-        slot.textContent = message;
+  document.querySelectorAll<HTMLFormElement>('[data-form="contact"], [data-form="demo"]').forEach((form) => {
+    const kind = form.dataset.form === 'demo' ? 'demo' : 'contact';
+    const industry = form.querySelector<HTMLSelectElement>('[name="industry"]');
+    if (kind === 'demo' && industry) {
+      try {
+        const quiz = JSON.parse(sessionStorage.getItem('br-quiz') || '{}') as { industry?: string };
+        const labels: Record<string, string> = {
+          logistics: 'Logistics',
+          manufacturing: 'Manufacturing',
+          healthcare: 'Healthcare',
+          'fire-departments': 'Fire Departments',
+          other: 'Other',
+        };
+        const label = quiz.industry ? labels[quiz.industry] : undefined;
+        if (label && Array.from(industry.options).some((o) => o.value === label)) industry.value = label;
+      } catch {
+        /* The questionnaire is optional. */
       }
-      if (bad) invalid = true;
-    };
-    setError(name, name && name.value.trim() ? '' : 'Please enter your name.');
-    setError(email, email && isEmail(email.value.trim()) ? '' : 'Please enter a valid work email.');
-    const fail = document.querySelector<HTMLElement>('[data-form-fail]');
-    const ok = document.querySelector<HTMLElement>('[data-form-success]');
-    if (invalid) {
+    }
+
+    let pending = false;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (pending) return;
+      const name = form.querySelector<HTMLInputElement>('[name="name"]');
+      const email = form.querySelector<HTMLInputElement>('[name="email"]');
+      let invalid = false;
+      const setError = (input: HTMLInputElement | null, message: string) => {
+        if (!input) return;
+        const slot = form.querySelector<HTMLElement>('[data-error-for="' + input.name + '"]');
+        const bad = message.length > 0;
+        input.setAttribute('aria-invalid', String(bad));
+        if (slot) {
+          slot.hidden = !bad;
+          slot.textContent = message;
+        }
+        if (bad) invalid = true;
+      };
+      setError(name, name && name.value.trim() ? '' : 'Please enter your name.');
+      setError(email, email && isEmail(email.value.trim()) ? '' : 'Please enter a valid work email.');
+      const fail = form.querySelector<HTMLElement>('[data-form-fail]');
+      const ok = form.querySelector<HTMLElement>('[data-form-success]');
       if (fail) fail.hidden = true;
       if (ok) ok.hidden = true;
-      return;
-    }
-    const endpoint = config().endpoints.contact;
-    track('contact_submit', {
-      industry: form.querySelector<HTMLSelectElement>('[name="industry"]')?.value || '',
-      placeholder: endpoint ? 'false' : 'true',
+      if (invalid) {
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        return;
+      }
+
+      const honey = form.querySelector<HTMLInputElement>('[name="_honey"]');
+      if (honey?.value) return;
+
+      const endpoint = config().endpoints[kind];
+      if (!endpoint) {
+        if (fail) fail.hidden = false;
+        return;
+      }
+
+      captureAttribution();
+      const payload: Record<string, string> = {};
+      new FormData(form).forEach((value, key) => {
+        if (typeof value === 'string') payload[key] = value;
+      });
+      const selectedIndustry = industry?.value || '';
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      pending = true;
+      if (button) button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 20000);
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error('Form submission failed');
+        const result = (await response.json()) as { success?: boolean | string };
+        if (result.success !== true && result.success !== 'true') throw new Error('Form submission failed');
+
+        if (ok) ok.hidden = false;
+        form.reset();
+        captureAttribution();
+        try {
+          if (kind === 'demo') {
+            track('demo_booked', { industry: selectedIndustry, demo_length: 45, source_page: location.pathname });
+          } else {
+            track('contact_submit', { industry: selectedIndustry, placeholder: 'false' });
+          }
+        } catch {
+          /* Analytics must not affect a successful submission. */
+        }
+      } catch {
+        if (fail) fail.hidden = false;
+      } finally {
+        window.clearTimeout(timeout);
+        pending = false;
+        if (button) button.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
     });
-    if (!endpoint) {
-      if (ok) ok.hidden = true;
-      if (fail) fail.hidden = false;
-      return;
-    }
-    // Endpoint is a placeholder string until the team sets FORM_ENDPOINTS.contact.
-    if (ok) ok.hidden = false;
   });
 }
 
@@ -217,110 +274,6 @@ function waitlistForm(): void {
   });
 }
 
-/** Book a demo: interactive PREVIEW only. No scheduler connected; nothing is sent or stored. */
-function demoForm(): void {
-  const form = document.querySelector<HTMLFormElement>('[data-form="demo"]');
-  if (!form) return;
-  const calendar = form.querySelector<HTMLElement>('[data-calendar]');
-  const times = form.querySelector<HTMLElement>('[data-times]');
-  const confirm = document.querySelector<HTMLElement>('[data-demo-confirm]');
-  let day = '';
-  let time = '';
-
-  // Real dates: the current week from Sunday, through today + 13. Past days are disabled.
-  if (calendar) {
-    calendar.querySelectorAll('button, .calendar-pad').forEach((el) => el.remove());
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const first = new Date(today);
-    first.setDate(today.getDate() - today.getDay());
-    const last = new Date(today);
-    last.setDate(today.getDate() + 13);
-    const fmt = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    for (const d = new Date(first); d <= last; d.setDate(d.getDate() + 1)) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = String(d.getDate());
-      const label = fmt.format(d);
-      button.setAttribute('aria-label', label);
-      button.dataset.day = label;
-      if (d < today) {
-        button.disabled = true;
-      } else {
-        button.setAttribute('aria-pressed', 'false');
-      }
-      calendar.append(button);
-    }
-  }
-
-  const slot = (name: string) => form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
-  const showError = (name: string, message: string) => {
-    const el = slot(name);
-    if (!el) return;
-    el.hidden = !message;
-    el.textContent = message;
-  };
-  const pick = (group: HTMLElement | null, attr: 'day' | 'time', onPick: (v: string) => void) => {
-    group?.addEventListener('click', (event) => {
-      const button = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>('button');
-      if (!button || button.disabled || !group.contains(button)) return;
-      group.querySelectorAll<HTMLButtonElement>('button[aria-pressed]').forEach((b) => {
-        const on = b === button;
-        b.classList.toggle('is-selected', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
-      onPick(button.dataset[attr] || button.textContent || '');
-      showError(attr, '');
-    });
-  };
-  form.querySelectorAll<HTMLInputElement>('[name="name"], [name="email"]').forEach((input) => {
-    input.addEventListener('input', () => {
-      if (input.getAttribute('aria-invalid') !== 'true') return;
-      input.setAttribute('aria-invalid', 'false');
-      showError(input.name, '');
-    });
-  });
-  pick(calendar, 'day', (v) => { day = v; });
-  pick(times, 'time', (v) => { time = v; });
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const name = form.querySelector<HTMLInputElement>('[name="name"]');
-    const email = form.querySelector<HTMLInputElement>('[name="email"]');
-    let invalid = false;
-    const setError = (input: HTMLInputElement | null, message: string) => {
-      if (!input) return;
-      input.setAttribute('aria-invalid', String(message.length > 0));
-      showError(input.name, message);
-      if (message) invalid = true;
-    };
-    showError('day', day ? '' : 'Please pick a day.');
-    showError('time', time ? '' : 'Please pick a time.');
-    if (!day || !time) invalid = true;
-    setError(name, name && name.value.trim() ? '' : 'Please enter your name.');
-    setError(email, email && isEmail(email.value.trim()) ? '' : 'Please enter a valid work email.');
-    if (invalid) {
-      form.querySelector<HTMLElement>('.mkt-error:not([hidden])')?.scrollIntoView({ block: 'center' });
-      return;
-    }
-    // PLACEHOLDER · No scheduler chosen yet (WIP-MISSING "Book a demo (scheduler)"). demo_booked is NOT fired.
-    track('demo_preview_submit', { placeholder: 'true' });
-    const summary = document.querySelector<HTMLElement>('[data-demo-summary]');
-    if (summary) summary.textContent = `You picked ${day} at ${time}.`;
-    form.hidden = true;
-    if (confirm) {
-      confirm.hidden = false;
-      confirm.focus();
-    }
-  });
-
-  document.querySelector('[data-demo-reset]')?.addEventListener('click', () => {
-    if (confirm) confirm.hidden = true;
-    form.hidden = false;
-    form.querySelector<HTMLButtonElement>('[data-calendar] button:not(:disabled)')?.focus();
-  });
-}
-
 export function bootSite(): void {
   captureAttribution();
   headerShadow();
@@ -333,6 +286,5 @@ export function bootSite(): void {
   video();
   contactForm();
   waitlistForm();
-  demoForm();
   loadTags();
 }

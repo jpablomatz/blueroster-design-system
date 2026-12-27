@@ -13,13 +13,12 @@ const industryName = page.name ?? page.slug[0].toUpperCase() + page.slug.slice(1
 const pagePath = page.path ?? `/${page.slug}`;
 const crumbs = [
   { name: 'Home', path: '/' },
-  /* /industries is a Work-in-progress page: point the crumb at the Home industries section instead. */
-  { name: 'Industries', path: '/#industries' },
+  { name: 'Industries', path: '/industries' },
   { name: industryName, path: pagePath },
 ];
 const heroCrumbs = [
   { href: '/', label: 'Home' },
-  { href: '/#industries', label: 'Industries' },
+  { href: '/industries', label: 'Industries' },
   { label: industryName, current: true },
 ];
 const copyStatus = page.copyPending ? 'pending-hemmingway' : undefined;
@@ -45,7 +44,6 @@ const desk = {
 ---
 
 <Base title={page.title} description={page.meta} pageType="industry" crumbs={crumbs} jsonLd={jsonLd}>
-  {page.copyPending && <Fragment set:html={'<!-- PROPOSAL · Figma 1336:3300 / 1336:3490. Hero H1 + sub approved (Matz, Dec 7). All other copy = template text, COPY · Pendiente Hemmingway. PHOTO · c55-blue approved by Matz Dec 7 (REFERENCE_PROPOSAL, AI-generated). -->'} />}
   <Hero
     h1={page.h1}
     sub={page.sub}

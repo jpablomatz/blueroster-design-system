@@ -24,7 +24,6 @@ const earlyAccess = quiz_light_option && quiz_light_early_access;
           <button class="mkt-button" type="button" data-quiz-begin>Start</button>
           <a href="/active-scheduling" data-quiz-skip="0">Skip the quiz, show me everything →</a>
         </div>
-        <p class="todo">PROPOSAL · quiz_light_option={String(quiz_light_option)}. quiz_light_early_access={String(quiz_light_early_access)}.</p>
       </section>
       <BlueMan pose="raising-hand" width={132} height={360} widthMobile={55} heightMobile={150} />
       </div>
@@ -91,7 +90,6 @@ const earlyAccess = quiz_light_option && quiz_light_early_access;
               </label>
             )}
           </fieldset>
-          {!showLight && <p class="todo">quiz_light_option is false (owner decision). Light is hidden. This step stays 3 of 3, with Book a demo preselected. quiz_q3 sends path demo.</p>}
           {showLight && !earlyAccess && <p class="todo">quiz_light_option is true. Light stays visible and routes to the demo page with a placeholder.</p>}
           {earlyAccess && <p class="todo">quiz_light_early_access is true. Light routes to early access. Privacy notice and leads mailbox are still Pendiente.</p>}
           <p class="mkt-error" data-step-error hidden>Pick one to keep going.</p>
@@ -107,7 +105,6 @@ const earlyAccess = quiz_light_option && quiz_light_early_access;
         <h2>Finding your fit.</h2>
         <img src="/brand/logo-full.svg" alt="" width="168" height="34" />
         <div class="rooster-slot__frame" data-rooster-slot="quiz-calculating"></div>
-        <p class="placeholder-tag">PLACEHOLDER · Rooster animation · quiz calculating, about 1.5 seconds. Skipped when motion is reduced. Static logo is the fallback.</p>
       </section>
 
       <div class="quiz-result" data-panel="result" hidden>
@@ -120,7 +117,6 @@ const earlyAccess = quiz_light_option && quiz_light_early_access;
         <h2 data-result-title></h2>
         <p data-result-why></p>
         <p class="osha-line" data-result-osha hidden>OSHA certifications checked before every assignment.</p>
-        <p class="todo" data-result-placeholder hidden>Placeholder · Light → Book a demo (demo video later)</p>
         <div class="quiz-actions is-result">
           <a class="mkt-button" href="/book-online" data-result-primary data-cta="book_demo" data-location="quiz_result">Book a demo</a>
           <a href="/active-scheduling" data-result-read data-cta="read_landing" data-location="quiz_result">Or read the page first →</a>

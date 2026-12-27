@@ -15,6 +15,7 @@ Blue Roster was developed by Coleman Consulting Group, LLC, shift schedule consu
 - Home: https://blueroster.com/
 - Active Scheduling: https://blueroster.com/active-scheduling
 - Shift Swaps: https://blueroster.com/active-scheduling/shift-swaps
+- Industries: https://blueroster.com/industries
 - Logistics: https://blueroster.com/logistics
 - Manufacturing: https://blueroster.com/manufacturing
 - Healthcare: https://blueroster.com/healthcare
@@ -43,5 +44,5 @@ Each company has its own address:
 - The public site does not publish prices.
 - There are no testimonials.
 - Demos are 45 minutes. Exploratory calls are 20 minutes.
-- Questionnaire, early access, demo form, and legal pages are noindex.
+- Questionnaire and demo form are noindex.
 - /blank redirects to /why-blue-roster. /about redirects to /why-blue-roster#story.
