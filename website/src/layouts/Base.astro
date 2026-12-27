@@ -114,7 +114,7 @@ const clientConfig = {
       <slot />
     </main>
     {!hideFooter && <Footer />}
-    <div class="consent" data-consent hidden>
+    <div class="consent" id="cookie-consent" data-consent role="region" aria-label="Cookie settings" tabindex="-1" hidden>
       <p class="consent__copy">We measure which pages help, with Google Tag Manager and LinkedIn. Nothing loads until you allow it.</p>
       <p class="consent__copy consent__copy--short">We measure which pages help. Nothing loads until you allow it.</p>
       <div class="row">

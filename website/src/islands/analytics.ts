@@ -52,9 +52,17 @@ export function trackCta(cta: string, location: string): void {
   });
 }
 
+export function hasGlobalPrivacyControl(): boolean {
+  return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+}
+
 let tagsLoaded = false;
 
 export function loadTags(): void {
+  if (hasGlobalPrivacyControl()) {
+    localStorage.setItem('br-consent', 'denied');
+    return;
+  }
   if (tagsLoaded) return;
   if (localStorage.getItem('br-consent') !== 'granted') return;
   const { gtmId, linkedInPartnerId } = config();

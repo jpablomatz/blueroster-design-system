@@ -54,6 +54,25 @@ const year = 2026;
     <p>© {year} Blue Roster. All rights reserved.</p>
     <p class="footer-legal">
       <a href="/sitemap.xml">Sitemap</a>
+      · <button class="footer-cookie-settings" type="button" data-cookie-settings aria-controls="cookie-consent">Cookie settings</button>
     </p>
   </div>
 </footer>
+
+<style>
+  .site-footer .footer-cookie-settings {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: var(--mkt-neutral-pure-white);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .site-footer .footer-cookie-settings:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>

@@ -1,4 +1,4 @@
-import { captureAttribution, config, loadTags, track, trackCta } from './analytics';
+import { captureAttribution, hasGlobalPrivacyControl, loadTags, track, trackCta } from './analytics';
 
 function headerShadow(): void {
   const header = document.querySelector('[data-header]');
@@ -71,22 +71,43 @@ function disclosures(): void {
 function consent(): void {
   const banner = document.querySelector<HTMLElement>('[data-consent]');
   if (!banner) return;
-  const { gtmId, linkedInPartnerId } = config();
-  const empty = !gtmId && !linkedInPartnerId;
-  banner.hidden = false;
-  if (localStorage.getItem('br-consent')) {
+  const settings = document.querySelector<HTMLButtonElement>('[data-cookie-settings]');
+  let reopened = false;
+
+  const close = () => {
+    banner.hidden = true;
+    if (reopened) settings?.focus();
+    reopened = false;
+  };
+
+  if (hasGlobalPrivacyControl()) {
+    localStorage.setItem('br-consent', 'denied');
+    banner.hidden = true;
+  } else if (localStorage.getItem('br-consent')) {
     banner.hidden = true;
     loadTags();
-    return;
+  } else {
+    banner.hidden = false;
   }
+
   banner.querySelector('[data-consent-accept]')?.addEventListener('click', () => {
-    localStorage.setItem('br-consent', 'granted');
-    banner.hidden = true;
-    loadTags();
+    // Global Privacy Control takes precedence over accepting analytics.
+    if (hasGlobalPrivacyControl()) {
+      localStorage.setItem('br-consent', 'denied');
+    } else {
+      localStorage.setItem('br-consent', 'granted');
+      loadTags();
+    }
+    close();
   });
   banner.querySelector('[data-consent-reject]')?.addEventListener('click', () => {
     localStorage.setItem('br-consent', 'denied');
-    banner.hidden = true;
+    close();
+  });
+  settings?.addEventListener('click', () => {
+    reopened = true;
+    banner.hidden = false;
+    banner.focus();
   });
 }
 
