@@ -196,7 +196,11 @@ function translatePage(p, html) {
       }
     }
 
-    if (n.nodeName === '#text') n.value = tr(n.value);
+    if (n.nodeName === '#text') {
+      n.value = tr(n.value);
+      // Keep a trailing link arrow on the same line as the preceding word.
+      if (n.parentNode?.tagName === 'a') n.value = n.value.replace(/ (→|←)/g, '\u00a0$1');
+    }
     for (const c of [...(n.childNodes || [])]) visit(c);
     if (n.content) visit(n.content);
   }

@@ -204,7 +204,7 @@ function contactForm(): void {
       };
       const spanish = document.documentElement.lang === 'es-MX';
       setError(name, name && name.value.trim() ? '' : spanish ? 'Escribe tu nombre.' : 'Please enter your name.');
-      setError(email, email && isEmail(email.value.trim()) ? '' : spanish ? 'Escribe un correo electrónico de trabajo válido.' : 'Please enter a valid work email.');
+      setError(email, email && isEmail(email.value.trim()) ? '' : spanish ? 'Escribe un correo de trabajo válido.' : 'Please enter a valid work email.');
       const fail = form.querySelector<HTMLElement>('[data-form-fail]');
       const ok = form.querySelector<HTMLElement>('[data-form-success]');
       if (fail) fail.hidden = true;
