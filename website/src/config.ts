@@ -74,10 +74,10 @@ export const ANALYTICS = {
 
 /** FormSubmit delivers submissions by email. No secrets are required.
  * After activation, replace the plain address with the random alias FormSubmit provides. */
-export const FORM_ACTION = 'https://formsubmit.co/jpmartinez@blueroster.com';
+export const FORM_ACTION = 'https://formsubmit.co/73f496010884a91339c84253f4cf4b58';
 export const FORM_ENDPOINTS = {
-  contact: 'https://formsubmit.co/ajax/jpmartinez@blueroster.com',
-  demo: 'https://formsubmit.co/ajax/jpmartinez@blueroster.com',
+  contact: 'https://formsubmit.co/ajax/73f496010884a91339c84253f4cf4b58',
+  demo: 'https://formsubmit.co/ajax/73f496010884a91339c84253f4cf4b58',
   waitlist: '',
 } as const;
 
