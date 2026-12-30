@@ -827,3 +827,11 @@ html.is-debug .is-action-center img { max-height: none; }
   .consent .mkt-button { min-height: 32px; padding-inline: calc(var(--spacing) * 2); }
 }
 .site-footer a { color: var(--mkt-blue-200); }
+
+/* Language switcher: reuses the existing desktop and mobile navigation link styles. */
+.lang-switch { display: inline-flex; align-items: center; flex: none; white-space: nowrap; margin-left: auto; }
+.nav-main .lang-switch a { padding-inline: calc(var(--spacing) * 1.5); }
+.lang-switch a[aria-current="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.lang-switch__sep { color: var(--br-neutral-darkest); font-size: var(--text-sm); }
+.nav-mobile .lang-switch { padding: calc(var(--spacing) * 3) 0; gap: calc(var(--spacing) * 3); margin-left: 0; }
+.nav-mobile .lang-switch a { display: inline-block; padding: 0; }

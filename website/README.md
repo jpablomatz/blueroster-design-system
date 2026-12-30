@@ -230,3 +230,14 @@ Likely Firebase Hosting. The developers decide. `dist/` is plain static output. 
 ![Site flow handoff](docs/site-flow-handoff.png)
 
 Figma file `95vgcOmJbHpvSOiLvybtZj`, page Hybrid v2 (PROPOSAL), node `1254:98`. The PNGs in the design drop are the visual target. Layout is still under art direction, so section order lives in the page components and is meant to be easy to move.
+
+
+## Spanish (es-MX) preview
+
+The production build generates Spanish pages under `/es/` after Astro builds the English pages.
+- `src/i18n/pages.json`: English routes that have a Spanish version.
+- `src/i18n/es-MX.json`: English-to-Spanish dictionary. The build fails if a translated page contains text without a translation.
+- `scripts/build-es.mjs`: generates the pages, hreflang alternates, language switcher and sitemap entries.
+- Spanish pages are available in the static build (`npm run build` and `npm run preview`), not in the Astro dev server.
+- To export a bilingual review document, run `npx astro build && node scripts/build-es.mjs --review /path/to/ES-MX-copy-review.md`.
+- Spanish pages stay noindex through `SPANISH_NOINDEX` in `scripts/build-es.mjs` until Matz approves them.

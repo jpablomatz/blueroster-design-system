@@ -211,6 +211,19 @@
   }
 }
 
+/* Narrow desktop: preserve the Spanish preview photo position. */
+@media (min-width: 1024px) and (max-width: 1094px) {
+  html[lang="es-MX"] .about-hero.v2-photo-hero .v2-photo--why > img {
+    object-position: calc(100% + 270.5px) 50%;
+  }
+}
+
+@media (min-width: 1095px) and (max-width: 1199px) {
+  html[lang="es-MX"] .about-hero.v2-photo-hero .v2-photo--why > img {
+    object-position: calc(100% + 253.8px) 50%;
+  }
+}
+
 @media (min-width: 1200px) {
   .v2-photo--why > img {
     position: absolute;
