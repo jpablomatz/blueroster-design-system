@@ -69,6 +69,12 @@ export function bootQuiz(root: HTMLElement): void {
     panels.forEach((panel) => {
       panel.hidden = panel.dataset.panel !== id;
     });
+    const panel = panels.find((item) => item.dataset.panel === id);
+    const heading = panel?.querySelector<HTMLElement>('h1, h2');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
   };
 
   let industry: Industry | null = null;
