@@ -154,6 +154,7 @@
   }
 
   .ind-hero-ad.v2-photo-hero {
+    container-type: inline-size;
     min-height: 560px;
     display: flex;
     align-items: center;
@@ -176,7 +177,7 @@
     position: relative;
     inset: auto;
     align-self: stretch;
-    width: 100%;
+    width: calc(100% + (100cqw - min(1200px, 100cqw - 2 * var(--gutter))) / 2);
     margin-block: -72px -80px;
   }
   .ind-hero-ad .v2-photo--industries::after {
@@ -191,16 +192,22 @@
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1199px) {
-  /* Keep the Why text on the dark part of the photo at narrower desktop widths. */
-  .about-hero.v2-photo-hero .v2-photo--why::after {
-    background: linear-gradient(90deg,
-      rgba(4,20,46,.95) 0%,
-      rgba(4,20,46,.90) 52%,
-      rgba(4,20,46,.80) 64%,
-      rgba(4,20,46,.30) 78%,
-      rgba(4,20,46,.04) 90%,
-      rgba(4,20,46,.04) 100%);
+/* Narrow desktop: keep both workers near the right edge; use the default gradient. */
+@media (min-width: 1024px) and (max-width: 1108px) {
+  .about-hero.v2-photo-hero .v2-photo--why > img {
+    object-position: calc(100% + 243.7px) 50%;
+  }
+}
+
+@media (min-width: 1109px) and (max-width: 1161px) {
+  .about-hero.v2-photo-hero .v2-photo--why > img {
+    object-position: calc(100% + 227.1px) 50%;
+  }
+}
+
+@media (min-width: 1162px) and (max-width: 1199px) {
+  .about-hero.v2-photo-hero .v2-photo--why > img {
+    object-position: calc(100% + 210.4px) 50%;
   }
 }
 
