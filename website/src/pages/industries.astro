@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/photo-hero.css';
 import Closing from '../components/Closing.astro';
 import { SITE } from '../config';
 import { breadcrumbSchema } from '../lib/seo';
@@ -17,10 +18,23 @@ const crumbs = [
   crumbs={crumbs}
   jsonLd={[breadcrumbSchema(crumbs)]}
 >
-  <section class="page-hero">
-    <div class="wrap stack">
-      <h1>Industries</h1>
-      <p class="lede">{SITE.description}</p>
+  <section class="ind-hero-ad v2-photo-hero is-a">
+    <div class="wrap ind-hero-ad__grid">
+      <div class="ind-hero-ad__copy">
+        <p class="about-crumbs"><a href="/">Home</a> / Industries</p>
+        <p class="eyebrow about-eyebrow">INDUSTRIES</p>
+        <h1>Industries</h1>
+        <p class="about-hero__lede">{SITE.description}</p>
+        <a class="mkt-button mkt-button--l" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
+      </div>
+      <div class="v2-photo v2-photo--industries" aria-hidden="true">
+        <div class="v2-photo__mosaic">
+          <div class="v2-photo__tile"><img src="/assets/img/hero-logistics.webp" alt="" fetchpriority="high" decoding="async" /></div>
+          <div class="v2-photo__tile"><img src="/assets/img/hero-manufacturing.webp" alt="" fetchpriority="high" decoding="async" /></div>
+          <div class="v2-photo__tile"><img src="/assets/img/hero-healthcare.webp" alt="" fetchpriority="high" decoding="async" /></div>
+          <div class="v2-photo__tile"><img src="/assets/img/hero-fire-s7202-v2-c55-blue-REFERENCE_PROPOSAL-1920.webp" alt="" fetchpriority="high" decoding="async" /></div>
+        </div>
+      </div>
     </div>
   </section>
   <section class="band-ice v5-industries">
