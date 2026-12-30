@@ -1,0 +1,41 @@
+---
+interface Props {
+  pose: string;
+  side?: 'start' | 'end';
+  class?: string;
+  /** Displayed box. The image fits inside it. */
+  width: number;
+  height: number;
+  widthMobile?: number;
+  heightMobile?: number;
+  hideMobile?: boolean;
+}
+const { pose, side = 'end', class: className, width, height, widthMobile, heightMobile, hideMobile = false } = Astro.props;
+/** Intrinsic SVG sizes (viewBox) from Legacy br-blue-men 297:662. */
+const native: Record<string, [number, number]> = {
+  'arms-up': [221, 299],
+  'bust-face-calm': [212, 251],
+  'bust-hard-hat': [306, 304],
+  'bust-plain': [312, 273],
+  'calm-supervisor': [137, 265],
+  coveralls: [126, 271],
+  'desk-stressed': [253, 238],
+  'holding-laptop': [166, 280],
+  'raising-hand': [115, 311],
+  'standing-tablet': [156, 304],
+  'standing-thinking': [106, 265],
+  waving: [134, 309],
+  'workers-handshake': [381, 361],
+};
+const [nw, nh] = native[pose] ?? [300, 400];
+const mw = widthMobile ?? width;
+const mh = heightMobile ?? height;
+---
+
+<figure
+  class:list={['blue-man', 'mkt-float', 'mkt-parallax-slow', className, hideMobile && 'is-desktop-only']}
+  data-side={side}
+  style={`--bm-w:${width}px;--bm-h:${height}px;--bm-mw:${mw}px;--bm-mh:${mh}px`}
+>
+  <img src={`/assets/bluemen/${pose}.svg`} alt="" width={nw} height={nh} loading="lazy" decoding="async" />
+</figure>

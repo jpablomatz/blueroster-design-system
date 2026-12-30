@@ -1,0 +1,449 @@
+{
+  "redirects": [
+    {
+      "source": "/blank",
+      "destination": "/why-blue-roster",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling.html",
+      "destination": "/active-scheduling",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/coverage-gaps.html",
+      "destination": "/active-scheduling/coverage-gaps",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/demand-matching.html",
+      "destination": "/active-scheduling/demand-matching",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/integrations.html",
+      "destination": "/active-scheduling",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/labor-compliance.html",
+      "destination": "/active-scheduling/labor-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/mobile-app.html",
+      "destination": "/active-scheduling/mobile-app",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/multi-site.html",
+      "destination": "/active-scheduling/multi-site",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/overtime-costs.html",
+      "destination": "/active-scheduling/overtime-costs",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/retention.html",
+      "destination": "/active-scheduling/retention",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/schedule-builder.html",
+      "destination": "/active-scheduling/schedule-builder",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/shift-swaps.html",
+      "destination": "/active-scheduling/shift-swaps",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/skills-certifications.html",
+      "destination": "/active-scheduling/skills-certifications",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/team-communication.html",
+      "destination": "/active-scheduling/team-communication",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/time-off-requests.html",
+      "destination": "/active-scheduling/time-off-requests",
+      "permanent": true
+    },
+    {
+      "source": "/blank.html",
+      "destination": "/why-blue-roster",
+      "permanent": true
+    },
+    {
+      "source": "/book-online.html",
+      "destination": "/book-online",
+      "permanent": true
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/healthcare.html",
+      "destination": "/healthcare",
+      "permanent": true
+    },
+    {
+      "source": "/help.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/categories/administrator-features.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/categories/employee-tool.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/categories/getting-started.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/logistics.html",
+      "destination": "/logistics",
+      "permanent": true
+    },
+    {
+      "source": "/manufacturing.html",
+      "destination": "/manufacturing",
+      "permanent": true
+    },
+    {
+      "source": "/post/complete-administrator-manual.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/frequently-asked-questions-faq.html",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/post/gantt-views.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/give-feedback.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/introduction-to-the-administrator-application.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/mastering-catalogs.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/quick-start-on-mobile.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/roles-permissions.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/schedule-catalogs.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/schedules.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/training-module-the-action-center.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/user-guide-blue-roster-digital-agenda-management-tool.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/workload.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/service-page/intro-to-blue-roster-software.html",
+      "destination": "/book-online",
+      "permanent": true
+    },
+    {
+      "source": "/video.html",
+      "destination": "/video",
+      "permanent": true
+    },
+    {
+      "source": "/why-blue-roster.html",
+      "destination": "/why-blue-roster",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/access.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/assignments.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/faq.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/fixes.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/help.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/permissons.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/security.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/staffing.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/support.html",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/news.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/why-blue-roster/#story",
+      "permanent": true
+    },
+    {
+      "source": "/active-scheduling/integrations",
+      "destination": "/active-scheduling",
+      "permanent": true
+    },
+    {
+      "source": "/booking-calendar/intro-to-blue-roster-software",
+      "destination": "/book-online",
+      "permanent": true
+    },
+    {
+      "source": "/service-page/intro-to-blue-roster-software",
+      "destination": "/book-online",
+      "permanent": true
+    },
+    {
+      "source": "/help/categories/administrator-features",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/categories/employee-tool",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/categories/getting-started",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/complete-administrator-manual",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/frequently-asked-questions-faq",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/post/gantt-views",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/give-feedback",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/introduction-to-the-administrator-application",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/mastering-catalogs",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/quick-start-on-mobile",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/roles-permissions",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/schedule-catalogs",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/schedules",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/training-module-the-action-center",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/user-guide-blue-roster-digital-agenda-management-tool",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/post/workload",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/careers",
+      "destination": "/why-blue-roster",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/access",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/assignments",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/faq",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/fixes",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/help",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/permissons",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/security",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/staffing",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/help/tags/support",
+      "destination": "/help",
+      "permanent": true
+    },
+    {
+      "source": "/light-version",
+      "destination": "/book-online",
+      "permanent": true
+    },
+    {
+      "source": "/book-online/emails",
+      "destination": "/book-online",
+      "permanent": true
+    },
+    {
+      "source": "/wip",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}

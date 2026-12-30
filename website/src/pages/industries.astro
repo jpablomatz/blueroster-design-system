@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/photo-hero.css';
+import Closing from '../components/Closing.astro';
+import { SITE } from '../config';
+import { breadcrumbSchema } from '../lib/seo';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Industries', path: '/industries' },
+];
+---
+
+<Base
+  title="Industries | Blue Roster"
+  description={SITE.description}
+  pageType="industries"
+  crumbs={crumbs}
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <section class="ind-hero-ad v2-photo-hero is-a">
+    <div class="wrap ind-hero-ad__grid">
+      <div class="ind-hero-ad__copy">
+        <p class="about-crumbs"><a href="/">Home</a> / Industries</p>
+        <p class="eyebrow about-eyebrow">INDUSTRIES</p>
+        <h1>Industries</h1>
+        <p class="about-hero__lede">{SITE.description}</p>
+        <a class="mkt-button mkt-button--l" href="/book-online" data-cta="book_demo" data-location="hero">Book a demo</a>
+      </div>
+      <div class="v2-photo v2-photo--industries" aria-hidden="true">
+        <div class="v2-photo__mosaic">
+          <div class="v2-photo__tile"><img src="/assets/img/hero-logistics.webp" alt="" fetchpriority="high" decoding="async" /></div>
+          <div class="v2-photo__tile"><img src="/assets/img/hero-manufacturing.webp" alt="" fetchpriority="high" decoding="async" /></div>
+          <div class="v2-photo__tile"><img src="/assets/img/hero-healthcare.webp" alt="" fetchpriority="high" decoding="async" /></div>
+          <div class="v2-photo__tile"><img src="/assets/img/hero-fire-s7202-v2-c55-blue-REFERENCE_PROPOSAL-1920.webp" alt="" fetchpriority="high" decoding="async" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band-ice v5-industries">
+    <div class="wrap stack">
+      <div class="v5-head is-left">
+        <h2>Different floors. Same question.</h2>
+        <p class="lede">Who can take this shift?</p>
+      </div>
+        <div class="v5-cards industry-grid-4">
+          <a class="v5-card v5-link-card" href="/logistics"><p class="eyebrow">Logistics</p><h3>Logistics</h3><p>Peak season, certified on the equipment.</p><span class="learn-more" aria-hidden="true">Learn more →</span></a>
+          <a class="v5-card v5-link-card" href="/manufacturing"><p class="eyebrow">Manufacturing</p><h3>Manufacturing</h3><p>The line needs someone certified on it.</p><span class="learn-more" aria-hidden="true">Learn more →</span></a>
+          <a class="v5-card v5-link-card" href="/healthcare"><p class="eyebrow">Healthcare</p><h3>Healthcare</h3><p>Credentialed coverage, every shift.</p><span class="learn-more" aria-hidden="true">Learn more →</span></a>
+          <a class="v5-card v5-link-card" href="/fire-departments"><p class="eyebrow">Fire Departments</p><h3>Fire Departments</h3><p>Minimum staffing at every station.</p><span class="learn-more" aria-hidden="true">Learn more →</span></a>
+        </div>
+    </div>
+  </section>
+  <Closing heading="See Active Scheduling on your own floor." body="Bring your messiest week. We'll show you how it handles it." eyebrow="CONTACT · DEMO" />
+</Base>

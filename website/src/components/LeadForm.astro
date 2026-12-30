@@ -1,0 +1,64 @@
+---
+import FormDeliveryFields from './FormDeliveryFields.astro';
+import FormPrivacyConsent from './FormPrivacyConsent.astro';
+import { FORM_ACTION } from '../config';
+
+interface Props { kind: 'contact' | 'demo' }
+const { kind } = Astro.props;
+---
+
+<form class="card stack contact-form" data-form={kind} action={FORM_ACTION} method="post" novalidate>
+  <div class="form-grid two">
+    <label class="mkt-field">Full name *
+      <input class="mkt-text-field" name="name" autocomplete="name" placeholder="Jane Smith" required />
+      <span class="mkt-error" data-error-for="name" hidden>Please enter your name.</span>
+    </label>
+    <label class="mkt-field">Work email *
+      <input class="mkt-text-field" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required />
+      <span class="mkt-error" data-error-for="email" hidden>Please enter a valid work email.</span>
+    </label>
+    <label class="mkt-field">Company
+      <input class="mkt-text-field" name="company" autocomplete="organization" placeholder="Acme Manufacturing" />
+    </label>
+    <label class="mkt-field">Job title
+      <input class="mkt-text-field" name="role" autocomplete="organization-title" placeholder="Operations Manager" />
+    </label>
+  </div>
+  <label class="mkt-field">Industry
+    <select class="mkt-select" name="industry">
+      <option value="">Select one (Logistics, Manufacturing, Healthcare, Fire Departments, Other)</option>
+      <option>Logistics</option>
+      <option>Manufacturing</option>
+      <option>Healthcare</option>
+      <option>Fire Departments</option>
+      <option>Other</option>
+    </select>
+  </label>
+  <label class="mkt-field">How can we help?
+    <textarea class="mkt-text-field" name="message" placeholder="Tell us about your team, your shifts, or your biggest scheduling headache."></textarea>
+  </label>
+  <FormDeliveryFields subject={kind === 'demo' ? 'Demo request — Blue Roster (45 minutes)' : 'Contact request — Blue Roster'} />
+  {kind === 'demo' && <input type="hidden" name="demo_length" value="45 minutes" />}
+  <FormPrivacyConsent id={kind} />
+  {kind === 'demo' ? (
+    <button class="mkt-button" type="submit" data-cta="book_demo" data-location="book-online">Book my demo</button>
+  ) : (
+    <button class="mkt-button" type="submit" data-cta="talk_to_us" data-location="contact">Send message</button>
+  )}
+  <div class="contact-state" data-form-fail role="alert" hidden>
+    <h3>Something went wrong. Please try again.</h3>
+  </div>
+  <div class="contact-state" data-form-success role="status" hidden>
+    <h3>Got it. We'll be in touch soon.</h3>
+    {kind === 'contact' && (
+      <>
+        <p>Want to see it in action?</p>
+        <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="contact">Book a demo</a>
+      </>
+    )}
+  </div>
+  <!-- PROPOSAL copy, pending Hemmingway review. -->
+  <div class="contact-state" data-form-buffered role="status" aria-live="polite" aria-atomic="true" hidden>
+    <h3>Thanks — we've received your request. It will be sent as soon as the connection is restored.</h3>
+  </div>
+</form>

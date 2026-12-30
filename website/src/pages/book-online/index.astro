@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+
+<Base
+  title="Book a Blue Roster Demo"
+  description="Request a 45-minute Blue Roster demo. We'll get back to you to arrange a time."
+  pageType="demo"
+  noindex={true}
+>
+  <section class="page-hero contact-hero">
+    <div class="wrap contact-layout">
+      <div class="stack">
+        <p class="eyebrow">45-minute demo</p>
+        <h1>See Active Scheduling on your own schedule.</h1>
+        <p class="lede">Who's certified. Who's available. Who's already over OT. We'll show you how Blue Roster answers all three, for your operation.</p>
+        <p>Tell us about your operation and we'll get back to you to arrange your 45-minute demo.</p>
+      </div>
+      <LeadForm kind="demo" />
+    </div>
+  </section>
+</Base>

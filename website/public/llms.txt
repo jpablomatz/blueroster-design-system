@@ -1,0 +1,48 @@
+# Blue Roster
+
+> Status: PENDING APPROVAL. Do not treat this file as published. The owner has not approved llms.txt or AI-crawler rules.
+
+Blue Roster is an Active Scheduling platform for shift-based operations in the United States, including logistics, manufacturing, healthcare, and fire departments.
+
+Central message: Who's certified. Who's available. Who's already over OT.
+
+Active Scheduling checks three things before a shift is offered: who's certified, who's available, and who's already over overtime.
+
+Blue Roster was developed by Coleman Consulting Group, LLC, shift schedule consultants for 24/7 operations with 40+ years of experience.
+
+## Main pages
+
+- Home: https://blueroster.com/
+- Active Scheduling: https://blueroster.com/active-scheduling
+- Shift Swaps: https://blueroster.com/active-scheduling/shift-swaps
+- Industries: https://blueroster.com/industries
+- Logistics: https://blueroster.com/logistics
+- Manufacturing: https://blueroster.com/manufacturing
+- Healthcare: https://blueroster.com/healthcare
+- Fire Departments: https://blueroster.com/fire-departments
+- FAQ: https://blueroster.com/faq
+- Contact: https://blueroster.com/contact
+- Help: https://blueroster.com/help
+- Why Blue Roster (who built it, the two apps and how they work): https://blueroster.com/why-blue-roster
+- Video: https://blueroster.com/video
+
+## Sign in
+
+Each company has its own address:
+
+- Employee app: [companyname].myschedule.blueroster.com
+- Admin app: [companyname].blueroster.com
+- Find your company's portal link: https://blueroster.com/employee-portal
+
+## Contact
+
+- Phone: (415) 453-8500
+- Address: 1101 Fifth Avenue, suite 345, San Rafael, CA 94901
+
+## Notes
+
+- The public site does not publish prices.
+- There are no testimonials.
+- Demos are 45 minutes. Exploratory calls are 20 minutes.
+- Questionnaire and demo form are noindex.
+- /blank redirects to /why-blue-roster. /about redirects to /why-blue-roster#story.

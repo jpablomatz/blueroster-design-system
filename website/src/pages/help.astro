@@ -1,0 +1,163 @@
+---
+/**
+ * Help center. Structure: Alex Grey about-help/HELP-IA.md (Track B, Employee role). Copy: Hemmingway
+ * about-help/help-employee-articles-v1-hemmingway.md (v1.1). Left out on purpose: Swaps and Availability (Matz/István),
+ * sign-in and reset, add to home screen, language/theme and feedback (steps still open in the copy), screenshots, videos.
+ */
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import BlueMan from '../components/BlueMan.astro';
+import { breadcrumbSchema, helpPageSchema } from '../lib/seo';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Help', path: '/help' },
+];
+const title = 'Help center | Blue Roster';
+const description = 'Short guides for employees who use Blue Roster: see your schedule, request time off, report sick time, and request overtime.';
+const off = "Don't see this option? Your company may not have turned it on yet. Ask your supervisor.";
+const articles = [
+  {
+    id: 'see-your-schedule',
+    title: 'See your schedule',
+    summary: 'My Schedule is the first screen you see. It shows your shifts by day or by week.',
+    steps: [
+      'Sign in. <strong>My Schedule</strong> opens. Or open the menu and tap <strong>My Schedule</strong>.',
+      'Switch between <strong>Day</strong> and <strong>Week</strong>.',
+      'Use the arrows to move back or forward. Tap <strong>Today</strong> to come back to today.',
+      "Tap a day to open <strong>Shift's details</strong>.",
+      'Read the colors with the legend: <strong>Shift</strong>, <strong>Tasks</strong>, <strong>Planned overtime</strong>, <strong>Leave</strong>.',
+    ],
+    note: '<strong>Day off</strong> or "There are no scheduled activities for this day" means you have nothing scheduled.',
+  },
+  {
+    id: 'request-time-off',
+    title: 'Request time off',
+    summary: 'Ask for time off from your phone. Your supervisor approves or declines it.',
+    steps: [
+      'Open the menu and tap <strong>Time Off</strong>.',
+      'Check your balance: tap <strong>See time off balance</strong> to see the time off you have left for the year, by type.',
+      'Pick a <strong>Time off type</strong>.',
+      'Tap <strong>Choose date(s)</strong> and pick your dates.',
+      'Add a <strong>Reason</strong> if you like.',
+      'Tap <strong>Submit request</strong>, check the summary, then tap <strong>CONFIRM</strong>.',
+      'Follow it under <strong>Approvals</strong>. Filter by <strong>All</strong>, <strong>Pending</strong>, <strong>Approved</strong> or <strong>Declined</strong>. While it\'s pending, you can tap <strong>Cancel request</strong>.',
+    ],
+    note: 'You get a notification when your supervisor answers.',
+    off: true,
+  },
+  {
+    id: 'report-sick-time',
+    title: 'Report sick time',
+    summary: 'Not feeling well? Let your supervisor know from your phone.',
+    steps: [
+      'Open the menu and tap <strong>Sick Time</strong>.',
+      'Under <strong>Choose date(s)</strong>, pick the day or days you\'ll be out.',
+      'Add a <strong>Note</strong> if you like.',
+      'Tap <strong>Report sick</strong>.',
+      'Read the reminder about bringing a doctor\'s note, check <strong>I accept and understand the terms</strong>, then tap <strong>OK</strong>.',
+      'See what you\'ve reported under <strong>History</strong>.',
+    ],
+    note: 'You report it; there\'s no approval step. If you made a mistake or your plans change, contact your supervisor.',
+  },
+  {
+    id: 'request-overtime',
+    title: 'Request overtime',
+    summary: 'See the overtime your supervisor has posted and ask to take it.',
+    steps: [
+      'Open the menu and tap <strong>Overtime</strong>.',
+      'Under <strong>Opportunities</strong>, check the date, time, position and the "Request before" deadline.',
+      'Tap <strong>Request</strong>.',
+      'Read the dialog, check <strong>I accept and understand the terms</strong>, then tap <strong>OK</strong>.',
+      'Follow your request under <strong>Approvals</strong>. It shows as pending until your supervisor decides. While it\'s pending, you can tap <strong>Cancel request</strong>.',
+    ],
+    note: 'If your supervisor approves it, you\'re notified, and the shift shows as <strong>Overtime</strong> on <strong>My Schedule</strong>. "Get the locked skills to request this overtime" means you need the right skills first.',
+    off: true,
+  },
+  {
+    id: 'check-notifications',
+    title: 'Check your notifications',
+    summary: 'The bell shows updates about your requests, such as a time-off or overtime answer.',
+    steps: [
+      'Tap the bell at the top. The number on it shows new items.',
+      'Read your notifications in the <strong>Notifications</strong> panel.',
+    ],
+    note: 'Nothing new? The panel shows "<strong>No available items</strong>".',
+  },
+];
+const fixes = [
+  ["Can't log in", 'Make sure you\'re on your company\'s portal link for the Employee app, not the Admin app, and that you\'re using your company email.'],
+  ['Email not recognized', 'Ask your supervisor or administrator to check your email.'],
+  ['No password email', 'Wait a few minutes and check Spam or Junk. Still nothing? Ask them to check how your email is spelled.'],
+  ['"Day off" on My Schedule', "Nothing is scheduled for you that day. It's not an error."],
+  ['"Do you want to continue with your session?"', 'You were inactive for a while. Tap <strong>Continue working</strong> to stay signed in.'],
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  pageType="help"
+  crumbs={crumbs}
+  jsonLd={[breadcrumbSchema(crumbs), helpPageSchema(title, description)]}
+>
+  <section class="hub-hero help-hero">
+    <div class="wrap v5-row">
+      <div class="v5-head is-left help-hero__copy">
+        <p class="eyebrow">Help center</p>
+        <h1>How can we help you?</h1>
+        <p class="lede">Short guides for the people who use Blue Roster every day. Start with the Employee app.</p>
+        <ul class="help-index" aria-label="Employee guides">
+          {articles.map((a) => <li><a href={`/help#${a.id}`}>{a.title}</a></li>)}
+          <li><a href="/help#fix-a-problem">Fix a sign-in problem</a></li>
+        </ul>
+        <p class="help-portal"><a href="/employee-portal">Go to the employee portal →</a></p>
+      </div>
+      <BlueMan pose="holding-laptop" width={166} height={280} widthMobile={100} heightMobile={168} />
+    </div>
+  </section>
+
+  <section class="help-body" id="employee">
+    <div class="wrap help-wrap">
+      <div class="v5-head is-left">
+        <p class="eyebrow">Using Blue Roster · Employee</p>
+        <h2>Employee guides</h2>
+      </div>
+      {articles.map((a) => (
+        <article class="help-article" id={a.id}>
+          <h3>{a.title}</h3>
+          <p class="help-summary">{a.summary}</p>
+          <ol>
+            {a.steps.map((s) => <li set:html={s} />)}
+          </ol>
+          <p class="help-note" set:html={a.note} />
+          {a.off && <p class="help-off"><em>{off}</em></p>}
+        </article>
+      ))}
+      <article class="help-article" id="fix-a-problem">
+        <h3>Fix a sign-in problem</h3>
+        <p class="help-summary">Quick fixes for the most common problems.</p>
+        <div class="help-table-wrap">
+          <table class="help-table">
+            <thead><tr><th scope="col">Problem</th><th scope="col">Try this</th></tr></thead>
+            <tbody>
+              {fixes.map(([p, f]) => <tr><th scope="row">{p}</th><td set:html={f} /></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-ice help-more">
+    <div class="wrap">
+      <div class="v5-head">
+        <p class="eyebrow">Administrators and supervisors</p>
+        <h2>Guides for the Admin app are on the way.</h2>
+        <p class="lede">Looking for something else? Browse the <a href="/faq">FAQ</a> or <a href="/contact">talk to us</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <Closing heading="Want to see it on your shifts?" body="Book a demo and we'll walk through Blue Roster with your own rules." />
+</Base>

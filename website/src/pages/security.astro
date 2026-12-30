@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+
+const items = [
+  "Only verified measures, such as access controls, encryption, hosting, backups, incident response and a security contact.",
+  "Mention SOC 2, ISO certifications or HIPAA compliance only if they are true and current, and state the scope accurately."
+];
+---
+
+<Base
+  title="Security · Draft | Blue Roster"
+  description="Draft security for Blue Roster, pending legal review."
+  pageType="legal"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="wrap" style="max-width: 48rem">
+      <p class="legal-draft" role="status">Draft – pending legal review</p>
+      <h1>Security</h1>
+      <p class="lede">This draft lists the points the security page is expected to cover. It is not approved legal text.</p>
+      <ul>
+        {items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal-draft {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    border: 1px solid #04142e;
+    background: #fff4d6;
+    color: #04142e;
+    font-weight: 700;
+  }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.5rem 0; }
+</style>

@@ -1,0 +1,96 @@
+---
+import pillars from '../data/pillars.json';
+
+/** Figma 1337:3601 (Alex) · order approved by Matz Dec 7, 2026. */
+const industryLinks = [
+  { href: '/logistics', label: 'Logistics' },
+  { href: '/manufacturing', label: 'Manufacturing' },
+  { href: '/healthcare', label: 'Healthcare' },
+  { href: '/fire-departments', label: 'Fire Departments' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const groups = ['Who\'s certified?', 'Who\'s available?', 'Who\'s already over OT?', 'Runs the whole operation'];
+/** Desktop dropdown in 2 columns; a group is never split. Rows (label + links): Overview 1 + available 7 = 8 | certified 3 + OT 3 + operation 4 = 10. */
+const asColumns = [[groups[1]], [groups[0], groups[2], groups[3]]];
+---
+
+<header class="site-header" data-header>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Blue Roster">
+      <img src="/brand/logo-full.svg" alt="Blue Roster" width="178" height="32" />
+    </a>
+    <nav class="nav-main" aria-label="Primary">
+      <div class="nav-drop" data-disclosure>
+        <button type="button" class="nav-drop__btn" aria-expanded="false" aria-controls="nav-as">
+          Active Scheduling<img class="nav-chevron" src="/assets/icons/expand-more.svg" alt="" width="18" height="18" />
+        </button>
+        <div id="nav-as" class="nav-panel nav-panel--as" hidden>
+          {asColumns.map((col, i) => (
+            <div class="nav-panel__col">
+              {i === 0 && <a href="/active-scheduling">Overview</a>}
+              {col.map((group) => (
+                <div class="nav-panel__group">
+                  <span class="group">{group}</span>
+                  {pillars.filter((p) => p.group === group).map((p) => (
+                    <a href={`/active-scheduling/${p.slug}`}>{p.h1}</a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="nav-drop" data-disclosure>
+        <button type="button" class="nav-drop__btn" aria-expanded="false" aria-controls="nav-industries">
+          Industries<img class="nav-chevron" src="/assets/icons/expand-more.svg" alt="" width="18" height="18" />
+        </button>
+        <div id="nav-industries" class="nav-panel nav-panel--industries" hidden>
+          {industryLinks.map((l) => <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}
+        </div>
+      </div>
+      <a href="/why-blue-roster">Why Blue Roster</a>
+      <a href="/faq">FAQ</a>
+      <a href="/help">Help</a>
+    </nav>
+    <a class="mkt-button header-cta" href="/book-online" data-cta="book_demo" data-location="header">Book a demo</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-mobile" data-nav-toggle>
+      <span class="material-icons-outlined" aria-hidden="true">menu</span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+  </div>
+</header>
+<nav id="nav-mobile" class="nav-mobile" data-nav-panel hidden aria-label="Mobile">
+  <div class="nav-mobile__group" data-disclosure>
+    <button type="button" class="nav-mobile__btn" aria-expanded="false" aria-controls="nav-m-as">
+      Active Scheduling<img class="nav-chevron" src="/assets/icons/expand-more.svg" alt="" width="18" height="18" />
+    </button>
+    <div id="nav-m-as" class="nav-panel" hidden>
+      <a href="/active-scheduling">Overview</a>
+      {pillars.map((p) => <a href={`/active-scheduling/${p.slug}`}>{p.h1}</a>)}
+    </div>
+  </div>
+  <div class="nav-mobile__group" data-disclosure>
+    <button type="button" class="nav-mobile__btn" aria-expanded="false" aria-controls="nav-m-industries">
+      Industries<img class="nav-chevron" src="/assets/icons/expand-more.svg" alt="" width="18" height="18" />
+    </button>
+    <div id="nav-m-industries" class="nav-panel" hidden>
+      {industryLinks.map((l) => <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}
+    </div>
+  </div>
+  <a href="/why-blue-roster">Why Blue Roster</a>
+  <a href="/faq">FAQ</a>
+  <a href="/help">Help</a>
+</nav>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+</style>

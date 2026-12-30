@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { SITE } from '../config';
+import { breadcrumbSchema } from '../lib/seo';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Contact', path: '/contact' },
+];
+---
+
+<Base
+  title="Contact Blue Roster"
+  description="Tell us how your operation runs. Logistics, manufacturing, healthcare, fire departments, and other shift teams."
+  pageType="contact"
+  crumbs={crumbs}
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <section class="page-hero contact-hero">
+    <div class="wrap contact-layout">
+      <div class="stack">
+        <p class="eyebrow">Contact</p>
+        <h1>Let's talk shifts.</h1>
+        <p class="lede">Tell us how your operation runs. We'll get back to you within one business day.</p>
+        <p><a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a><br />{SITE.address.street}<br />{SITE.address.city}, {SITE.address.region} {SITE.address.postal}</p>
+      </div>
+      <LeadForm kind="contact" />
+    </div>
+  </section>
+</Base>

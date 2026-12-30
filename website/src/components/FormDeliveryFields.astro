@@ -1,0 +1,13 @@
+---
+import AttributionFields from './AttributionFields.astro';
+
+interface Props { subject: string }
+const { subject } = Astro.props;
+---
+
+<AttributionFields />
+<input type="hidden" name="_subject" value={subject} />
+<input type="hidden" name="_cc" value="mjuarez@blueroster.com" />
+<input type="hidden" name="_captcha" value="false" />
+<input type="hidden" name="_template" value="table" />
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />

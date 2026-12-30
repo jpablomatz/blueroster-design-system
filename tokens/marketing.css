@@ -8,7 +8,8 @@
  *  2. H2 Semi Bold 600; Black only for display and H1; H3/H4 Semi Bold.
  *  3. No Dark pages. Second mode = "Navy band": wrap content placed on Navy #002458 sections in
  *     [data-mkt-band="navy"] (or .mkt-band-navy). Light is the default on :root.
- *  4. Manufacturing buttons use #064DB7 (--mkt-vertical-mfg-accent-strong); #1E75F6 stays the accent for non-text.
+ *  4. Manufacturing buttons use the blue/700 value (--mkt-vertical-mfg-accent-strong); #1E75F6 stays the accent for non-text.
+ *     Site-level override (Matz, Dec 14, 2026): blue/700 is #1d4ed8 on the website. It is not the published Styleguide Primary/Dark value.
  *  5. Primary buttons inside a Navy band are White #F9F9F9 with Navy #002458 text (14.32:1):
  *     --mkt-action-primary / --mkt-action-on-primary (and Mfg accent-strong in Navy band).
  * Every block holds resolved values (no var() chains), so a Navy band nested in a Light page re-resolves correctly.
@@ -22,11 +23,12 @@
 :root {
   /* primitives (mode-independent) */
   --mkt-blue-500: #1e75f6; /* sourced */
-  --mkt-blue-700: #064db7; /* sourced */
+  --mkt-blue-700: #1d4ed8; /* site-level override, Matz Dec 14, 2026 (not the Styleguide value) */
   --mkt-blue-200: #8ebafa; /* sourced */
   --mkt-blue-100: #c7ddfd; /* sourced */
   --mkt-blue-navy-tint: #063478; /* derived */
   --mkt-navy-900: #002458; /* sourced */
+  --mkt-hero-overlay: #04142e; /* approved · hero scrim */
   --mkt-navy-raised: #143565; /* derived */
   --mkt-navy-border: #324f78; /* derived */
   --mkt-neutral-white: #f9f9f9; /* sourced */
@@ -58,10 +60,10 @@
 [data-mkt-band="light"] {
   /* Light page (default) */
   --mkt-vertical-mfg-accent: #1e75f6;
-  --mkt-vertical-mfg-accent-strong: #064db7;
+  --mkt-vertical-mfg-accent-strong: #1d4ed8;
   --mkt-vertical-mfg-on-accent: #f9f9f9;
   --mkt-vertical-mfg-tint: #c7ddfd;
-  --mkt-vertical-mfg-text: #064db7;
+  --mkt-vertical-mfg-text: #1d4ed8;
   --mkt-vertical-health-accent: #14b8a6;
   --mkt-vertical-health-accent-strong: #13726e;
   --mkt-vertical-health-on-accent: #f9f9f9;
@@ -85,7 +87,7 @@
   --mkt-text-muted: #535353;
   --mkt-text-on-inverse: #f9f9f9;
   --mkt-border-default: #d1d5db;
-  --mkt-action-primary: #064db7;
+  --mkt-action-primary: #1d4ed8;
   --mkt-action-on-primary: #f9f9f9;
   --mkt-accent-secondary: #f66c1e;
   --mkt-accent-on-secondary: #002458;
@@ -196,12 +198,12 @@
   --mkt-font-display-size: 48px;
   --mkt-font-display-line-height: 1.1;
   --mkt-font-display-letter-spacing: -1.5px;
-  --mkt-font-h1-weight: 900;
+  --mkt-font-h1-weight: 700;
   --mkt-font-h1-size: 36px;
-  --mkt-font-h1-line-height: 1.1;
-  --mkt-font-h1-letter-spacing: -1.5px;
-  --mkt-font-h2-weight: 600;
-  --mkt-font-h2-size: 28px;
+  --mkt-font-h1-line-height: 1.05;
+  --mkt-font-h1-letter-spacing: 0px;
+  --mkt-font-h2-weight: 700;
+  --mkt-font-h2-size: 40px;
   --mkt-font-h2-line-height: 1.2;
   --mkt-font-h2-letter-spacing: -1px;
   --mkt-font-h3-weight: 600;
@@ -239,10 +241,10 @@
     --mkt-font-display-line-height: 1.05;
     --mkt-font-display-letter-spacing: -2.5px;
     --mkt-font-h1-size: 44px;
-    --mkt-font-h1-line-height: 1.1;
-    --mkt-font-h1-letter-spacing: -2.5px;
-    --mkt-font-h2-size: 34px;
-    --mkt-font-h2-line-height: 1.15;
+    --mkt-font-h1-line-height: 1.05;
+    --mkt-font-h1-letter-spacing: 0px;
+    --mkt-font-h2-size: 40px;
+    --mkt-font-h2-line-height: 1.2;
     --mkt-font-h2-letter-spacing: -1.5px;
     --mkt-font-h3-size: 24px;
     --mkt-font-h3-line-height: 1.2;
