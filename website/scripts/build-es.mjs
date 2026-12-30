@@ -100,8 +100,22 @@ function localizeUrl(value) {
 
 const review = new Map();
 
+function selectLanguage(doc, lang) {
+  for (const n of all(doc, (n) => {
+    const only = get(n, 'data-lang-only');
+    return only !== undefined && only !== lang;
+  })) {
+    const parent = n.parentNode;
+    if (parent) parent.childNodes.splice(parent.childNodes.indexOf(n), 1);
+  }
+  for (const n of all(doc, (n) => get(n, 'data-lang-only') !== undefined)) {
+    n.attrs = n.attrs.filter((a) => a.name !== 'data-lang-only');
+  }
+}
+
 function translatePage(p, html) {
   const doc = parse5.parse(html);
+  selectLanguage(doc, 'es');
   const entries = new Map();
   review.set(p, entries);
 
@@ -148,6 +162,8 @@ function translatePage(p, html) {
     if (n.tagName === 'script') {
       if (get(n, 'type') === 'application/ld+json') {
         const data = JSON.parse(n.childNodes.map((c) => c.value).join(''));
+        // Rebuilt below from the visible Spanish FAQ.
+        if (p === '/checker' && data['@type'] === 'FAQPage') return;
         const text = JSON.stringify(localizeSchema(data)).replace(/</g, '\\u003c');
         n.childNodes = [{ nodeName: '#text', value: text, parentNode: n }];
       }
@@ -232,6 +248,26 @@ function translatePage(p, html) {
       if (href.startsWith('/') && hidden.test(href)) throw new Error(esPath(p) + ' links to hidden page ' + href);
     }
   }
+  if (p === '/checker') {
+    const textOf = (n) => n.nodeName === '#text' ? n.value : (n.childNodes || []).map(textOf).join('');
+    const items = all(doc, (n) => n.tagName === 'article' && classes(n).includes('ck-faq__item'));
+    const mainEntity = items.map((item) => ({
+      '@type': 'Question',
+      name: norm(textOf(all(item, (n) => n.tagName === 'h3')[0])),
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: norm(textOf(all(item, (n) => n.tagName === 'p')[0])),
+      },
+    }));
+    for (const script of all(doc, (n) => n.tagName === 'script' && get(n, 'type') === 'application/ld+json')) {
+      const data = JSON.parse(textOf(script));
+      if (data['@type'] === 'FAQPage') {
+        data.mainEntity = mainEntity;
+        data.inLanguage = 'es-MX';
+        script.childNodes = [{ nodeName: '#text', value: JSON.stringify(data).replace(/</g, '\\u003c'), parentNode: script }];
+      }
+    }
+  }
   return parse5.serialize(doc);
 }
 
@@ -273,6 +309,22 @@ for (const file of walkFiles(dist)) {
   const hasPair = translated.has(p);
   const doc = parse5.parse(html, { sourceCodeLocationInfo: true });
   const patches = [];
+  for (const n of all(doc, (n) => get(n, 'data-lang-only') !== undefined)) {
+    const loc = n.sourceCodeLocation;
+    if (!loc) throw new Error('Cannot locate language-specific element in ' + rel);
+    if (get(n, 'data-lang-only') === 'en') {
+      const attr = loc.attrs['data-lang-only'];
+      patches.push({ at: attr.startOffset, end: attr.endOffset + (html[attr.endOffset] === ' ' ? 1 : 0), text: '' });
+    } else {
+      let parent = n.parentNode;
+      let nested = false;
+      while (parent) {
+        if (parent.attrs && get(parent, 'data-lang-only') === 'es') nested = true;
+        parent = parent.parentNode;
+      }
+      if (!nested) patches.push({ at: loc.startOffset, end: loc.endOffset, text: '' });
+    }
+  }
   for (const nav of all(doc, (n) => n.tagName === 'nav' && (classes(n).includes('nav-main') || classes(n).includes('nav-mobile')))) {
     const end = nav.sourceCodeLocation?.endTag;
     if (!end) throw new Error('Cannot locate navigation in ' + rel);
@@ -286,7 +338,7 @@ for (const file of walkFiles(dist)) {
     });
   }
   let out = html;
-  for (const patch of patches.sort((a, b) => b.at - a.at)) out = out.slice(0, patch.at) + patch.text + out.slice(patch.at);
+  for (const patch of patches.sort((a, b) => b.at - a.at)) out = out.slice(0, patch.at) + patch.text + out.slice(patch.end ?? patch.at);
   writeFileSync(file, out);
   englishCount++;
 }

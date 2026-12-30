@@ -881,8 +881,6 @@
   "Who is on shift, who arrived late, who is on a break and who is absent, by shift and by plant.": "Quién está en turno, quién llegó tarde, quién está en descanso y quién falta, por turno y por planta.",
   "What does the attendance report show?": "¿Qué muestra el reporte de asistencia?",
   "Each employee's scheduled and worked hours, overtime, late arrivals and absences, along with overtime alerts.": "Las horas programadas y trabajadas, el tiempo extra, los retardos y las faltas de cada empleado, con una alerta cuando alguien pasa de 46 horas semanales. Se puede exportar a CSV o PDF.",
-  "Can we export the report?": "¿Se puede exportar el reporte?",
-  "Yes. You can export the report as CSV or PDF.": "Sí. Puedes exportar el reporte a CSV o PDF.",
   "What if someone forgets to check in or out?": "¿Qué pasa si alguien olvida registrar su entrada o salida?",
   "The employee can request a correction. They specify which record is missing, the actual date and time, and the reason. The supervisor approves a correction only after reviewing the request.": "El empleado puede pedir una corrección. Indica qué registro falta, la fecha y hora reales y el motivo. El supervisor aprueba la corrección solo después de revisar la solicitud.",
   "/ Checker": "/ Checker",

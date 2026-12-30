@@ -71,24 +71,24 @@ const asset = '/assets/checker/landing';
     <div class="wrap ck-hero__grid">
       <div class="ck-hero__copy">
         <p class="ck-crumbs"><a href="/">Home</a> / Checker</p>
-        <p class="ck-badge"><span class="ck-badge__dot" aria-hidden="true"></span><span class="ck-en">Early access</span><span class="ck-es">Acceso anticipado</span></p>
-        <h1><span class="ck-en">Check in with Checker from the phone your team already has</span><span class="ck-es">La jornada máxima de 46 horas empieza el 1 de enero de 2027. Checker usa el celular que tu personal ya tiene.</span></h1>
-        <p class="ck-lede ck-en">Checker is our proposed way for each person to check in and out from their own phone, with no extra hardware to buy. See live attendance, compare scheduled and worked hours, and get overtime alerts. Available in early access.</p>
-        <p class="ck-lede ck-es">Checker es nuestra propuesta accesible para registrar la asistencia en tu negocio. Tu personal registra su entrada y salida desde el celular que ya tiene, sin comprar equipo adicional, y los supervisores consultan la asistencia de todos en un mismo lugar. Disponible en acceso anticipado.</p>
+        <p class="ck-badge"><span class="ck-badge__dot" aria-hidden="true"></span><span data-lang-only="en" class="ck-en">Early access</span><span data-lang-only="es" class="ck-es">Acceso anticipado</span></p>
+        <h1><span data-lang-only="en" class="ck-en">Check in with Checker from the phone your team already has</span><span data-lang-only="es" class="ck-es">La jornada máxima de 46 horas empieza el 1 de enero de 2027. Checker usa el celular que tu personal ya tiene.</span></h1>
+        <p data-lang-only="en" class="ck-lede ck-en">Checker is our proposed way for each person to check in and out from their own phone, with no extra hardware to buy. See live attendance, compare scheduled and worked hours, and get overtime alerts. Available in early access.</p>
+        <p data-lang-only="es" class="ck-lede ck-es">Checker es nuestra propuesta accesible para registrar la asistencia en tu negocio. Tu personal registra su entrada y salida desde el celular que ya tiene, sin comprar equipo adicional, y los supervisores consultan la asistencia de todos en un mismo lugar. Disponible en acceso anticipado.</p>
         <div class="ck-hero__cta">
           <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="checker_hero">Book a demo</a>
-          <a class="ck-secondary" href="/checker#how"><span class="ck-en">See how it works ↓</span><span class="ck-es">Ve cómo funciona ↓</span></a>
+          <a class="ck-secondary" href="/checker#how"><span data-lang-only="en" class="ck-en">See how it works ↓</span><span data-lang-only="es" class="ck-es">Ve cómo funciona ↓</span></a>
         </div>
       </div>
       <div class="ck-hero__visual">
-        <img class="ck-shot ck-shot--phone ck-en" src={asset + '/en-04-biometric-checkin.png'} alt="Checker demo: biometric check-in." width="390" height="844" fetchpriority="high" />
-        <img class="ck-shot ck-shot--phone ck-es" src={asset + '/es-04-biometric-checkin.png'} alt="Demo de Checker: registro biométrico de entrada." width="390" height="844" fetchpriority="high" />
+        <img data-lang-only="en" class="ck-shot ck-shot--phone ck-en" src={asset + '/en-04-biometric-checkin.png'} alt="Checker demo: biometric check-in." width="390" height="844" fetchpriority="high" />
+        <img data-lang-only="es" class="ck-shot ck-shot--phone ck-es" src={asset + '/es-04-biometric-checkin.png'} alt="Demo de Checker: registro biométrico de entrada." width="390" height="844" fetchpriority="high" />
         <img class="ck-man ck-man--tablet" src={asset + '/blue-man-standing-tablet.png'} alt="" width="434" height="849" />
       </div>
     </div>
   </section>
 
-  <section class="ck-problem ck-en">
+  <section data-lang-only="en" class="ck-problem ck-en">
     <div class="wrap ck-problem__grid">
       <div>
         <p class="eyebrow">The problem</p>
@@ -99,7 +99,7 @@ const asset = '/assets/checker/landing';
     </div>
   </section>
 
-  <section class="ck-problem ck-es">
+  <section data-lang-only="es" class="ck-problem ck-es">
     <div class="wrap">
       <div class="ck-problem__grid">
         <div>
@@ -136,25 +136,25 @@ const asset = '/assets/checker/landing';
   <section class="ck-how" id="how">
     <div class="wrap">
       <div class="ck-how__head">
-        <p class="eyebrow"><span class="ck-en">How it works</span><span class="ck-es">Cómo funciona</span></p>
-        <h2><span class="ck-en">How Checker works</span><span class="ck-es">Cómo funciona Checker</span></h2>
+        <p class="eyebrow"><span data-lang-only="en" class="ck-en">How it works</span><span data-lang-only="es" class="ck-es">Cómo funciona</span></p>
+        <h2><span data-lang-only="en" class="ck-en">How Checker works</span><span data-lang-only="es" class="ck-es">Cómo funciona Checker</span></h2>
       </div>
       <div class="ck-slider" data-checker-slider>
         <div class="ck-rail">
-          <ol class="ck-steps">
+          <ol data-lang-only="en" class="ck-steps">
             {steps.map((step, i) => (
               <li>
                 <button type="button" class="ck-step" data-step={i} aria-current={i === 0 ? 'true' : undefined}>
                   <span class="ck-step__n">{step.n}</span>
                   <span class="ck-step__text">
-                    <span class="ck-step__title ck-en">{step.title}</span>
-                    <span class="ck-step__line ck-en">{step.line}</span>
+                    <span data-lang-only="en" class="ck-step__title ck-en">{step.title}</span>
+                    <span data-lang-only="en" class="ck-step__line ck-en">{step.line}</span>
                   </span>
                 </button>
               </li>
             ))}
           </ol>
-          <ol class="ck-steps ck-steps--es" lang="es-MX">
+          <ol data-lang-only="es" class="ck-steps ck-steps--es" lang="es-MX">
             <li><button type="button" class="ck-step" data-step="0" aria-current="true"><span class="ck-step__n">01</span><span class="ck-step__text"><span class="ck-step__title">Registra tu entrada desde tu celular</span><span class="ck-step__line">Cada persona registra su entrada desde el celular que ya tiene, con verificación biométrica o un PIN personal.</span></span></button></li>
             <li><button type="button" class="ck-step" data-step="1"><span class="ck-step__n">02</span><span class="ck-step__text"><span class="ck-step__title">Consulta la asistencia durante el turno</span><span class="ck-step__line">El tablero del supervisor muestra quién está en turno, quién llegó tarde, quién está en descanso y quién falta, por turno y por planta.</span></span></button></li>
             <li><button type="button" class="ck-step" data-step="2"><span class="ck-step__n">03</span><span class="ck-step__text"><span class="ck-step__title">Compara horas programadas y trabajadas</span><span class="ck-step__line">El reporte muestra las horas programadas y trabajadas, el tiempo extra, los retardos y las faltas de cada empleado, con una alerta cuando alguien pasa de 46 horas semanales. Expórtalo a CSV o PDF.</span></span></button></li>
@@ -173,89 +173,93 @@ const asset = '/assets/checker/landing';
         <div class="ck-stage" aria-live="polite">
           <div class="ck-slide is-active" data-slide="0">
             <div class="ck-phones">
-              <img class="ck-shot ck-shot--phone ck-en" src={asset + '/en-04-biometric-checkin.png'} alt="Checker demo: biometric check-in." width="390" height="844" />
-              <img class="ck-shot ck-shot--phone ck-es" src={asset + '/es-04-biometric-checkin.png'} alt="Demo de Checker: registro biométrico de entrada." width="390" height="844" />
-              <img class="ck-shot ck-shot--phone ck-shot--small ck-en" src={asset + '/en-02b-pin-fallback.png'} alt="Checker demo: personal PIN check-in." width="390" height="844" />
-              <img class="ck-shot ck-shot--phone ck-shot--small ck-es" src={asset + '/es-02b-pin-fallback.png'} alt="Demo de Checker: registro con PIN personal." width="390" height="844" />
+              <img data-lang-only="en" class="ck-shot ck-shot--phone ck-en" src={asset + '/en-04-biometric-checkin.png'} alt="Checker demo: biometric check-in." width="390" height="844" />
+              <img data-lang-only="es" class="ck-shot ck-shot--phone ck-es" src={asset + '/es-04-biometric-checkin.png'} alt="Demo de Checker: registro biométrico de entrada." width="390" height="844" />
+              <img data-lang-only="en" class="ck-shot ck-shot--phone ck-shot--small ck-en" src={asset + '/en-02b-pin-fallback.png'} alt="Checker demo: personal PIN check-in." width="390" height="844" />
+              <img data-lang-only="es" class="ck-shot ck-shot--phone ck-shot--small ck-es" src={asset + '/es-02b-pin-fallback.png'} alt="Demo de Checker: registro con PIN personal." width="390" height="844" />
             </div>
-            <ul class="ck-callouts ck-en">
-              <li><span>1</span>Use your own phone</li>
-              <li><span>2</span>Biometric or PIN</li>
-              <li><span>3</span>No extra hardware to buy</li>
+            <svg class="ck-pointers" data-checker-pointers aria-hidden="true" focusable="false"><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g></svg>
+            <ul data-lang-only="en" class="ck-callouts ck-en">
+              <li data-pointer-img="0" data-pointer-x="0.0927" data-pointer-y="0.156" data-pointer-side="right" data-pointer-off="0.5"><span>1</span>Use your own phone</li>
+              <li data-pointer-img="1" data-pointer-x="0.3689" data-pointer-y="0.292" data-pointer-side="bottom" data-pointer-off="0.3939"><span>2</span>Biometric or PIN</li>
+              <li data-pointer-img="0" data-pointer-x="0.0309" data-pointer-y="0.6" data-pointer-side="right" data-pointer-off="0.5"><span>3</span>No extra hardware to buy</li>
             </ul>
-            <ul class="ck-callouts ck-es" lang="es-MX">
-              <li><span>1</span>Usa tu propio celular</li>
-              <li><span>2</span>Biométrico o PIN</li>
-              <li><span>3</span>Sin comprar equipo adicional</li>
+            <ul data-lang-only="es" class="ck-callouts ck-es" lang="es-MX">
+              <li data-pointer-img="0" data-pointer-x="0.0927" data-pointer-y="0.156" data-pointer-side="right" data-pointer-off="0.5"><span>1</span>Usa tu propio celular</li>
+              <li data-pointer-img="1" data-pointer-x="0.3689" data-pointer-y="0.292" data-pointer-side="bottom" data-pointer-off="0.3869"><span>2</span>Biométrico o PIN</li>
+              <li data-pointer-img="0" data-pointer-x="0.0309" data-pointer-y="0.6" data-pointer-side="right" data-pointer-off="0.5"><span>3</span>Sin comprar equipo adicional</li>
             </ul>
           </div>
           <div class="ck-slide" data-slide="1" hidden>
-            <img class="ck-shot ck-shot--desk ck-en" src={asset + '/en-07-admin-attendance-today.png'} alt="Checker demo: supervisor attendance today." width="1440" height="900" />
-            <img class="ck-shot ck-shot--desk ck-es" src={asset + '/es-07-admin-attendance-today.png'} alt="Demo de Checker: asistencia de hoy del supervisor." width="1440" height="900" />
-            <ul class="ck-callouts ck-en">
-              <li><span>1</span>On shift</li>
-              <li><span>2</span>Arrived late</li>
-              <li><span>3</span>Absent</li>
+            <img data-lang-only="en" class="ck-shot ck-shot--desk ck-en" src={asset + '/en-07-admin-attendance-today.png'} alt="Checker demo: supervisor attendance today." width="1440" height="900" />
+            <img data-lang-only="es" class="ck-shot ck-shot--desk ck-es" src={asset + '/es-07-admin-attendance-today.png'} alt="Demo de Checker: asistencia de hoy del supervisor." width="1440" height="900" />
+            <svg class="ck-pointers" data-checker-pointers aria-hidden="true" focusable="false"><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g></svg>
+            <ul data-lang-only="en" class="ck-callouts ck-en">
+              <li data-pointer-img="0" data-pointer-x="0.2132" data-pointer-y="0.18" data-pointer-side="bottom" data-pointer-off="0.5"><span>1</span>On shift</li>
+              <li data-pointer-img="0" data-pointer-x="0.3583" data-pointer-y="0.18" data-pointer-side="bottom" data-pointer-off="0.5"><span>2</span>Arrived late</li>
+              <li data-pointer-img="0" data-pointer-x="0.4222" data-pointer-y="0.18" data-pointer-side="bottom" data-pointer-off="0.5"><span>3</span>Absent</li>
             </ul>
-            <ul class="ck-callouts ck-es" lang="es-MX">
-              <li><span>1</span>En turno</li>
-              <li><span>2</span>Llegó tarde</li>
-              <li><span>3</span>Falta</li>
+            <ul data-lang-only="es" class="ck-callouts ck-es" lang="es-MX">
+              <li data-pointer-img="0" data-pointer-x="0.2132" data-pointer-y="0.18" data-pointer-side="bottom" data-pointer-off="0.4866"><span>1</span>En turno</li>
+              <li data-pointer-img="0" data-pointer-x="0.3583" data-pointer-y="0.18" data-pointer-side="bottom" data-pointer-off="0.5076"><span>2</span>Llegó tarde</li>
+              <li data-pointer-img="0" data-pointer-x="0.4222" data-pointer-y="0.18" data-pointer-side="bottom" data-pointer-off="0.5843"><span>3</span>Falta</li>
             </ul>
           </div>
           <div class="ck-slide" data-slide="2" hidden>
-            <img class="ck-shot ck-shot--desk ck-en" src={asset + '/en-08-admin-attendance-report.png'} alt="Checker demo: attendance report." width="1440" height="900" />
-            <img class="ck-shot ck-shot--desk ck-es" src={asset + '/es-08-admin-attendance-report.png'} alt="Demo de Checker: reporte de asistencia." width="1440" height="900" />
-            <ul class="ck-callouts ck-en">
-              <li><span>1</span>Scheduled vs. worked</li>
-              <li><span>2</span>Overtime alerts</li>
-              <li><span>3</span>Export CSV or PDF</li>
+            <img data-lang-only="en" class="ck-shot ck-shot--desk ck-en" src={asset + '/en-08-admin-attendance-report.png'} alt="Checker demo: attendance report." width="1440" height="900" />
+            <img data-lang-only="es" class="ck-shot ck-shot--desk ck-es" src={asset + '/es-08-admin-attendance-report.png'} alt="Demo de Checker: reporte de asistencia." width="1440" height="900" />
+            <svg class="ck-pointers" data-checker-pointers aria-hidden="true" focusable="false"><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g></svg>
+            <ul data-lang-only="en" class="ck-callouts ck-en">
+              <li data-pointer-img="0" data-pointer-x="0.3889" data-pointer-y="0.3022" data-pointer-side="bottom" data-pointer-off="0.2745"><span>1</span>Scheduled vs. worked</li>
+              <li data-pointer-img="0" data-pointer-x="0.8333" data-pointer-y="0.2111" data-pointer-side="bottom" data-pointer-off="0.059"><span>2</span>Overtime alerts</li>
+              <li data-pointer-img="0" data-pointer-x="0.7778" data-pointer-y="0.1233" data-pointer-side="right" data-pointer-off="0.5"><span>3</span>Export CSV or PDF</li>
             </ul>
-            <ul class="ck-callouts ck-es" lang="es-MX">
-              <li><span>1</span>Programado vs. trabajado</li>
-              <li><span>2</span>Alerta de más de 46 h</li>
-              <li><span>3</span>Exporta CSV o PDF</li>
+            <ul data-lang-only="es" class="ck-callouts ck-es" lang="es-MX">
+              <li data-pointer-img="0" data-pointer-x="0.3889" data-pointer-y="0.3022" data-pointer-side="bottom" data-pointer-off="0.2348"><span>1</span>Programado vs. trabajado</li>
+              <li data-pointer-img="0" data-pointer-x="0.8333" data-pointer-y="0.2111" data-pointer-side="bottom" data-pointer-off="0.059"><span>2</span>Alerta de más de 46 h</li>
+              <li data-pointer-img="0" data-pointer-x="0.7778" data-pointer-y="0.1233" data-pointer-side="right" data-pointer-off="0.5"><span>3</span>Exporta CSV o PDF</li>
             </ul>
           </div>
           <div class="ck-slide" data-slide="3" hidden>
             <div class="ck-phones ck-phones--mixed">
-              <img class="ck-shot ck-shot--phone ck-en" src={asset + '/en-06-correction-request.png'} alt="Checker demo: correction request." width="390" height="844" />
-              <img class="ck-shot ck-shot--phone ck-es" src={asset + '/es-06-correction-request.png'} alt="Demo de Checker: solicitud de corrección." width="390" height="844" />
-              <img class="ck-shot ck-shot--desk ck-en" src={asset + '/en-09-admin-punch-log-approval.png'} alt="Checker demo: punch log and supervisor approval." width="1440" height="900" />
-              <img class="ck-shot ck-shot--desk ck-es" src={asset + '/es-09-admin-punch-log-approval.png'} alt="Demo de Checker: registro de marcajes y aprobación del supervisor." width="1440" height="900" />
+              <img data-lang-only="en" class="ck-shot ck-shot--phone ck-en" src={asset + '/en-06-correction-request.png'} alt="Checker demo: correction request." width="390" height="844" />
+              <img data-lang-only="es" class="ck-shot ck-shot--phone ck-es" src={asset + '/es-06-correction-request.png'} alt="Demo de Checker: solicitud de corrección." width="390" height="844" />
+              <img data-lang-only="en" class="ck-shot ck-shot--desk ck-en" src={asset + '/en-09-admin-punch-log-approval.png'} alt="Checker demo: punch log and supervisor approval." width="1440" height="900" />
+              <img data-lang-only="es" class="ck-shot ck-shot--desk ck-es" src={asset + '/es-09-admin-punch-log-approval.png'} alt="Demo de Checker: registro de marcajes y aprobación del supervisor." width="1440" height="900" />
             </div>
-            <ul class="ck-callouts ck-en">
-              <li><span>1</span>Missing a record?</li>
-              <li><span>2</span>Actual date and time</li>
-              <li><span>3</span>Supervisor approves</li>
+            <svg class="ck-pointers" data-checker-pointers aria-hidden="true" focusable="false"><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g><g><line x1="0" y1="0" x2="0" y2="0"></line><circle cx="0" cy="0" r="5"></circle></g></svg>
+            <ul data-lang-only="en" class="ck-callouts ck-en">
+              <li data-pointer-img="0" data-pointer-x="0.3077" data-pointer-y="0.2192" data-pointer-side="bottom" data-pointer-off="0.5"><span>1</span>Missing a record?</li>
+              <li data-pointer-img="0" data-pointer-x="0.3333" data-pointer-y="0.5024" data-pointer-side="left" data-pointer-off="0.5"><span>2</span>Actual date and time</li>
+              <li data-pointer-img="1" data-pointer-x="0.7361" data-pointer-y="0.3167" data-pointer-side="bottom" data-pointer-off="0.3"><span>3</span>Supervisor approves</li>
             </ul>
-            <ul class="ck-callouts ck-es" lang="es-MX">
-              <li><span>1</span>¿Faltó un registro?</li>
-              <li><span>2</span>Fecha y hora reales</li>
-              <li><span>3</span>El supervisor aprueba</li>
+            <ul data-lang-only="es" class="ck-callouts ck-es" lang="es-MX">
+              <li data-pointer-img="0" data-pointer-x="0.3077" data-pointer-y="0.2192" data-pointer-side="bottom" data-pointer-off="0.4834"><span>1</span>¿Faltó un registro?</li>
+              <li data-pointer-img="0" data-pointer-x="0.3333" data-pointer-y="0.5024" data-pointer-side="left" data-pointer-off="0.5"><span>2</span>Fecha y hora reales</li>
+              <li data-pointer-img="1" data-pointer-x="0.7361" data-pointer-y="0.3167" data-pointer-side="bottom" data-pointer-off="0.2897"><span>3</span>El supervisor aprueba</li>
             </ul>
           </div>
         </div>
       </div>
-      <p class="ck-disclosure"><span class="ck-en">Preview of Checker in early access. All data shown is sample data.</span><span class="ck-es">Vista previa de Checker en acceso anticipado. Los datos que aparecen son de ejemplo.</span></p>
+      <p class="ck-disclosure"><span data-lang-only="en" class="ck-en">Preview of Checker in early access. All data shown is sample data.</span><span data-lang-only="es" class="ck-es">Vista previa de Checker en acceso anticipado. Los datos que aparecen son de ejemplo.</span></p>
     </div>
   </section>
 
   <section class="ck-privacy">
     <div class="wrap ck-privacy__grid">
       <div class="ck-privacy__visual">
-        <img class="ck-shot ck-shot--phone ck-en" src={asset + '/en-02-biometric-consent.png'} alt="Checker demo: biometric consent screen." width="390" height="844" loading="lazy" />
-        <img class="ck-shot ck-shot--phone ck-es" src={asset + '/es-02-biometric-consent.png'} alt="Demo de Checker: consentimiento biométrico." width="390" height="844" loading="lazy" />
+        <img data-lang-only="en" class="ck-shot ck-shot--phone ck-en" src={asset + '/en-02-biometric-consent.png'} alt="Checker demo: biometric consent screen." width="390" height="844" loading="lazy" />
+        <img data-lang-only="es" class="ck-shot ck-shot--phone ck-es" src={asset + '/es-02-biometric-consent.png'} alt="Demo de Checker: consentimiento biométrico." width="390" height="844" loading="lazy" />
         <img class="ck-man ck-man--calm" src={asset + '/blue-man-calm-supervisor.png'} alt="" width="369" height="801" loading="lazy" />
       </div>
       <div>
-        <p class="eyebrow"><span class="ck-en">Privacy &amp; consent</span><span class="ck-es">Privacidad y consentimiento</span></p>
-        <h2 class="ck-en">Biometrics, with consent and a choice</h2>
-        <h2 class="ck-es">Datos biométricos, con consentimiento y opción</h2>
-        <p class="ck-en">In Early access, employees check in from their phone with biometrics or a PIN. They read the privacy notice before consenting to biometric verification. If they prefer not to use it, they can check in with a personal PIN.</p>
-        <p class="ck-es">Los empleados leen el aviso de privacidad antes de dar su consentimiento para usar datos biométricos. Si prefieren no usarlos, pueden registrar su entrada con un PIN.</p>
-        <p class="ck-es">En Acceso anticipado, los empleados pueden registrar su entrada desde su propio celular con datos biométricos o un PIN.</p>
-        <p class="ck-es">La STPS clasifica como datos personales sensibles los datos biométricos que se usan para el registro electrónico de la jornada, y la LFPDPPP requiere el consentimiento expreso y por escrito para tratarlos; además, conforme a las disposiciones de la STPS, el patrón debe informar a las personas trabajadoras mediante un aviso de privacidad antes de usarlos.</p>
+        <p class="eyebrow"><span data-lang-only="en" class="ck-en">Privacy &amp; consent</span><span data-lang-only="es" class="ck-es">Privacidad y consentimiento</span></p>
+        <h2 data-lang-only="en" class="ck-en">Biometrics, with consent and a choice</h2>
+        <h2 data-lang-only="es" class="ck-es">Datos biométricos, con consentimiento y opción</h2>
+        <p data-lang-only="en" class="ck-en">In Early access, employees check in from their phone with biometrics or a PIN. They read the privacy notice before consenting to biometric verification. If they prefer not to use it, they can check in with a personal PIN.</p>
+        <p data-lang-only="es" class="ck-es">Los empleados leen el aviso de privacidad antes de dar su consentimiento para usar datos biométricos. Si prefieren no usarlos, pueden registrar su entrada con un PIN.</p>
+        <p data-lang-only="es" class="ck-es">En Acceso anticipado, los empleados pueden registrar su entrada desde su propio celular con datos biométricos o un PIN.</p>
+        <p data-lang-only="es" class="ck-es">La STPS clasifica como datos personales sensibles los datos biométricos que se usan para el registro electrónico de la jornada, y la LFPDPPP requiere el consentimiento expreso y por escrito para tratarlos; además, conforme a las disposiciones de la STPS, el patrón debe informar a las personas trabajadoras mediante un aviso de privacidad antes de usarlos.</p>
       </div>
     </div>
   </section>
@@ -264,8 +268,8 @@ const asset = '/assets/checker/landing';
     <div class="wrap">
       <div class="ck-alongside__band">
         <div>
-          <p class="ck-en">Designed to work alongside Blue Roster's Active Scheduling.</p>
-          <p class="ck-es">Pensado para trabajar junto a Active Scheduling de Blue Roster.</p>
+          <p data-lang-only="en" class="ck-en">Designed to work alongside Blue Roster's Active Scheduling.</p>
+          <p data-lang-only="es" class="ck-es">Pensado para trabajar junto a Active Scheduling de Blue Roster.</p>
           <p class="ck-proposal">PROPOSAL, design concept, pending feasibility (Matz presents Dec 30)</p>
         </div>
         <img src={asset + '/blue-man-holding-laptop.png'} alt="" width="503" height="846" loading="lazy" />
@@ -277,10 +281,10 @@ const asset = '/assets/checker/landing';
     <div class="wrap ck-faq__grid">
       <div>
         <p class="eyebrow">FAQ</p>
-        <h2 class="ck-en">Checker questions from HR teams</h2>
-        <h2 class="ck-es">Preguntas de RH sobre Checker</h2>
+        <h2 data-lang-only="en" class="ck-en">Checker questions from HR teams</h2>
+        <h2 data-lang-only="es" class="ck-es">Preguntas de RH sobre Checker</h2>
       </div>
-      <div class="ck-en">
+      <div data-lang-only="en" class="ck-en">
         {faqs.map((item) => (
           <article class="ck-faq__item">
             <h3>{item.q}</h3>
@@ -288,7 +292,7 @@ const asset = '/assets/checker/landing';
           </article>
         ))}
       </div>
-      <div class="ck-es" lang="es-MX">
+      <div data-lang-only="es" class="ck-es" lang="es-MX">
         {esFaqs.map((item) => (
           <article class="ck-faq__item">
             <h3>{item.q}</h3>
@@ -302,12 +306,12 @@ const asset = '/assets/checker/landing';
   <section class="ck-close">
     <div class="wrap ck-close__grid">
       <div class="ck-close__copy">
-        <p class="ck-badge ck-badge--onblue ck-es"><span class="ck-badge__dot" aria-hidden="true"></span>Acceso anticipado</p>
-        <h2 class="ck-en">See Checker in early access</h2>
-        <h2 class="ck-es">Conoce Checker en acceso anticipado</h2>
-        <p class="ck-es">Mira cómo Checker usa el celular que tu personal ya tiene para registrar la asistencia, sin comprar equipo adicional.</p>
+        <p data-lang-only="es" class="ck-badge ck-badge--onblue ck-es"><span class="ck-badge__dot" aria-hidden="true"></span>Acceso anticipado</p>
+        <h2 data-lang-only="en" class="ck-en">See Checker in early access</h2>
+        <h2 data-lang-only="es" class="ck-es">Conoce Checker en acceso anticipado</h2>
+        <p data-lang-only="es" class="ck-es">Mira cómo Checker usa el celular que tu personal ya tiene para registrar la asistencia, sin comprar equipo adicional.</p>
         <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="checker_closing">Book a demo</a>
-        <p class="ck-disclosure ck-es">Vista previa de Checker en acceso anticipado. Los datos que aparecen son de ejemplo.</p>
+        <p data-lang-only="es" class="ck-disclosure ck-es">Vista previa de Checker en acceso anticipado. Los datos que aparecen son de ejemplo.</p>
       </div>
       <div class="ck-close__disc" aria-hidden="true">
         <img src={asset + '/blue-man-waving.png'} alt="" width="403" height="933" />
@@ -477,20 +481,85 @@ const asset = '/assets/checker/landing';
       display: block;
       pointer-events: none;
     }
-    .ck-callouts li { position: absolute; box-shadow: 0 6px 18px rgba(4,20,46,.08); }
-    .ck-slide[data-slide="0"] .ck-callouts li:nth-child(1) { left: 0; top: 28%; }
-    .ck-slide[data-slide="0"] .ck-callouts li:nth-child(2) { right: 2%; top: 0; }
-    .ck-slide[data-slide="0"] .ck-callouts li:nth-child(3) { left: 0; top: 62%; }
-    .ck-slide[data-slide="1"] .ck-callouts li:nth-child(1) { left: 8%; top: 0; }
-    .ck-slide[data-slide="1"] .ck-callouts li:nth-child(2) { left: 40%; top: 0; }
-    .ck-slide[data-slide="1"] .ck-callouts li:nth-child(3) { right: 6%; top: 0; }
-    .ck-slide[data-slide="2"] .ck-callouts li:nth-child(1) { left: 28%; top: 0; }
-    .ck-slide[data-slide="2"] .ck-callouts li:nth-child(2) { right: 8%; top: 0; }
-    .ck-slide[data-slide="2"] .ck-callouts li:nth-child(3) { left: 0; top: 0; }
-    .ck-slide[data-slide="3"] .ck-callouts li:nth-child(1) { left: 0; top: 0; }
-    .ck-slide[data-slide="3"] .ck-callouts li:nth-child(2) { left: 28%; bottom: 0; }
-    .ck-slide[data-slide="3"] .ck-callouts li:nth-child(3) { right: 2%; top: 8%; }
-    .ck-stage { padding-top: 36px; }
+    .ck-stage { padding-top: 0; }
+    .ck-stage { container-type: inline-size; }
+    .ck-slide { width: 100%; }
+    .ck-slide .ck-phones { display: contents; }
+    .ck-slide .ck-shot { position: absolute; height: auto; }
+    .ck-slide:not([data-slide="3"]) .ck-callouts li {
+      font-size: min(14px, 1.9553cqw);
+      gap: min(8px, 1.1173cqw);
+      padding: min(6px, 0.8380cqw) min(12px, 1.6760cqw) min(6px, 0.8380cqw) min(6px, 0.8380cqw);
+    }
+    .ck-slide:not([data-slide="3"]) .ck-callouts span {
+      width: min(22px, 3.0726cqw);
+      height: min(22px, 3.0726cqw);
+      font-size: min(12px, 1.6760cqw);
+    }
+    .ck-slide[data-slide="3"] .ck-callouts li {
+      font-size: min(14px, 1.4113cqw);
+      gap: min(8px, 0.8065cqw);
+      padding: min(6px, 0.6048cqw) min(12px, 1.2097cqw) min(6px, 0.6048cqw) min(6px, 0.6048cqw);
+    }
+    .ck-slide[data-slide="3"] .ck-callouts span {
+      width: min(22px, 2.2177cqw);
+      height: min(22px, 2.2177cqw);
+      font-size: min(12px, 1.2097cqw);
+    }
+    .ck-callouts span { flex: none; }
+    .ck-callouts li { position: absolute; box-shadow: 0 6px 18px rgba(4,20,46,.08); box-sizing: border-box; }
+    .ck-slide[data-slide="0"] { aspect-ratio: 716 / 640; }
+    .ck-slide[data-slide="0"] .ck-phones > .ck-shot--phone:not(.ck-shot--small) { left: 30.0279%; top: 4.6875%; width: 36.1411%; }
+    .ck-slide[data-slide="0"] .ck-phones > .ck-shot--small { left: 70.5307%; top: 18.75%; width: 28.3966%; }
+    .ck-slide[data-slide="0"] .ck-callouts.ck-en li:nth-child(1) { left: 0%; top: 15.4469%; right: auto; bottom: auto; width: 27.095%; }
+    .ck-slide[data-slide="0"] .ck-callouts.ck-en li:nth-child(2) { left: 71.9274%; top: 1.25%; right: auto; bottom: auto; width: 23.0447%; }
+    .ck-slide[data-slide="0"] .ck-callouts.ck-en li:nth-child(3) { left: 0%; top: 55.4688%; right: auto; bottom: auto; width: 27.2346%; }
+    .ck-slide[data-slide="0"] .ck-callouts.ck-es li:nth-child(1) { left: 0%; top: 15.4469%; right: auto; bottom: auto; width: 27.2346%; }
+    .ck-slide[data-slide="0"] .ck-callouts.ck-es li:nth-child(2) { left: 71.9274%; top: 1.25%; right: auto; bottom: auto; width: 23.4637%; }
+    .ck-slide[data-slide="0"] .ck-callouts.ck-es li:nth-child(3) { left: 0%; top: 55.4688%; right: auto; bottom: auto; width: 27.2346%; }
+    .ck-slide[data-slide="1"] { aspect-ratio: 716 / 640; }
+    .ck-slide[data-slide="1"] > img.ck-en, .ck-slide[data-slide="1"] > img.ck-es { left: 0%; top: 12.5%; width: 100%; }
+    .ck-slide[data-slide="1"] .ck-callouts.ck-en li:nth-child(1) { left: 20.9497%; top: 1.25%; right: auto; bottom: auto; width: 15.2235%; }
+    .ck-slide[data-slide="1"] .ck-callouts.ck-en li:nth-child(2) { left: 50.2793%; top: 1.25%; right: auto; bottom: auto; width: 18.7151%; }
+    .ck-slide[data-slide="1"] .ck-callouts.ck-en li:nth-child(3) { left: 75.419%; top: 1.25%; right: auto; bottom: auto; width: 14.5251%; }
+    .ck-slide[data-slide="1"] .ck-callouts.ck-es li:nth-child(1) { left: 20.9497%; top: 1.25%; right: auto; bottom: auto; width: 15.6425%; }
+    .ck-slide[data-slide="1"] .ck-callouts.ck-es li:nth-child(2) { left: 50.2793%; top: 1.25%; right: auto; bottom: auto; width: 18.4358%; }
+    .ck-slide[data-slide="1"] .ck-callouts.ck-es li:nth-child(3) { left: 75.419%; top: 1.25%; right: auto; bottom: auto; width: 12.4302%; }
+    .ck-slide[data-slide="2"] { aspect-ratio: 716 / 640; }
+    .ck-slide[data-slide="2"] > img.ck-en, .ck-slide[data-slide="2"] > img.ck-es { left: 0%; top: 12.5%; width: 100%; }
+    .ck-slide[data-slide="2"] .ck-callouts.ck-en li:nth-child(1) { left: 27.3743%; top: 1.25%; right: auto; bottom: auto; width: 28.4916%; }
+    .ck-slide[data-slide="2"] .ck-callouts.ck-en li:nth-child(2) { left: 57.8212%; top: 1.25%; right: auto; bottom: auto; width: 22.486%; }
+    .ck-slide[data-slide="2"] .ck-callouts.ck-en li:nth-child(3) { left: 0%; top: 1.25%; right: auto; bottom: auto; width: 25.419%; }
+    .ck-slide[data-slide="2"] .ck-callouts.ck-es li:nth-child(1) { left: 27.6536%; top: 1.25%; right: auto; bottom: auto; width: 32.1229%; }
+    .ck-slide[data-slide="2"] .ck-callouts.ck-es li:nth-child(2) { left: 61.7318%; top: 1.25%; right: auto; bottom: auto; width: 28.4916%; }
+    .ck-slide[data-slide="2"] .ck-callouts.ck-es li:nth-child(3) { left: 0%; top: 1.25%; right: auto; bottom: auto; width: 25.6983%; }
+    .ck-slide[data-slide="3"] { aspect-ratio: 992 / 647.5; }
+    .ck-slide[data-slide="3"] .ck-phones > .ck-shot--phone:not(.ck-shot--desk) { left: 0%; top: 9.2664%; width: 25.1542%; }
+    .ck-slide[data-slide="3"] .ck-phones > .ck-shot--desk { left: 27.8226%; top: 30.888%; width: 72.1774%; }
+    .ck-slide[data-slide="3"] .ck-callouts.ck-en li:nth-child(1) { left: 0%; top: 0.6178%; right: auto; bottom: auto; width: max-content; }
+    .ck-slide[data-slide="3"] .ck-callouts.ck-en li:nth-child(2) { left: 26.5655%; top: 88.4942%; right: auto; bottom: auto; width: max-content; }
+    .ck-slide[data-slide="3"] .ck-callouts.ck-en li:nth-child(3) { left: 52.4194%; top: 16.9884%; right: auto; bottom: auto; width: max-content; }
+    .ck-slide[data-slide="3"] .ck-callouts.ck-es li:nth-child(1) { left: 0%; top: 0.6178%; right: auto; bottom: auto; width: max-content; }
+    .ck-slide[data-slide="3"] .ck-callouts.ck-es li:nth-child(2) { left: 26.5655%; top: 88.4942%; right: auto; bottom: auto; width: max-content; }
+    .ck-slide[data-slide="3"] .ck-callouts.ck-es li:nth-child(3) { left: 52.4194%; top: 16.9884%; right: auto; bottom: auto; width: max-content; }
+  }
+  .ck-pointers { display: none; }
+  @media (min-width: 1024px) {
+    .ck-pointers {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+      visibility: hidden;
+    }
+    .ck-pointers.is-ready { visibility: visible; }
+    .ck-pointers line { stroke: #f66c1e; stroke-width: 2; }
+    .ck-pointers circle { fill: #f66c1e; stroke: #fff; stroke-width: 2; }
+    .ck-callouts { z-index: 2; }
   }
   .ck-callouts li {
     display: inline-flex;
@@ -601,6 +670,51 @@ const asset = '/assets/checker/landing';
     let hovering = false;
     let focused = false;
 
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const drawPointers = () => {
+      if (!desktop.matches) return;
+      const slide = slides[index];
+      const svg = slide.querySelector<SVGSVGElement>('[data-checker-pointers]');
+      if (!svg) return;
+      const base = slide.getBoundingClientRect();
+      const images = [...slide.querySelectorAll<HTMLImageElement>('img.ck-shot')];
+      const callouts = [...slide.querySelectorAll<HTMLElement>('.ck-callouts li')];
+      const groups = [...svg.querySelectorAll('g')];
+      callouts.forEach((callout, i) => {
+        const img = images[Number(callout.dataset.pointerImg)];
+        const group = groups[i];
+        if (!img || !group) return;
+        const c = callout.getBoundingClientRect();
+        const r = img.getBoundingClientRect();
+        const x2 = r.left + r.width * Number(callout.dataset.pointerX) - base.left;
+        const y2 = r.top + r.height * Number(callout.dataset.pointerY) - base.top;
+        let side = callout.dataset.pointerSide;
+        const off = Number(callout.dataset.pointerOff);
+        let x1 = 0, y1 = 0;
+        if (side === 'top' || side === 'bottom') {
+          x1 = c.left + c.width * off - base.left;
+          y1 = (side === 'top' ? c.top : c.bottom) - base.top;
+        } else {
+          x1 = (side === 'left' ? c.left : c.right) - base.left;
+          y1 = c.top + c.height * off - base.top;
+        }
+        const line = group.querySelector('line')!;
+        const dot = group.querySelector('circle')!;
+        line.setAttribute('x1', String(x1));
+        line.setAttribute('y1', String(y1));
+        line.setAttribute('x2', String(x2));
+        line.setAttribute('y2', String(y2));
+        dot.setAttribute('cx', String(x2));
+        dot.setAttribute('cy', String(y2));
+      });
+      svg.classList.add('is-ready');
+    };
+    new ResizeObserver(drawPointers).observe(root);
+    window.addEventListener('load', drawPointers);
+    document.fonts.ready.then(drawPointers);
+    desktop.addEventListener('change', drawPointers);
+    root.querySelectorAll('img').forEach((img) => img.addEventListener('load', drawPointers));
+
     const show = (next: number) => {
       index = (next + slides.length) % slides.length;
       slides.forEach((slide, i) => {
@@ -617,6 +731,7 @@ const asset = '/assets/checker/landing';
         if (i === index) dot.setAttribute('aria-current', 'true');
         else dot.removeAttribute('aria-current');
       });
+      drawPointers();
     };
 
     const clear = () => { if (timer) window.clearInterval(timer); timer = 0; };
@@ -652,6 +767,7 @@ const asset = '/assets/checker/landing';
       show(index + (dx < 0 ? 1 : -1));
     }, { passive: true });
 
+    drawPointers();
     reduce.addEventListener('change', () => { if (reduce.matches) clear(); else play(); });
     play();
   }
