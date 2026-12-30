@@ -298,7 +298,7 @@ const additions = [];
 if (SITE_NOINDEX || SPANISH_NOINDEX) {
   sitemap = sitemap.replace(/[ \t]*<url><loc>([^<]+)<\/loc>[\s\S]*?<\/url>[ \t]*\r?\n?/g, (entry, loc) => {
     const p = new URL(loc).pathname;
-    return p === '/es' || p.startsWith('/es/') ? '' : entry;
+    return (p === '/es' || p.startsWith('/es/')) && p !== '/es/checker' ? '' : entry;
   });
 } else {
   for (const m of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)) {
