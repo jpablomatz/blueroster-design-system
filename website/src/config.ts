@@ -67,7 +67,7 @@ export const CREDIBILITY_LINE =
 
 export const ANALYTICS = {
   /** GTM container ID, e.g. GTM-XXXX. Empty = do not load GTM (and therefore not GA4). */
-  gtmId: '',
+  gtmId: 'GTM-PM4H2MS4',
   /** LinkedIn Insight Tag partner ID. Empty = do not load the tag. */
   linkedInPartnerId: '',
 } as const;
