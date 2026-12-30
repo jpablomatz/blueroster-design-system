@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+
+const items = [
+  "Keep the current approach of blocking optional tags until the visitor allows them.",
+  "A permanent footer control, Cookie settings, so visitors can withdraw or change their choice.",
+  "Honor Global Privacy Control automatically, before loading advertising tags.",
+  "Publish a cookie inventory: name or vendor, purpose, duration, and whether it is necessary, analytics or advertising.",
+  "A separate cookie policy is recommended, not mandatory, under the US laws reviewed."
+];
+---
+
+<Base
+  title="Cookies · Draft | Blue Roster"
+  description="Draft cookies for Blue Roster, pending legal review."
+  pageType="legal"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="wrap" style="max-width: 48rem">
+      <p class="legal-draft" role="status">Draft – pending legal review</p>
+      <h1>Cookies</h1>
+      <p class="lede">This draft lists the points the cookie notice is expected to cover. It is not approved legal text.</p>
+      <ul>
+        {items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal-draft {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    border: 1px solid #04142e;
+    background: #fff4d6;
+    color: #04142e;
+    font-weight: 700;
+  }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.5rem 0; }
+</style>

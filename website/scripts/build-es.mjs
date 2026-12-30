@@ -21,7 +21,7 @@ const SPANISH_NOINDEX = true;
 const reviewIndex = process.argv.indexOf('--review');
 const reviewPath = reviewIndex >= 0 ? process.argv[reviewIndex + 1] : null;
 
-const hidden = /^\/(?:privacy|terms|cookies|accessibility|security|blog|post|careers|light-version|wip|book-online\/emails|service-page|help\/tags|help\/categories)(?:\/|$)/;
+const hidden = /^\/(?:blog|post|careers|light-version|wip|book-online\/emails|service-page|help\/tags|help\/categories)(?:\/|$)/;
 const subjects = {
   'Demo request — Blue Roster (45 minutes)': 'Solicitud de demo — Blue Roster (45 minutos) [ES]',
   'Contact request — Blue Roster': 'Solicitud de contacto — Blue Roster [ES]',

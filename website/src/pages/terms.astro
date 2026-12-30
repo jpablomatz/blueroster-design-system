@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+
+const items = [
+  "Acceptable use.",
+  "Ownership of text and illustrations.",
+  "Trademarks.",
+  "Accuracy disclaimers.",
+  "Third-party links.",
+  "Limitation of liability.",
+  "Changes.",
+  "Governing law and contact details."
+];
+---
+
+<Base
+  title="Terms of Use · Draft | Blue Roster"
+  description="Draft terms of use for Blue Roster, pending legal review."
+  pageType="legal"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="wrap" style="max-width: 48rem">
+      <p class="legal-draft" role="status">Draft – pending legal review</p>
+      <h1>Terms of Use</h1>
+      <p class="lede">This draft lists the points the website terms of use are expected to cover. It is not approved legal text.</p>
+      <ul>
+        {items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal-draft {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    border: 1px solid #04142e;
+    background: #fff4d6;
+    color: #04142e;
+    font-weight: 700;
+  }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.5rem 0; }
+</style>
