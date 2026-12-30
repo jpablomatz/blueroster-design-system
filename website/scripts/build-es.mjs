@@ -38,6 +38,13 @@ const classes = (n) => (get(n, 'class') || '').split(/\s+/);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const esPath = (p) => (p === '/' ? '/es/' : '/es' + p);
 const abs = (p) => SITE + p;
+const config = readFileSync(join(root, 'src/config.ts'), 'utf8');
+const noindexMatch = config.match(/export const SITE_NOINDEX\s*=\s*(true|false)\s*;/);
+const previewMatch = config.match(/export const PREVIEW_ORIGIN\s*=\s*'([^']+)'\s*;/);
+if (!noindexMatch || !previewMatch) throw new Error('Cannot read preview settings from src/config.ts');
+const SITE_NOINDEX = noindexMatch[1] === 'true';
+const PREVIEW_ORIGIN = previewMatch[1];
+const seoUrl = (p) => (SITE_NOINDEX ? PREVIEW_ORIGIN : SITE) + p;
 const fileFor = (p) => join(dist, p === '/' ? '' : p.slice(1), 'index.html');
 const missing = new Map();
 const used = new Set();
@@ -62,9 +69,9 @@ function all(n, fn, out = []) {
 
 function alternates(p) {
   return [
-    ['en', abs(p)],
-    ['es-MX', abs(esPath(p))],
-    ['x-default', abs(p)],
+    ['en', seoUrl(p)],
+    ['es-MX', seoUrl(esPath(p))],
+    ['x-default', seoUrl(p)],
   ].map(([lang, href]) => '<link rel="alternate" hreflang="' + lang + '" href="' + esc(href) + '">').join('');
 }
 
@@ -166,7 +173,7 @@ function translatePage(p, html) {
         if (['description', 'og:title', 'og:description'].includes(key)) set(n, 'content', tr(get(n, 'content')));
         if (key === 'og:url') set(n, 'content', abs(esPath(p)));
       }
-      if (n.tagName === 'link' && get(n, 'rel') === 'canonical') set(n, 'href', abs(esPath(p)));
+      if (n.tagName === 'link' && get(n, 'rel') === 'canonical') set(n, 'href', seoUrl(esPath(p)));
 
       if (n.tagName === 'a' && get(n, 'href')) {
         const href = get(n, 'href');
@@ -288,11 +295,18 @@ for (const file of walkFiles(dist)) {
 const sitemapFile = join(dist, 'sitemap.xml');
 let sitemap = readFileSync(sitemapFile, 'utf8');
 const additions = [];
-for (const m of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)) {
-  const p = new URL(m[1]).pathname.replace(/\/$/, '') || '/';
-  if (translated.has(p)) additions.push('  <url><loc>' + abs(esPath(p)) + '</loc>' + m[2] + '</url>');
+if (SITE_NOINDEX || SPANISH_NOINDEX) {
+  sitemap = sitemap.replace(/[ \t]*<url><loc>([^<]+)<\/loc>[\s\S]*?<\/url>[ \t]*\r?\n?/g, (entry, loc) => {
+    const p = new URL(loc).pathname;
+    return p === '/es' || p.startsWith('/es/') ? '' : entry;
+  });
+} else {
+  for (const m of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)) {
+    const p = new URL(m[1]).pathname.replace(/\/$/, '') || '/';
+    if (translated.has(p)) additions.push('  <url><loc>' + abs(esPath(p)) + '</loc>' + m[2] + '</url>');
+  }
+  sitemap = sitemap.replace('</urlset>', additions.join('\n') + '\n</urlset>');
 }
-sitemap = sitemap.replace('</urlset>', additions.join('\n') + '\n</urlset>');
 writeFileSync(sitemapFile, sitemap);
 
 if (reviewPath) {

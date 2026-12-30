@@ -117,3 +117,4 @@ export const EXAMPLE_544 = 'Example: 544 lost hours = 68 shifts';
  * Flip to false only with Matz's OK at launch.
  */
 export const SITE_NOINDEX = true;
+export const PREVIEW_ORIGIN = 'https://blueroster-site.pages.dev';

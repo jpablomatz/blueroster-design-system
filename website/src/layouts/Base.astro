@@ -9,7 +9,7 @@ import '../styles/global.css';
 import '../styles/figma-v5.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { ANALYTICS, FORM_ENDPOINTS, quiz_light_early_access, quiz_light_option, SITE, SITE_NOINDEX } from '../config';
+import { ANALYTICS, FORM_ENDPOINTS, quiz_light_early_access, quiz_light_option, SITE, SITE_NOINDEX, PREVIEW_ORIGIN } from '../config';
 import type { Crumb } from '../lib/seo';
 
 interface Props {
@@ -24,6 +24,7 @@ interface Props {
 
 const { title, description, pageType, noindex = false, crumbs = [], jsonLd = [], hideFooter = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const previewCanonical = SITE_NOINDEX ? new URL(Astro.url.pathname, PREVIEW_ORIGIN).toString() : canonical;
 const ogImage = new URL('/assets/img/92f0db_7bb0eaf8a1794762bc9289442eb10922~mv2.png', Astro.site).toString();
 const clientConfig = {
   gtmId: ANALYTICS.gtmId,
@@ -45,7 +46,7 @@ const clientConfig = {
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <link rel="canonical" href={previewCanonical} />
     {(SITE_NOINDEX || noindex) && <meta name="robots" content={SITE_NOINDEX ? 'noindex, nofollow' : 'noindex'} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
