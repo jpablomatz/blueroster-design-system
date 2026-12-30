@@ -15,6 +15,7 @@ const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const pages = readJson('src/i18n/pages.json');
 const translated = new Set(pages);
 const dict = new Map(Object.entries(readJson('src/i18n/es-MX.json')));
+const startDict = new Map(Object.entries(readJson('src/i18n/start-es-MX.json')));
 const SITE = 'https://blueroster.com';
 // Flip to false only with Matz's approval of the Spanish version.
 const SPANISH_NOINDEX = true;
@@ -122,6 +123,13 @@ function translatePage(p, html) {
   function tr(value) {
     const key = norm(value);
     if (!key) return value;
+    if (p === '/start' && startDict.has(key)) {
+      const es = startDict.get(key);
+      entries.set(key, es);
+      const lead = value.match(/^\s*/)[0];
+      const tail = value.match(/\s*$/)[0];
+      return lead + es + tail;
+    }
     if (!dict.has(key)) {
       if (!missing.has(key)) missing.set(key, new Set());
       missing.get(key).add(p);
@@ -226,6 +234,14 @@ function translatePage(p, html) {
     }
     for (const c of [...(n.childNodes || [])]) visit(c);
     if (n.content) visit(n.content);
+  }
+
+  // Light is not available on the Spanish questionnaire.
+  if (p === '/start') {
+    for (const input of all(doc, (n) => n.tagName === 'input' && get(n, 'name') === 'path' && get(n, 'value') === 'light')) {
+      const label = input.parentNode;
+      label.parentNode.childNodes.splice(label.parentNode.childNodes.indexOf(label), 1);
+    }
   }
 
   visit(doc);

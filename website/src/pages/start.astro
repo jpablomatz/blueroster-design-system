@@ -127,8 +127,14 @@ const showLight = quiz_light_option;
     </div>
   </div>
   <script>
-    import { bootQuiz } from '../islands/quiz';
+    import { bootQuiz, isSpanishQuiz } from '../islands/quiz';
     const root = document.getElementById('quiz');
-    if (root) bootQuiz(root);
+    if (root) {
+      if (isSpanishQuiz()) {
+        import('../islands/quiz-es').then(({ default: esCopy }) => bootQuiz(root, esCopy));
+      } else {
+        bootQuiz(root);
+      }
+    }
   </script>
 </Base>

@@ -47,12 +47,49 @@ const PATH_FOR: Record<Industry, string> = {
   other: '/active-scheduling',
 };
 
+export interface QuizCopy {
+  INDUSTRY_LABEL: Record<Industry, string>;
+  PAIN_PHRASE: Record<Pain, string>;
+  WHY: Record<Pain, string>;
+  LINK_LABEL: Partial<Record<Industry, string>>;
+  WHY_OVERRIDE: Partial<Record<Industry, Partial<Record<Pain, string>>>>;
+  PATH_FOR: Record<Industry, string>;
+  title: string;
+  titleOther: string;
+  read: string;
+  readOther: string;
+  primary: string;
+  primaryHref: string;
+  fallbackHref: string;
+}
+
+const EN_COPY: QuizCopy = {
+  INDUSTRY_LABEL,
+  PAIN_PHRASE,
+  WHY,
+  LINK_LABEL,
+  WHY_OVERRIDE,
+  PATH_FOR,
+  title: "{who} teams know {phrase}. Here's how Blue Roster handles it.",
+  titleOther: "Shift teams know {phrase}. Here's how Blue Roster handles it.",
+  read: 'Or read the {label} page first →',
+  readOther: 'Or read Active Scheduling first →',
+  primary: 'Book a demo',
+  primaryHref: '/book-online',
+  fallbackHref: '/active-scheduling',
+};
+
+export function isSpanishQuiz(): boolean {
+  return document.documentElement.lang.toLowerCase().startsWith('es') ||
+    location.pathname === '/es' || location.pathname.startsWith('/es/');
+}
+
 /**
  * SPECS routing. If the pain or the anchor is missing, link to the page top.
  * That fallback is not a fourth pain.
  */
-export function resultHref(industry: Industry, pain: Pain | null): string {
-  const path = PATH_FOR[industry] || '/active-scheduling';
+export function resultHref(industry: Industry, pain: Pain | null, copy: QuizCopy = EN_COPY): string {
+  const path = copy.PATH_FOR[industry] || copy.fallbackHref;
   if (!pain || !ANCHOR[pain]) return path;
   return `${path}#${ANCHOR[pain]}`;
 }
@@ -62,8 +99,13 @@ function read<T extends string>(form: HTMLFormElement, name: string): T | null {
   return (picked?.value as T) || null;
 }
 
-export function bootQuiz(root: HTMLElement): void {
-  const flags = () => config();
+export function bootQuiz(root: HTMLElement, esCopy?: QuizCopy): void {
+  const spanish = isSpanishQuiz();
+  const copy = spanish && esCopy ? esCopy : EN_COPY;
+  const flags = () => {
+    const current = config();
+    return spanish ? { ...current, quiz_light_option: false, quiz_light_early_access: false } : current;
+  };
   const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
   const show = (id: string) => {
     panels.forEach((panel) => {
@@ -155,13 +197,13 @@ export function bootQuiz(root: HTMLElement): void {
     if (revealed) return;
     revealed = true;
     const ind = industry || 'other';
-    const href = resultHref(ind, pain);
+    const { INDUSTRY_LABEL, PAIN_PHRASE, WHY, LINK_LABEL, WHY_OVERRIDE } = copy;
+    const href = resultHref(ind, pain, copy);
     const phrase = pain ? PAIN_PHRASE[pain] : '';
     const who = INDUSTRY_LABEL[ind];
-    const title =
-      ind === 'other'
-        ? `Shift teams know ${phrase}. Here's how Blue Roster handles it.`
-        : `${who} teams know ${phrase}. Here's how Blue Roster handles it.`;
+    const title = (ind === 'other' ? copy.titleOther : copy.title)
+      .replace('{who}', who)
+      .replace('{phrase}', phrase);
     const titleEl = root.querySelector('[data-result-title]');
     const whyEl = root.querySelector('[data-result-why]');
     const link = root.querySelector<HTMLAnchorElement>('[data-result-read]');
@@ -174,7 +216,7 @@ export function bootQuiz(root: HTMLElement): void {
     if (link) {
       link.href = href;
       link.textContent =
-        ind === 'other' ? 'Or read Active Scheduling first →' : `Or read the ${LINK_LABEL[ind] ?? who} page first →`;
+        (ind === 'other' ? copy.readOther : copy.read.replace('{label}', LINK_LABEL[ind] ?? who)).replace(/ →$/, spanish ? '\u00a0→' : ' →');
     }
     const lightFlow = flags().quiz_light_option && flags().quiz_light_early_access && pathChoice === 'light';
     const lightPlaceholder = flags().quiz_light_option && !flags().quiz_light_early_access && pathChoice === 'light';
@@ -186,8 +228,8 @@ export function bootQuiz(root: HTMLElement): void {
         primary.dataset.cta = 'early_access';
         primary.dataset.location = 'light_alt';
       } else {
-        primary.href = '/book-online';
-        primary.textContent = 'Book a demo';
+        primary.href = copy.primaryHref;
+        primary.textContent = copy.primary;
         primary.dataset.cta = 'book_demo';
         primary.dataset.location = 'quiz_result';
       }
@@ -202,7 +244,7 @@ export function bootQuiz(root: HTMLElement): void {
       industry: ind,
       pain: pain || '',
       path: pathChoice,
-      destination: lightFlow ? '/light-version' : '/book-online',
+      destination: lightFlow ? '/light-version' : copy.primaryHref,
     });
     track('quiz_complete', { industry: ind, pain: pain || '', size: '' });
   }
@@ -210,7 +252,7 @@ export function bootQuiz(root: HTMLElement): void {
   root.querySelector('[data-result-primary]')?.addEventListener('click', () => {
     const cta = root.querySelector<HTMLAnchorElement>('[data-result-primary]')?.dataset.cta;
     if (cta) trackCta(cta, 'quiz_result');
-    if (cta === 'book_demo') track('demo_start', { source_page: '/start' });
+    if (cta === 'book_demo') track('demo_start', { source_page: spanish ? '/es/start' : '/start' });
   });
   root.querySelector('[data-result-read]')?.addEventListener('click', () => {
     trackCta('read_landing', 'quiz_result');

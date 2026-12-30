@@ -33,6 +33,12 @@ export function config(): SiteConfig {
 }
 
 export function track(event: string, params: Params = {}): void {
+  if (hasGlobalPrivacyControl()) return;
+  try {
+    if (localStorage.getItem('br-consent') !== 'granted') return;
+  } catch {
+    return;
+  }
   window.dataLayer = window.dataLayer || [];
   const clean: Record<string, unknown> = { event };
   for (const [key, value] of Object.entries(params)) {
