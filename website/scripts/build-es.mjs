@@ -16,6 +16,7 @@ const pages = readJson('src/i18n/pages.json');
 const translated = new Set(pages);
 const dict = new Map(Object.entries(readJson('src/i18n/es-MX.json')));
 const startDict = new Map(Object.entries(readJson('src/i18n/start-es-MX.json')));
+const legalDict = new Map(Object.entries(readJson('src/i18n/legal-es-MX.json')));
 const SITE = 'https://blueroster.com';
 // Flip to false only with Matz's approval of the Spanish version.
 const SPANISH_NOINDEX = true;
@@ -125,6 +126,13 @@ function translatePage(p, html) {
     if (!key) return value;
     if (p === '/start' && startDict.has(key)) {
       const es = startDict.get(key);
+      entries.set(key, es);
+      const lead = value.match(/^\s*/)[0];
+      const tail = value.match(/\s*$/)[0];
+      return lead + es + tail;
+    }
+    if (['/privacy', '/cookies', '/contact', '/book-online'].includes(p) && legalDict.has(key)) {
+      const es = legalDict.get(key);
       entries.set(key, es);
       const lead = value.match(/^\s*/)[0];
       const tail = value.match(/\s*$/)[0];

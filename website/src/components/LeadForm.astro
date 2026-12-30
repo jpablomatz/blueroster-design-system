@@ -1,5 +1,6 @@
 ---
 import FormDeliveryFields from './FormDeliveryFields.astro';
+import FormPrivacyConsent from './FormPrivacyConsent.astro';
 import { FORM_ACTION } from '../config';
 
 interface Props { kind: 'contact' | 'demo' }
@@ -38,6 +39,7 @@ const { kind } = Astro.props;
   </label>
   <FormDeliveryFields subject={kind === 'demo' ? 'Demo request — Blue Roster (45 minutes)' : 'Contact request — Blue Roster'} />
   {kind === 'demo' && <input type="hidden" name="demo_length" value="45 minutes" />}
+  <FormPrivacyConsent id={kind} />
   {kind === 'demo' ? (
     <button class="mkt-button" type="submit" data-cta="book_demo" data-location="book-online">Book my demo</button>
   ) : (
@@ -55,5 +57,4 @@ const { kind } = Astro.props;
       </>
     )}
   </div>
-  <p>We'll only use your details to reply to you.</p>
 </form>

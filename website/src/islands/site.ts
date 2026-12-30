@@ -185,6 +185,23 @@ function contactForm(): void {
     }
 
     let pending = false;
+    const privacyConsent = form.querySelector<HTMLInputElement>('[name="consent"]');
+    const clearConsentError = () => {
+      if (!privacyConsent) return;
+      privacyConsent.removeAttribute('aria-invalid');
+      const slot = form.querySelector<HTMLElement>('[data-error-for="consent"]');
+      if (slot) slot.hidden = true;
+    };
+    privacyConsent?.addEventListener('change', () => {
+      if (privacyConsent.checked) clearConsentError();
+      const time = form.querySelector<HTMLInputElement>('[name="consent_timestamp"]');
+      if (time) time.value = privacyConsent.checked ? new Date().toISOString() : '';
+    });
+    form.addEventListener('reset', () => {
+      clearConsentError();
+      const time = form.querySelector<HTMLInputElement>('[name="consent_timestamp"]');
+      if (time) time.value = '';
+    });
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (pending) return;
@@ -203,13 +220,16 @@ function contactForm(): void {
         if (bad) invalid = true;
       };
       const spanish = document.documentElement.lang === 'es-MX';
+      const consentBox = form.querySelector<HTMLInputElement>('[name="consent"]');
+      const consentTime = form.querySelector<HTMLInputElement>('[name="consent_timestamp"]');
       setError(name, name && name.value.trim() ? '' : spanish ? 'Escribe tu nombre.' : 'Please enter your name.');
       setError(email, email && isEmail(email.value.trim()) ? '' : spanish ? 'Escribe un correo de trabajo válido.' : 'Please enter a valid work email.');
+      setError(consentBox, consentBox?.checked ? '' : spanish ? 'Acepta el tratamiento de tus datos antes de enviar esta solicitud.' : 'Please agree to the processing of your details before sending this request.');
       const fail = form.querySelector<HTMLElement>('[data-form-fail]');
       const ok = form.querySelector<HTMLElement>('[data-form-success]');
       if (fail) fail.hidden = true;
       if (ok) ok.hidden = true;
-      if (invalid) {
+      if (invalid || !consentBox?.checked) {
         form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
         return;
       }
@@ -224,6 +244,7 @@ function contactForm(): void {
       }
 
       captureAttribution();
+      if (consentTime) consentTime.value = new Date().toISOString();
       const payload: Record<string, string> = {};
       new FormData(form).forEach((value, key) => {
         if (typeof value === 'string') payload[key] = value;

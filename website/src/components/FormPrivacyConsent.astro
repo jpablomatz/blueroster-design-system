@@ -1,0 +1,35 @@
+---
+// Reusable privacy notice and consent for contact, demo and any future early-access form.
+interface Props { id: string }
+const { id } = Astro.props;
+---
+
+<div class="form-privacy">
+  <p class="legal-draft" role="status">Draft – pending legal review</p>
+  <p>We'll use your details to reply to you. See our <a href="/privacy">Privacy Notice</a>.</p>
+  <label class="mkt-option-card form-consent" for={id + '-consent'}>
+    <input id={id + '-consent'} type="checkbox" name="consent" value="yes" required aria-required="true" aria-describedby={id + '-consent-error'} />
+    <span>I agree to Blue Roster processing my details to reply to this request, as described in the Privacy Notice.</span>
+  </label>
+  <p class="mkt-error" id={id + '-consent-error'} data-error-for="consent" role="alert" hidden>Please agree to the processing of your details before sending this request.</p>
+  <input type="hidden" name="consent_timestamp" value="" />
+</div>
+
+<style>
+  .legal-draft {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    border: 1px solid #04142e;
+    background: #fff4d6;
+    color: #04142e;
+    font-weight: 700;
+  }
+  .form-privacy { display: flex; flex-direction: column; gap: 12px; }
+  .form-privacy p { margin: 0; }
+  .form-privacy .legal-draft { align-self: flex-start; margin: 0; font-size: 14px; }
+  .form-consent { align-items: flex-start; }
+  :global(.contact-form) .form-consent input[type="checkbox"] { width: 20px; height: 20px; flex: none; margin: 2px 0 0; }
+  .form-consent input:focus-visible { outline: 2px solid var(--br-primary-dark); outline-offset: 3px; }
+  .form-consent:has(input[aria-invalid="true"]) { border-color: var(--br-semantic2); }
+</style>
