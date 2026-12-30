@@ -1,4 +1,5 @@
 import { captureAttribution, config, hasGlobalPrivacyControl, loadTags, track, trackCta } from './analytics';
+import { bootPendingSubmissions, deliver, savePending, uniqueId, type Submission } from './pending-submit';
 
 function headerShadow(): void {
   const header = document.querySelector('[data-header]');
@@ -229,6 +230,8 @@ function contactForm(): void {
       const ok = form.querySelector<HTMLElement>('[data-form-success]');
       if (fail) fail.hidden = true;
       if (ok) ok.hidden = true;
+      const buffered = form.querySelector<HTMLElement>('[data-form-buffered]');
+      if (buffered) buffered.hidden = true;
       if (invalid || !consentBox?.checked) {
         form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
         return;
@@ -250,22 +253,34 @@ function contactForm(): void {
         if (typeof value === 'string') payload[key] = value;
       });
       const selectedIndustry = industry?.value || '';
+      const id = uniqueId();
+      payload._submission_id = id;
+      const submission: Submission = {
+        id,
+        kind,
+        endpoint,
+        payload,
+        created_at: new Date().toISOString(),
+        industry: selectedIndustry,
+        source_page: location.pathname,
+      };
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       pending = true;
       if (button) button.disabled = true;
       form.setAttribute('aria-busy', 'true');
-      const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 20000);
       try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(payload),
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error('Form submission failed');
-        const result = (await response.json()) as { success?: boolean | string };
-        if (result.success !== true && result.success !== 'true') throw new Error('Form submission failed');
+        try {
+          await deliver(endpoint, payload);
+        } catch {
+          if (savePending(submission)) {
+            if (buffered) buffered.hidden = false;
+            form.reset();
+            try { captureAttribution(); } catch { /* The submission is already saved. */ }
+          } else if (fail) {
+            fail.hidden = false;
+          }
+          return;
+        }
 
         if (ok) ok.hidden = false;
         form.reset();
@@ -279,10 +294,7 @@ function contactForm(): void {
         } catch {
           /* Analytics must not affect a successful submission. */
         }
-      } catch {
-        if (fail) fail.hidden = false;
       } finally {
-        window.clearTimeout(timeout);
         pending = false;
         if (button) button.disabled = false;
         form.removeAttribute('aria-busy');
@@ -318,6 +330,7 @@ function waitlistForm(): void {
 }
 
 export function bootSite(): void {
+  bootPendingSubmissions();
   captureAttribution();
   headerShadow();
   mobileNav();
