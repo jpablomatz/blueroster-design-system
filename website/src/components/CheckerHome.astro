@@ -1,0 +1,129 @@
+---
+/** Home section replacing the Checker strip. Copy: Hemmingway checker-landing v1.6. Visual: Checker landing hero. */
+const content = {
+  en: {
+    eyebrow: 'Early access',
+    title: 'Check in with Checker from the phone your team already has',
+    subtitle: 'Checker is our proposed way for each person to check in and out from their own phone, with no extra hardware to buy. See live attendance, compare scheduled and worked hours, and get overtime alerts.',
+    cta: 'See Checker',
+    href: '/checker',
+    alt: 'Checker demo: biometric check-in.',
+    disclosure: 'Preview of Checker in early access. All data shown is sample data.',
+  },
+  es: {
+    eyebrow: 'Acceso anticipado',
+    title: 'Checker usa el celular que tu personal ya tiene',
+    subtitle: 'Tu personal registra su entrada y salida desde el celular que ya tiene, sin comprar equipo adicional, y los supervisores consultan la asistencia de todos en un mismo lugar.',
+    cta: 'Conoce Checker',
+    href: '/es/checker',
+    alt: 'Demo de Checker: registro biométrico de entrada.',
+    disclosure: 'Vista previa de Checker en acceso anticipado. Los datos que aparecen son de ejemplo.',
+  },
+};
+const entries = Object.entries(content);
+const asset = '/assets/checker/landing';
+---
+<section class="checker-home" id="checker" aria-labelledby="checker-home-title">
+  <div class="wrap checker-home__grid">
+    {entries.map(([lang, c]) => (
+      <div class="checker-home__copy" data-lang-only={lang}>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h2 id="checker-home-title">{c.title}</h2>
+        <p class="lede">{c.subtitle}</p>
+        <a class="mkt-button checker-home__cta" href={c.href}>{c.cta}</a>
+      </div>
+    ))}
+    {entries.map(([lang, c]) => (
+      <figure class="checker-home__visual" data-lang-only={lang}>
+        <div class="checker-home__banner">
+          <img class="checker-home__phone" src={asset + '/' + lang + '-04-biometric-checkin.png'} alt={c.alt} width="390" height="844" loading="lazy" />
+          <img class="checker-home__man" src={asset + '/blue-man-standing-tablet.png'} alt="" width="434" height="849" loading="lazy" />
+        </div>
+        <figcaption>{c.disclosure}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .checker-home {
+    background: var(--br-neutral-white);
+    color: var(--br-neutral-darkest);
+    padding-block: var(--mkt-section-lg);
+  }
+  .checker-home__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--spacing) * 16);
+    align-items: center;
+  }
+  .checker-home__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--spacing) * 4);
+    min-width: 0;
+  }
+  .checker-home .eyebrow {
+    color: var(--br-primary-dark);
+    font-size: var(--mkt-font-eyebrow-size);
+    letter-spacing: var(--mkt-font-eyebrow-letter-spacing);
+  }
+  .checker-home h2 {
+    color: var(--br-neutral-darkest);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--mkt-font-h2-size);
+    line-height: var(--mkt-font-h2-line-height);
+    overflow-wrap: break-word;
+  }
+  .checker-home .lede {
+    color: var(--br-neutral);
+    font-size: var(--mkt-font-lead-size);
+    line-height: var(--mkt-font-lead-line-height);
+    max-width: 60ch;
+  }
+  .checker-home .checker-home__cta {
+    margin-top: calc(var(--spacing) * 2);
+    background: var(--br-primary-dark);
+    color: var(--br-on-primary);
+  }
+  .checker-home__visual { margin: 0; min-width: 0; }
+  .checker-home__banner {
+    position: relative;
+    background: var(--br-neutral-lightest);
+    border: 1px solid var(--br-component-border);
+    border-radius: var(--radius-2xl);
+    min-height: calc(var(--spacing) * 140);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+    padding: calc(var(--spacing) * 9) calc(var(--spacing) * 7) 0;
+    overflow: hidden;
+  }
+  .checker-home__phone {
+    display: block;
+    width: min(250px, 58%);
+    height: auto;
+    border-radius: var(--radius-2xl);
+  }
+  .checker-home__man {
+    width: calc(var(--spacing) * 37.5);
+    height: auto;
+  }
+  figcaption {
+    margin-top: calc(var(--spacing) * 3);
+    text-align: center;
+    color: var(--br-neutral);
+    font-size: var(--mkt-font-small-size);
+    line-height: var(--mkt-font-small-line-height);
+  }
+  @media (max-width: 1023px) {
+    .checker-home__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(var(--spacing) * 8);
+    }
+  .checker-home__man { width: 36%; }
+  .checker-home__banner { min-height: calc(var(--spacing) * 105); }
+  }
+</style>
