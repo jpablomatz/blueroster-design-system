@@ -48,6 +48,10 @@ export const faqs: FaqItem[] = [
     a: 'Blue Roster is web-based, with your organization\'s data kept private to your account and role-based access so people only see what they are permitted to see.',
   },
   {
+    q: 'How is Blue Roster priced?',
+    a: 'Blue Roster is priced as a per-user SaaS subscription. Integrations and customizations of existing code are available at additional cost.',
+  },
+  {
     q: 'How do I get started?',
     a: "The best first step is a demo. You'll see how Blue Roster works for your operation. Book a demo on this site or call (415) 453-8500.",
   },
