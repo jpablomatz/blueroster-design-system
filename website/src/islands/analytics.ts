@@ -69,12 +69,12 @@ export function loadTags(): void {
   if (!gtmId && !linkedInPartnerId) return;
   tagsLoaded = true;
   if (gtmId) {
-    const s = document.createElement('script');
-    s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
-    s.async = true;
-    document.head.appendChild(s);
+    // Standard GTM snippet, inserted in <head> only after consent and only when GPC is off.
+    // The noscript iframe is omitted: it cannot depend on consent or GPC.
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const s = document.createElement('script');
+    s.textContent = "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer'," + JSON.stringify(gtmId) + ');';
+    document.head.appendChild(s);
   }
   if (linkedInPartnerId) {
     const s = document.createElement('script');
