@@ -1,0 +1,88 @@
+---
+/** Checker website section. Copy from the approved Checker website proposal. Demo screens exported from Figma 8u4Mbrcr0nfztBOgBYJjpt, page 4394:322. */
+const blocks = [
+  {
+    title: 'Let each person choose how to check in',
+    body: 'Employees read the privacy notice before consenting to biometric verification. If they prefer not to use it, they can check in with a personal PIN.',
+    images: [
+      { src: '/assets/checker/02-biometric-consent.png', alt: 'Checker demo: biometric consent screen.', phone: true, w: 390, h: 844 },
+      { src: '/assets/checker/02b-pin-fallback.png', alt: 'Checker demo: PIN fallback screen.', phone: true, w: 390, h: 844 },
+    ],
+  },
+  {
+    title: 'See attendance during the shift',
+    body: 'The supervisor\'s dashboard shows who is on shift, who arrived late, who is on a break and who is absent, by shift and by plant.',
+    images: [
+      { src: '/assets/checker/07-admin-attendance-today.png', alt: 'Checker demo: supervisor attendance today.', phone: false, w: 1440, h: 900 },
+    ],
+  },
+  {
+    title: 'Compare scheduled hours with hours worked',
+    body: 'The report shows each employee\'s scheduled and worked hours, overtime, late arrivals and absences, with an alert when someone exceeds 46 hours a week. Export it as CSV or PDF.',
+    images: [
+      { src: '/assets/checker/08-admin-attendance-report.png', alt: 'Checker demo: attendance report.', phone: false, w: 1440, h: 900 },
+    ],
+  },
+  {
+    title: 'Missing a record? Request a correction',
+    body: 'The employee specifies which record is missing, the actual date and time, and the reason. Their supervisor reviews the request before approving it.',
+    images: [
+      { src: '/assets/checker/06-correction-request.png', alt: 'Checker demo: correction request.', phone: true, w: 390, h: 844 },
+      { src: '/assets/checker/09-admin-punch-log.png', alt: 'Checker demo: employee punch log and approval.', phone: false, w: 1440, h: 900 },
+    ],
+  },
+];
+---
+
+<section class="checker" id="checker">
+  <div class="wrap">
+    <div class="v5-head">
+      <p class="eyebrow">Checker · In development</p>
+      <h2>From your team's check-in to the attendance report</h2>
+      <p class="lede">Starting January 1, 2027, the maximum regular workweek in Mexico goes from 48 to 46 hours. Checker is our proposed way for each person to record their own check-in and check-out, and for supervisors to see everyone's attendance in one place.</p>
+    </div>
+    <div class="checker-intro">
+      <img class="checker-phone" src="/assets/checker/04-biometric-checkin.png" alt="Checker demo: biometric check-in." width="390" height="844" />
+    </div>
+    {blocks.map((block) => (
+      <div class="checker-block">
+        <div class="checker-copy">
+          <h3>{block.title}</h3>
+          <p>{block.body}</p>
+        </div>
+        <div class="checker-shots">
+          {block.images.map((img) => (
+            <img class:list={[img.phone ? 'checker-phone' : 'checker-desk']} src={img.src} alt={img.alt} width={img.w} height={img.h} loading="lazy" />
+          ))}
+        </div>
+      </div>
+    ))}
+    <div class="checker-end">
+      <p>Preview of a feature in development. All data shown is sample data.</p>
+      <a class="mkt-button" href="/book-online" data-cta="book_demo" data-location="checker">Book a demo</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .checker { padding-block: 72px; }
+  .checker-intro { display: flex; justify-content: center; margin-top: 40px; }
+  .checker-block {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 40px;
+    align-items: center;
+    margin-top: 56px;
+  }
+  .checker-copy h3 { margin: 0 0 12px; }
+  .checker-copy p { margin: 0; }
+  .checker-shots { display: flex; gap: 16px; align-items: center; justify-content: center; min-width: 0; }
+  .checker-phone { width: min(240px, 46%); height: auto; }
+  .checker-desk { width: 100%; height: auto; border-radius: 12px; }
+  .checker-shots .checker-desk { flex: 1 1 0; min-width: 0; }
+  .checker-end { margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+  .checker-end p { margin: 0; }
+  @media (max-width: 1023px) {
+    .checker-block { grid-template-columns: 1fr; gap: 24px; }
+  }
+</style>

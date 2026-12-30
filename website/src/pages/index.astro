@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import ProofStrip from '../components/ProofStrip.astro';
 import Closing from '../components/Closing.astro';
+import CheckerSection from '../components/CheckerSection.astro';
 import BlueMan from '../components/BlueMan.astro';
 import pillars from '../data/pillars.json';
 import { homeFaqs } from '../data/faq';
@@ -158,6 +159,8 @@ const jsonLd = [organizationSchema(), websiteSchema(), softwareSchema(), faqSche
       <p class="v5-explore"><a href="/active-scheduling">Explore Active Scheduling →</a></p>
     </div>
   </section>
+
+  <CheckerSection />
 
   <section class="band-ice v5-industries" id="industries">
     <div class="wrap">
