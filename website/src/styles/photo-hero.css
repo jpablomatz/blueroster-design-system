@@ -266,3 +266,10 @@
   }
   .v2-photo img { transform: none !important; }
 }
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .about-hero.v2-photo-hero .about-hero__sub,
+  .about-hero.v2-photo-hero .about-hero__lede {
+    max-width: 440px;
+  }
+}
