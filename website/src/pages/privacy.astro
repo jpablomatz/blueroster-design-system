@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+
+const items = [
+  "Categories of personal information collected and categories of third parties it may be shared with.",
+  "Any process for individuals to review and request changes to their information.",
+  "How material changes will be announced, and the effective date.",
+  "How the site responds to Do Not Track signals or other tracking-choice mechanisms, and whether other parties collect information across websites.",
+  "Google Analytics disclosure: notice of cookies and similar technology and of how Google Analytics collects and processes data.",
+  "Recommended additions: the operating legal entity and privacy contact, purposes, retention, international hosting, and separate sections for website visitors and for users of the Admin and Employee apps.",
+  "The website policy should tell employees to contact their employer for requests about employer-held data."
+];
+---
+
+<Base
+  title="Privacy Policy · Draft | Blue Roster"
+  description="Draft privacy policy for Blue Roster, pending legal review."
+  pageType="legal"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="wrap" style="max-width: 48rem">
+      <p class="legal-draft" role="status">Draft – pending legal review</p>
+      <h1>Privacy Policy</h1>
+      <p class="lede">This draft lists the points the privacy policy is expected to cover. It is not approved legal text.</p>
+      <ul>
+        {items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal-draft {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    border: 1px solid #04142e;
+    background: #fff4d6;
+    color: #04142e;
+    font-weight: 700;
+  }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.5rem 0; }
+</style>

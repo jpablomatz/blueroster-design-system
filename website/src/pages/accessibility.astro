@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+
+const items = [
+  "The target standard, recommended WCAG 2.2 AA, or WCAG 2.1 AA as a minimum.",
+  "Measures taken.",
+  "Known limitations.",
+  "A contact method and alternative way to request information or a demo.",
+  "The date last reviewed."
+];
+---
+
+<Base
+  title="Accessibility · Draft | Blue Roster"
+  description="Draft accessibility for Blue Roster, pending legal review."
+  pageType="legal"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="wrap" style="max-width: 48rem">
+      <p class="legal-draft" role="status">Draft – pending legal review</p>
+      <h1>Accessibility</h1>
+      <p class="lede">This draft lists the points the accessibility statement is expected to cover. It is not approved legal text.</p>
+      <ul>
+        {items.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal-draft {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    border: 1px solid #04142e;
+    background: #fff4d6;
+    color: #04142e;
+    font-weight: 700;
+  }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.5rem 0; }
+</style>
